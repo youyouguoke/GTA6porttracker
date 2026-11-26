@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gta6porttracker.app/sitemap-index.xml
+Sitemap: https://gta6porttracker.app/sitemap.xml
