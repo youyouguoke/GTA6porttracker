@@ -1,0 +1,54 @@
+---
+interface Row {
+  label: string;
+  sub?: string;
+  min: number | null;
+  max: number | null;
+  avg: number | null;
+  href?: string;
+}
+
+interface Props {
+  rows: Row[];
+  unit?: string;
+  maxValue?: number;
+}
+
+const { rows, unit = "FPS", maxValue } = Astro.props;
+const max = maxValue ?? Math.max(5, ...rows.map((r) => r.max ?? r.avg ?? 0));
+const pct = (v: number) => Math.min(100, (v / max) * 100);
+---
+
+<div class="space-y-3" role="img" aria-label={rows.map((r) => `${r.label}: ${r.avg ?? "?"} ${unit}`).join(", ")}>
+  {rows.map((r) => (
+    <div>
+      <div class="flex items-baseline justify-between gap-3 mb-1">
+        <div class="min-w-0">
+          {r.href ? (
+            <a href={r.href} class="text-[13px] font-medium text-fg hover:text-accent no-underline hover:no-underline truncate">{r.label}</a>
+          ) : (
+            <span class="text-[13px] font-medium text-fg truncate">{r.label}</span>
+          )}
+          {r.sub && <span class="text-[11px] text-fg-3 ml-2">{r.sub}</span>}
+        </div>
+        <span class="font-mono tnum text-[12px] text-fg-2 shrink-0">
+          {r.avg != null ? `${r.avg} ${unit}` : `no ${unit} recorded`}
+          {r.min != null && r.max != null && r.min !== r.max && (
+            <span class="text-fg-3"> · {r.min}–{r.max}</span>
+          )}
+        </span>
+      </div>
+      <div class="relative h-2 rounded-full bg-elevated overflow-hidden">
+        {r.avg != null && (
+          <div
+            class="absolute inset-y-0 rounded-full"
+            style={`left:0;width:${pct(r.max ?? r.avg)}%;background:linear-gradient(90deg,#56A8F5 ${r.min != null && r.max != null ? pct(r.min) / (pct(r.max ?? r.avg) / 100) : 0}%, #35C58A 100%);opacity:0.85`}
+          ></div>
+        )}
+        {r.avg != null && (
+          <div class="absolute top-[-2px] bottom-[-2px] w-[2px] bg-fg" style={`left:${pct(r.avg)}%`} title={`avg ${r.avg}`}></div>
+        )}
+      </div>
+    </div>
+  ))}
+</div>

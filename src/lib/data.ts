@@ -34,6 +34,60 @@ export function benchmarksForProject(projectId: string): Benchmark[] {
 export function benchmarksForGpu(gpuId: string): Benchmark[] {
   return benchmarks.filter((b) => b.gpu_id === gpuId);
 }
+
+/* ---- chart data helpers (all derived from real records) ---- */
+
+const STAGE_COLORS: Record<string, string> = {
+  S0: "#718096", S1: "#56A8F5", S2: "#E9A23B", S3: "#B48CE8", S4: "#E5A93D", S5: "#35C58A",
+};
+const EVIDENCE_COLORS: Record<string, string> = {
+  E1: "#35C58A", E2: "#56A8F5", E3: "#E9A23B", E4: "#718096", E5: "#E45D68",
+};
+
+export function stageDistribution() {
+  const counts: Record<string, number> = {};
+  for (const p of projects) counts[p.current_stage] = (counts[p.current_stage] ?? 0) + 1;
+  return Object.entries(STAGES)
+    .filter(([code]) => counts[code])
+    .map(([code, s]) => ({ label: `${code} ${s.name}`, value: counts[code], color: STAGE_COLORS[code] }));
+}
+
+export function evidenceDistribution() {
+  const counts: Record<string, number> = {};
+  for (const p of projects) counts[p.evidence_level] = (counts[p.evidence_level] ?? 0) + 1;
+  return Object.entries(EVIDENCE)
+    .filter(([code]) => counts[code])
+    .map(([code, e]) => ({ label: `${code} ${e.name}`, value: counts[code], color: EVIDENCE_COLORS[code] }));
+}
+
+/** Publicly reported events per day (updates + stage history), real dates only. */
+export function activityTimeline(): { label: string; value: number }[] {
+  const days = new Map<string, number>();
+  const bump = (d: string) => days.set(d, (days.get(d) ?? 0) + 1);
+  for (const u of updates) bump(u.published_at.slice(0, 10));
+  for (const p of projects) for (const h of p.stage_history ?? []) bump(h.date.slice(0, 10));
+  return [...days.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([d, v]) => ({ label: d.slice(5), value: v }));
+}
+
+export function gpuFpsRows() {
+  return benchmarks
+    .slice()
+    .sort((a, b) => (b.average_fps ?? -1) - (a.average_fps ?? -1))
+    .map((b) => {
+      const gpu = gpuById.get(b.gpu_id);
+      const proj = projectById.get(b.project_id);
+      return {
+        label: gpu?.name ?? b.gpu_id,
+        sub: proj?.name,
+        min: b.minimum_fps,
+        max: b.maximum_fps,
+        avg: b.average_fps,
+        href: gpu ? `/gpu/${gpu.slug}/` : undefined,
+      };
+    });
+}
 export function updatesForProject(projectId: string): Update[] {
   return updates.filter((u) => u.related_project_ids?.includes(projectId));
 }

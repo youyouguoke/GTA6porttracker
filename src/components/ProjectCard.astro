@@ -5,11 +5,22 @@ import Chips from "./Chips.astro";
 
 interface Props {
   project: Project;
+  image?: string;
 }
-const { project } = Astro.props;
+const { project, image } = Astro.props;
 ---
 
-<article class="card hover:border-[#384b60] transition-colors flex flex-col">
+<article class="card hover:border-[#384b60] transition-colors flex flex-col overflow-hidden">
+  {image && (
+    <div class="h-28 overflow-hidden border-b border-border-soft">
+      <img
+        src={image}
+        alt={`Illustrative artwork for ${project.name} (not a game screenshot)`}
+        class="w-full h-full object-cover"
+        loading="lazy"
+      />
+    </div>
+  )}
   <div class="p-4 sm:p-5 flex-1 flex flex-col">
     <div class="flex items-start justify-between gap-3 mb-2">
       <h3 class="text-[15px] font-semibold text-fg leading-snug">

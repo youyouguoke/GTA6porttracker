@@ -2,7 +2,23 @@
 import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
-import { projects, STAGES, EVIDENCE } from "../../lib/data";
+import Donut from "../../components/Donut.astro";
+import AreaChart from "../../components/AreaChart.astro";
+import { projects, STAGES, EVIDENCE, stageDistribution, evidenceDistribution, activityTimeline } from "../../lib/data";
+
+const stageDist = stageDistribution();
+const evidenceDist = evidenceDistribution();
+const activity = activityTimeline();
+
+/** Decorative card art, cycled by index. Not project screenshots. */
+const cardArt = [
+  "/images/vulkan-shader-pipeline-translation.jpg",
+  "/images/memory-virtualization-pipeline.jpg",
+  "/images/syscall-interception-matrix.jpg",
+  "/images/bvh-ray-tracing-structure.jpg",
+  "/images/leonida-runtime-engine-wireframe-mesh.jpg",
+  "/images/project-vice-layer-microkernel-emblem.jpg",
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -20,13 +36,45 @@ const jsonLd = {
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
     <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "Projects" }]} />
 
-    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
-      GTA VI PC Port Projects
-    </h1>
-    <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
-      Community projects working on GTA VI compatibility. Stages are verified capabilities (S0–S5),
-      not completion percentages. Evidence grades (E1–E5) show how much you can trust each claim.
-    </p>
+    <!-- Banner -->
+    <div class="relative rounded-xl overflow-hidden border border-border mb-8">
+      <img
+        src="/images/vice-city-coastal-metropolis-panorama.jpg"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover opacity-45"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/75 to-canvas/40"></div>
+      <div class="relative px-5 sm:px-8 py-8 sm:py-10">
+        <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+          GTA VI PC Port Projects
+        </h1>
+        <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
+          Community projects working on GTA VI compatibility. Stages are verified capabilities (S0–S5),
+          not completion percentages. Evidence grades (E1–E5) show how much you can trust each claim.
+        </p>
+      </div>
+    </div>
+
+    <!-- Charts: real derived data -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
+      <div class="card lg:col-span-2 p-4 sm:p-5">
+        <p class="label-caps mb-1">Development Activity — Public Reports</p>
+        <p class="text-[11px] text-fg-3 mb-3">Sourced events per day (updates + verified stage changes)</p>
+        <AreaChart points={activity} color="#E5A93D" height={180} yLabel="EVENTS" />
+      </div>
+      <div class="card p-4 sm:p-5 flex flex-col justify-between gap-5">
+        <div>
+          <p class="label-caps mb-3">Evidence Distribution</p>
+          <Donut segments={evidenceDist} size={120} thickness={15} centerValue={String(projects.length)} centerLabel="PROJECTS" />
+        </div>
+        <div>
+          <p class="label-caps mb-3">Stage Distribution</p>
+          <Donut segments={stageDist} size={120} thickness={15} centerValue={String(projects.length)} centerLabel="GRADED" />
+        </div>
+      </div>
+    </div>
 
     <!-- Filters -->
     <div class="mt-6 flex flex-wrap items-center gap-2" id="filters">
@@ -45,9 +93,9 @@ const jsonLd = {
     </div>
 
     <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="project-grid">
-      {projects.map((p) => (
+      {projects.map((p, i) => (
         <div data-stage={p.current_stage} data-evidence={p.evidence_level}>
-          <ProjectCard project={p} />
+          <ProjectCard project={p} image={cardArt[i % cardArt.length]} />
         </div>
       ))}
     </div>

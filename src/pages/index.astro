@@ -1,9 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import Chips from "../components/Chips.astro";
+import Donut from "../components/Donut.astro";
+import AreaChart from "../components/AreaChart.astro";
+import RangeBars from "../components/RangeBars.astro";
 import {
   projects, gpus, updates, faqs, releaseStatus, benchmarks,
   trackerStats, projectById, gpuById, fmtDateLong, EVIDENCE,
+  stageDistribution, evidenceDistribution, activityTimeline, gpuFpsRows,
 } from "../lib/data";
 
 const stats = trackerStats();
@@ -22,6 +26,20 @@ const previewBenchmarks = benchmarks
   .filter((b) => b.reviewed && b.average_fps !== null)
   .slice(0, 5);
 const previewFaqs = faqs.slice(0, 4);
+
+const stageDist = stageDistribution();
+const evidenceDist = evidenceDistribution();
+const activity = activityTimeline();
+const fpsRows = gpuFpsRows();
+
+const featured = ["victory", "ztrx", "belobug"]
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter(Boolean) as typeof projects;
+const featuredArt: Record<string, string> = {
+  victory: "/images/vulkan-shader-pipeline-translation.jpg",
+  ztrx: "/images/bvh-ray-tracing-structure.jpg",
+  belobug: "/images/syscall-interception-matrix.jpg",
+};
 
 const jsonLd = [
   {
@@ -47,8 +65,16 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <!-- Hero -->
-  <section class="border-b border-border bg-card">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
+  <section class="relative border-b border-border overflow-hidden">
+    <img
+      src="/images/gta-vi-coastal-city-skyline-backdrop.jpg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover opacity-40"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-canvas/70 via-canvas/80 to-canvas"></div>
+    <div class="relative max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <p class="label-caps mb-3">Independent tracking · Updated {fmtDateLong(releaseStatus.last_checked_at)}</p>
       <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
         GTA VI PC Port Tracker
@@ -131,6 +157,53 @@ const jsonLd = [
           <p class="text-xs text-fg-3 mt-1">{stats.benchCount} sourced test records</p>
         </div>
       </div>
+
+      <!-- Charts row: real derived data only -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mt-4">
+        <div class="card lg:col-span-2 p-4 sm:p-5">
+          <p class="label-caps mb-1">Public Reporting Activity</p>
+          <p class="text-[11px] text-fg-3 mb-3">Sourced events per day (updates + verified stage changes)</p>
+          <AreaChart points={activity} color="#56A8F5" height={170} yLabel="EVENTS" />
+        </div>
+        <div class="card p-4 sm:p-5">
+          <p class="label-caps mb-3">Stage Distribution</p>
+          <Donut segments={stageDist} size={130} thickness={16} centerValue={String(stats.tracked)} centerLabel="PROJECTS" />
+        </div>
+        <div class="card p-4 sm:p-5">
+          <p class="label-caps mb-3">Evidence Distribution</p>
+          <Donut segments={evidenceDist} size={130} thickness={16} centerValue={String(stats.tracked)} centerLabel="GRADED" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section aria-labelledby="featured">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="featured" class="label-caps">Featured Projects</h2>
+        <a href="/projects/" class="text-xs text-info hover:text-accent no-underline hover:no-underline">All projects →</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {featured.map((p) => (
+          <a href={`/projects/${p.slug}/`} class="card overflow-hidden hover:border-[#384b60] transition-colors no-underline group">
+            <div class="h-32 overflow-hidden border-b border-border-soft">
+              <img
+                src={featuredArt[p.slug]}
+                alt={`Illustrative artwork for ${p.name} (not a game screenshot)`}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[15px] font-semibold text-fg group-hover:text-accent">{p.name}</span>
+                <Chips stage={p.current_stage} withName={false} />
+              </div>
+              <p class="text-[13px] text-fg-2 leading-relaxed line-clamp-2">{p.short_description}</p>
+              <p class="text-[11px] text-fg-3 mt-2.5 font-mono">Illustrative artwork · not a game screenshot</p>
+            </div>
+          </a>
+        ))}
+      </div>
     </section>
 
     <!-- Latest Project Activity -->
@@ -174,6 +247,11 @@ const jsonLd = [
       <div class="flex items-center justify-between mb-3">
         <h2 id="gpu-preview" class="label-caps">GPU Performance — Sourced Records</h2>
         <a href="/gpu/" class="text-xs text-info hover:text-accent no-underline hover:no-underline">GPU database →</a>
+      </div>
+      <div class="card p-4 sm:p-5 mb-4">
+        <p class="label-caps mb-1">Reported FPS by GPU</p>
+        <p class="text-[11px] text-fg-3 mb-4">Individual sourced records — different builds & scenarios, not comparable rankings. Bar = reported range; marker = average.</p>
+        <RangeBars rows={fpsRows} />
       </div>
       <div class="card overflow-x-auto">
         <table class="ttable min-w-[720px]">

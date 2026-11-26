@@ -2,7 +2,39 @@
 import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import Chips from "../../components/Chips.astro";
-import { gpus, benchmarksForGpu, projectById, fmtDateLong } from "../../lib/data";
+import Donut from "../../components/Donut.astro";
+import RangeBars from "../../components/RangeBars.astro";
+import { gpus, benchmarksForGpu, projectById, fmtDateLong, gpuFpsRows } from "../../lib/data";
+
+const fpsRows = gpuFpsRows();
+
+const vendorDist = Object.entries(
+  gpus.reduce<Record<string, number>>((acc, g) => {
+    acc[g.manufacturer] = (acc[g.manufacturer] ?? 0) + 1;
+    return acc;
+  }, {}),
+).map(([label, value]) => ({
+  label,
+  value,
+  color: label === "NVIDIA" ? "#35C58A" : "#E45D68",
+}));
+
+const archDist = Object.entries(
+  gpus.reduce<Record<string, number>>((acc, g) => {
+    const k = g.architecture ?? "Unknown";
+    acc[k] = (acc[k] ?? 0) + 1;
+    return acc;
+  }, {}),
+).map(([label, value], i) => ({
+  label,
+  value,
+  color: ["#56A8F5", "#E5A93D", "#B48CE8", "#718096"][i % 4],
+}));
+
+const cardPhoto = (manufacturer: string) =>
+  manufacturer === "AMD"
+    ? "/images/amd-radeon-rx-7900-xtx-graphics-card.jpg"
+    : "/images/nvidia-geforce-rtx-4090-graphics-card.jpg";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -20,20 +52,60 @@ const jsonLd = {
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
     <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "GPU Database" }]} />
 
-    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
-      GTA VI PC Port GPU Database
-    </h1>
-    <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
-      Every GPU here has at least one sourced test record from a tracked project. Different builds and
-      scenarios are never merged into a single ranking — open a GPU page to see full test environments.
-    </p>
+    <!-- Banner -->
+    <div class="relative rounded-xl overflow-hidden border border-border mb-8">
+      <img
+        src="/images/gpu-hero.jpg"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover opacity-40"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/75 to-canvas/40"></div>
+      <div class="relative px-5 sm:px-8 py-8 sm:py-10">
+        <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+          GTA VI PC Port GPU Database
+        </h1>
+        <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
+          Every GPU here has at least one sourced test record from a tracked project. Different builds and
+          scenarios are never merged into a single ranking — open a GPU page to see full test environments.
+        </p>
+      </div>
+    </div>
+
+    <!-- Charts: real records only -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
+      <div class="card lg:col-span-2 p-4 sm:p-5">
+        <p class="label-caps mb-1">Reported FPS by GPU</p>
+        <p class="text-[11px] text-fg-3 mb-4">Bar = reported range; marker = average. Individual records, not comparable rankings.</p>
+        <RangeBars rows={fpsRows} />
+      </div>
+      <div class="card p-4 sm:p-5 flex flex-col justify-between gap-5">
+        <div>
+          <p class="label-caps mb-3">Vendor Split</p>
+          <Donut segments={vendorDist} size={120} thickness={15} centerValue={String(gpus.length)} centerLabel="GPUS" />
+        </div>
+        <div>
+          <p class="label-caps mb-3">Architecture Split</p>
+          <Donut segments={archDist} size={120} thickness={15} centerValue={String(gpus.length)} centerLabel="GPUS" />
+        </div>
+      </div>
+    </div>
 
     <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
       {gpus.map((g) => {
         const benches = benchmarksForGpu(g.id);
         const best = benches.filter((b) => b.average_fps !== null).sort((a, b) => (b.average_fps ?? 0) - (a.average_fps ?? 0))[0];
         return (
-          <article class="card hover:border-[#384b60] transition-colors">
+          <article class="card hover:border-[#384b60] transition-colors overflow-hidden">
+            <div class="h-24 overflow-hidden border-b border-border-soft">
+              <img
+                src={cardPhoto(g.manufacturer)}
+                alt={`Illustrative ${g.manufacturer} graphics card photo (generic, not the tested card)`}
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
             <div class="p-4 sm:p-5">
               <div class="flex items-start justify-between gap-3">
                 <div>
