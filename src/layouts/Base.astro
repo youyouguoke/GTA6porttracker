@@ -61,6 +61,13 @@ const isActive = (href: string) =>
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(Array.isArray(jsonLd) ? jsonLd : [jsonLd])} />
     )}
+    <!-- Google tag (GTM) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57DW5F2X"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
   </head>
   <body class="min-h-screen flex flex-col">
     <header class="border-b border-border bg-card sticky top-0 z-40">
