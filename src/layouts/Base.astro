@@ -1,16 +1,26 @@
 ---
 import "../styles/global.css";
+import { projects } from "../lib/data";
 
 interface Props {
   title: string;
   description: string;
   canonical?: string;
   jsonLd?: object | object[];
+  noindex?: boolean;
+  ogImage?: string;
 }
 
-const { title, description, canonical, jsonLd } = Astro.props;
+const { title, description, canonical, jsonLd, noindex = false, ogImage = "/og-image.jpg" } = Astro.props;
 const site = "https://gta6porttracker.app";
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site).href;
+const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${site}${ogImage}`;
+
+// Footer freshness comes from the data files, never hardcoded.
+const dataLastVerified = projects
+  .flatMap((p) => [p.verified_at, p.last_data_change].filter(Boolean) as string[])
+  .sort()
+  .at(-1)!;
 
 const nav = [
   { href: "/", label: "Overview" },
@@ -31,6 +41,7 @@ const isActive = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -42,9 +53,9 @@ const isActive = (href: string) =>
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content="https://gta6porttracker.app/og-image.jpg" />
+    <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://gta6porttracker.app/og-image.jpg" />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta property="og:site_name" content="GTA VI PC Port Tracker" />
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(Array.isArray(jsonLd) ? jsonLd : [jsonLd])} />
@@ -123,6 +134,7 @@ const isActive = (href: string) =>
               <li><a href="/" class="text-fg-2 hover:text-fg">Overview</a></li>
               <li><a href="/projects/" class="text-fg-2 hover:text-fg">Projects</a></li>
               <li><a href="/gpu/" class="text-fg-2 hover:text-fg">GPU Database</a></li>
+              <li><a href="/fps/" class="text-fg-2 hover:text-fg">FPS Data</a></li>
               <li><a href="/updates/" class="text-fg-2 hover:text-fg">Updates</a></li>
             </ul>
           </div>
@@ -132,6 +144,10 @@ const isActive = (href: string) =>
               <li><a href="/methodology/" class="text-fg-2 hover:text-fg">Methodology</a></li>
               <li><a href="/sources/" class="text-fg-2 hover:text-fg">Sources</a></li>
               <li><a href="/corrections/" class="text-fg-2 hover:text-fg">Corrections</a></li>
+              <li><a href="/pc-release-date/" class="text-fg-2 hover:text-fg">PC Release Date</a></li>
+              <li><a href="/system-requirements/" class="text-fg-2 hover:text-fg">System Requirements</a></li>
+              <li><a href="/safety/fake-downloads/" class="text-fg-2 hover:text-fg">Fake Download Scams</a></li>
+              <li><a href="/remote-play/" class="text-fg-2 hover:text-fg">Remote Play Options</a></li>
               <li><a href="/faq/" class="text-fg-2 hover:text-fg">FAQ</a></li>
             </ul>
           </div>
@@ -152,7 +168,7 @@ const isActive = (href: string) =>
             or leaked assets. All data comes from public sources, cited on each page.
           </p>
           <p class="text-xs text-fg-3 mt-3 font-mono">
-            © 2026 gta6porttracker.app · Data last verified <span class="tnum">2026-11-26</span>
+            © 2026 gta6porttracker.app · Data last verified <span class="tnum">{dataLastVerified}</span>
           </p>
         </div>
       </div>

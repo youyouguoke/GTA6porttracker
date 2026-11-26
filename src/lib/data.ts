@@ -74,6 +74,7 @@ export function activityTimeline(): { label: string; value: number }[] {
 export function gpuFpsRows() {
   const best = (b: Benchmark) => b.average_fps ?? b.fps_reported ?? b.maximum_fps ?? b.minimum_fps ?? -1;
   return benchmarks
+    .filter((b) => !b.menu_only) // menu/screen FPS is not gameplay performance — never chart it
     .slice()
     .sort((a, b) => best(b) - best(a))
     .map((b) => {

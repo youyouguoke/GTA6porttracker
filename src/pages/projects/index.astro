@@ -105,11 +105,11 @@ const jsonLd = {
         </div>
         {activityRanges.map((r, i) => (
           <div data-range-panel={r.span} class:list={[i === 1 ? "" : "hidden"]}>
-            <AreaChart points={r.reports} pointsB={r.stages} color="#56A8F5" colorB="#E5A93D" legendA="Public test reports" legendB="Verified stage changes" height={190} />
+            <AreaChart points={r.reports} pointsB={r.stages} color="#56A8F5" colorB="#E5A93D" legendA="Public test reports" legendB="Recorded stage changes" height={190} />
           </div>
         ))}
         <p class="text-[11px] text-fg-3 mt-3 leading-relaxed">
-          Sourced tracker events only — public test reports and verified stage changes. Repository commit
+          Sourced tracker events only — public test reports and recorded stage changes. Repository commit
           counts are excluded: commits do not represent verified technical progress.
         </p>
       </div>

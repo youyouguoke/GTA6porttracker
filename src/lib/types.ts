@@ -76,6 +76,7 @@ export interface Benchmark {
   test_scenario: string | null;
   average_fps: number | null;
   fps_reported: number | null;
+  menu_only?: boolean;
   minimum_fps: number | null;
   maximum_fps: number | null;
   test_duration_minutes: number | null;

@@ -1,15 +1,16 @@
 [
   {
     "id": "source-rockstar-x-delay",
-    "name": "Rockstar Games on X: GTA VI now releases November 19, 2026",
+    "name": "Rockstar Games — GTA VI: Out Now (official)",
     "type": "official",
-    "url": "https://x.com/RockstarGames",
+    "url": "https://www.rockstargames.com/VI/out-now",
     "publisher": "Rockstar Games",
     "published_at": "2025-11",
     "collected_at": "2026-11-26T06:00:00Z",
     "source_status": "available",
     "reviewed": true,
-    "notes": "Official delay announcement moving GTA VI to November 19, 2026; launch platforms PS5 and Xbox Series X|S."
+    "notes": "Official delay announcement moving GTA VI to November 19, 2026; launch platforms PS5 and Xbox Series X|S.",
+    "note": "Official launch page. The delay to Nov 19, 2026 is documented in Take-Two's SEC filings (see earnings source)."
   },
   {
     "id": "source-taketwo-earnings-q2fy27",
@@ -165,5 +166,75 @@
     "collected_at": "2026-11-26T06:00:00Z",
     "source_status": "active",
     "notes": "Documents malicious files and scams posing as GTA VI installers, beta access and early builds. Used in safety FAQ answers."
+  },
+  {
+    "id": "source-taketwo-launch-pr",
+    "name": "Take-Two press release: GTA VI now available (Nov 19, 2026)",
+    "url": "https://taketwointeractivesoftwareinc.gcs-web.com/news-releases/news-release-details/rockstar-games-announces-grand-theft-auto-vi-now-available/",
+    "type": "official",
+    "note": "Official launch confirmation, highest-rated launch claim."
+  },
+  {
+    "id": "src-portwatch-belobug",
+    "name": "PortWatch VI — Belobug record",
+    "url": "https://portwatchvi.com/project-history#record-belobug",
+    "type": "tracker",
+    "note": "Specific per-project record page on the original tracker."
+  },
+  {
+    "id": "src-portwatch-ztrx",
+    "name": "PortWatch VI — ztrx record",
+    "url": "https://portwatchvi.com/project-history#record-ztrx",
+    "type": "tracker",
+    "note": "Specific per-project record page on the original tracker."
+  },
+  {
+    "id": "src-portwatch-tuxbox",
+    "name": "PortWatch VI — TuxBox record",
+    "url": "https://portwatchvi.com/project-history#record-tuxbox",
+    "type": "tracker",
+    "note": "Specific per-project record page on the original tracker."
+  },
+  {
+    "id": "src-portwatch-vfork",
+    "name": "PortWatch VI — victory-fork record",
+    "url": "https://portwatchvi.com/project-history#record-victory-fork",
+    "type": "tracker",
+    "note": "Specific per-project record page on the original tracker."
+  },
+  {
+    "id": "src-portwatch-victory",
+    "name": "PortWatch VI — VIctory record",
+    "url": "https://portwatchvi.com/project-history#record-victory",
+    "type": "tracker",
+    "note": "Specific per-project record page on the original tracker."
+  },
+  {
+    "id": "src-portwatch-xcl",
+    "name": "PortWatch VI — XCL record",
+    "url": "https://portwatchvi.com/project-history#record-xcl",
+    "type": "tracker",
+    "note": "Specific per-project record page on the original tracker."
+  },
+  {
+    "id": "src-portwatch-cgbj",
+    "name": "PortWatch VI — CGBJ record",
+    "url": "https://portwatchvi.com/project-history#record-cgbj",
+    "type": "tracker",
+    "note": "Specific per-project record page on the original tracker."
+  },
+  {
+    "id": "src-portwatch-avatarmanz",
+    "name": "PortWatch VI — VIctory-7900XTX record",
+    "url": "https://portwatchvi.com/project-history#record-avatarmanz",
+    "type": "tracker",
+    "note": "Specific per-project record page on the original tracker."
+  },
+  {
+    "id": "src-portwatch-dexnom",
+    "name": "PortWatch VI — DexNom/VIctory record",
+    "url": "https://portwatchvi.com/project-history#record-dexnom",
+    "type": "tracker",
+    "note": "Specific per-project record page on the original tracker."
   }
 ]

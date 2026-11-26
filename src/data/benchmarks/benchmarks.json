@@ -108,7 +108,8 @@
     "reviewed": true,
     "notes": "30 FPS applies to menus only. Opening cinematic ran at ~1–2 seconds per frame; world load ~50 s; in-world ~1 FPS. Do not compare with gameplay FPS figures. Value is a reported menu FPS figure, not a measured average; it does not represent in-game performance.",
     "schema_version": "1.0",
-    "fps_reported": 30
+    "fps_reported": 30,
+    "menu_only": true
   },
   {
     "id": "bench-tuxbox-4070tis-001",
@@ -187,7 +188,8 @@
     "reviewed": true,
     "notes": "~30 FPS applies to the language screen. World load stalled and the process crashed; no in-world FPS recorded. Value is a reported language-selection screen FPS figure, not a measured average; world load stalled and crashed.",
     "schema_version": "1.0",
-    "fps_reported": 30
+    "fps_reported": 30,
+    "menu_only": true
   },
   {
     "id": "bench-ztrx-3050-001",

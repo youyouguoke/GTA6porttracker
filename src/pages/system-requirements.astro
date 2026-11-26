@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import Chips from "../components/Chips.astro";
+import { benchmarks, gpuById, projectById, sourceById, fmtDateLong } from "../lib/data";
+
+const envRows = benchmarks
+  .filter((b) => b.cpu || b.ram_gb || b.operating_system)
+  .sort((a, b) => (b.tested_at ?? "").localeCompare(a.tested_at ?? ""));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "GTA 6 PC System Requirements",
+  url: "https://gta6porttracker.app/system-requirements/",
+};
+---
+
+<Base
+  title="GTA 6 PC System Requirements — Official Status & Community Test Environments"
+  description="Rockstar has not published GTA 6 PC system requirements. What exists today: the official status, and the real hardware environments community port projects have tested on."
+  jsonLd={jsonLd}
+  ogImage="/images/gpu-workbench.jpg"
+>
+  <div class="max-w-[900px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "System Requirements" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      GTA 6 PC System Requirements
+    </h1>
+
+    <div class="card mt-6 p-5 border-l-2 border-l-info">
+      <p class="label-caps mb-2">Official Status</p>
+      <p class="text-[15px] text-fg leading-relaxed">
+        <span class="font-semibold">Unknown.</span> Rockstar Games has not announced a PC version of GTA VI,
+        and no official PC system requirements exist. Any site publishing "GTA 6 PC requirements" today is
+        speculating — including minimum GPU, CPU or RAM figures.
+      </p>
+      <p class="text-[13px] text-fg-3 mt-3">
+        Source: Rockstar's official channels list PS5 and Xbox Series X|S only. See our
+        <a href="/pc-release-date/" class="text-info hover:text-accent">PC release status page</a> for the
+        evidence trail.
+      </p>
+    </div>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">What We Can Measure Instead</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        Community port projects run the console build through compatibility layers on real PCs. Their test
+        environments are the only real hardware data points that exist. They are <em>not</em> system
+        requirements — they show what researchers used, not what the game needs.
+      </p>
+
+      <div class="card overflow-x-auto mt-4">
+        <table class="ttable min-w-[760px]">
+          <thead>
+            <tr>
+              <th>Project</th><th>GPU</th><th>CPU</th><th class="num">RAM</th><th>OS</th><th>Evidence</th><th class="num">Tested</th>
+            </tr>
+          </thead>
+          <tbody>
+            {envRows.map((b) => {
+              const g = gpuById.get(b.gpu_id);
+              const p = projectById.get(b.project_id);
+              return (
+                <tr>
+                  <td>
+                    <a href={`/projects/${p?.slug}/`} class="text-fg hover:text-accent no-underline hover:no-underline">{p?.name}</a>
+                  </td>
+                  <td>
+                    <a href={`/gpu/${g?.slug}/`} class="text-fg-2 hover:text-accent no-underline hover:no-underline">{g?.name}</a>
+                  </td>
+                  <td class="text-fg-2 text-xs">{b.cpu ?? "—"}</td>
+                  <td class="num text-fg-2">{b.ram_gb ? `${b.ram_gb} GB` : "—"}</td>
+                  <td class="text-fg-2 text-xs">{b.operating_system ?? "—"}</td>
+                  <td><Chips evidence={b.evidence_level} withName={false} /></td>
+                  <td class="num text-fg-3">{fmtDateLong(b.tested_at)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-fg-3 mt-2">
+        Test environments as reported by each source. A powerful test PC does not imply the game requires one.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">What to Expect (Labeled Speculation)</h2>
+      <div class="card p-5">
+        <p class="text-[13px] text-warn font-medium mb-2">Community inference — not official, not verified</p>
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          The console version targets PS5 and Xbox Series X|S hardware. Historically, Rockstar's PC ports
+          (GTA V, Red Dead Redemption 2) arrived 1–2 years after console launch with scalable requirements.
+          None of this constitutes a requirement, a date, or a promise — treat any specific number you see
+          elsewhere as guesswork until Rockstar publishes official specifications.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Related</h2>
+      <ul class="space-y-2 text-[14px]">
+        <li><a href="/fps/" class="text-info hover:text-accent">GTA 6 GPU FPS records</a> <span class="text-fg-3">— real measured figures from port research</span></li>
+        <li><a href="/pc-release-date/" class="text-info hover:text-accent">GTA 6 PC release date status</a> <span class="text-fg-3">— what is confirmed and what is rumor</span></li>
+        <li><a href="/safety/fake-downloads/" class="text-info hover:text-accent">Fake "GTA 6 PC download" scams</a> <span class="text-fg-3">— every current download claim is fraudulent</span></li>
+      </ul>
+    </section>
+  </div>
+</Base>

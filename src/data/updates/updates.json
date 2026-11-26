@@ -2,8 +2,8 @@
   {
     "id": "update-2026-11-25-belobug",
     "slug": "belobug-amd-build-verified",
-    "title": "Belobug's AMD build verified: near-console open world at ~8 FPS",
-    "summary": "The original tracker reviewed Belobug's VIctory-Belobug-AMD fork on an RX 9070 XT: the open world looks close to the retail game — lit, textured, with people, vehicles, vegetation, water and sky — at about 8 FPS. The owner reports ray tracing now working on AMD; the README still lists the RT path as failing.",
+    "title": "Belobug's AMD build shows near-console visuals at ~8 FPS",
+    "summary": "The original tracker examined Belobug's VIctory-Belobug-AMD fork running on an RX 9070 XT: an open world that looks close to the retail game — lit, textured, with people, vehicles, vegetation, water and sky — at about 8 FPS. The owner reports ray tracing now working on AMD. Reviewing a recording is not independent reproduction: no third party has rerun this build, so the project is graded E3 (Community Reported).",
     "category": "project",
     "related_project_ids": [
       "project-belobug"
@@ -15,7 +15,7 @@
       "source-portwatch-tracker",
       "source-reddit-belobug-trickshot"
     ],
-    "evidence_level": "E1",
+    "evidence_level": "E3",
     "published_at": "2026-11-25",
     "updated_at": "2026-11-26T06:00:00Z",
     "reviewed": true,
@@ -28,8 +28,8 @@
   {
     "id": "update-2026-11-25-ztrx-session",
     "slug": "ztrx-90-minute-session",
-    "title": "ztrx logs a 90+ minute crash-free session on RTX 3050",
-    "summary": "ZETTROX's test notes record a single Windows 11 session of more than 90 minutes without a crash, playing from Lucia's prologue into Jason's first mission at 1–3 FPS in-world. The tracker verified the first in-mission kill from a public clip.",
+    "title": "ztrx developer logs a 90+ minute crash-free session on RTX 3050",
+    "summary": "ZETTROX's own test notes record a single Windows 11 session of more than 90 minutes without a crash, playing from Lucia's prologue into Jason's first mission at 1–3 FPS in-world. This is a developer-reported record (E2). A public clip of the first in-mission kill was reviewed by the original tracker, but independent reproduction on other hardware is still pending — so S5 is not awarded.",
     "category": "project",
     "related_project_ids": [
       "project-ztrx"
@@ -41,7 +41,7 @@
       "source-portwatch-tracker",
       "source-reddit-first-kill"
     ],
-    "evidence_level": "E1",
+    "evidence_level": "E2",
     "published_at": "2026-11-25",
     "updated_at": "2026-11-26T06:00:00Z",
     "reviewed": true,
@@ -79,8 +79,8 @@
   {
     "id": "update-2026-11-25-vfork-room",
     "slug": "victory-fork-opening-room",
-    "title": "victory-fork renders the opening room at 2–5 FPS",
-    "summary": "hyphennn's victory-fork rendered the opening room — walls, characters and lamps — at about 2–5 FPS on a Windows 11 PC with an RTX 4070. Developer streams show the prologue playing with ray-traced lighting at ~3 FPS.",
+    "title": "victory-fork corrects its opening-room benchmark to 7–8 FPS",
+    "summary": "hyphennn withdrew an earlier figure of about 2–5 FPS for the opening room. The corrected test notes report roughly 7–8 FPS on a Windows 11 PC with an RTX 4070, with walls, characters and lamps rendering. Stability beyond the opening area remains untested. We record the corrected figure, not the withdrawn one.",
     "category": "project",
     "related_project_ids": [
       "project-victory-fork"
@@ -105,7 +105,7 @@
     "id": "update-2026-11-24-dmca-leonida",
     "slug": "take-two-dmca-leonida",
     "title": "Take-Two's first GTA VI port takedown disables Leonida and 3,007 forks",
-    "summary": "GitHub published a DMCA notice from Take-Two covering the Leonida repository and its fork network; 3,007 repositories were disabled. The notice identifies the GitHub repo and forks — it does not establish what happened to the project's Discord. We do not link to remaining copies.",
+    "summary": "GitHub's public DMCA repository shows a Take-Two notice covering the Leonida project; 3,007 repositories in its fork network were disabled. The notice names the GitHub repo and forks only — it says nothing about the project's Discord or the reasons beyond the notice itself. We do not link to remaining copies.",
     "category": "official_news",
     "related_project_ids": [
       "project-leonida"
