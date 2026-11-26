@@ -49,6 +49,7 @@
     "verified_date": "2026-11-26",
     "verified_milestone": "S2 — Visual Output (story intro reached at 9m41s, then crash)",
     "reproduction": "Single recorded run; no independent repeat.",
-    "note": "No FPS figure was reported; the record documents progression and crash, not performance."
-  }
+    "note": "No FPS figure was reported; the record documents progression and crash, not performance. S2 awarded provisionally: a brief first-frame output and a 9m41s story-intro session ending in a crash are on record, but sustained visual stability (our full S2 bar) has not been demonstrated. Treat the stage as provisional pending longer public sessions."
+  },
+  "last_data_change": "2026-11-26"
 }

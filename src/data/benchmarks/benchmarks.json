@@ -9,7 +9,7 @@
     "resolution": null,
     "graphics_settings": null,
     "test_scenario": "Open world + mission gameplay",
-    "average_fps": 8,
+    "average_fps": null,
     "minimum_fps": 5,
     "maximum_fps": 8,
     "test_duration_minutes": null,
@@ -23,11 +23,12 @@
     "tested_at": "2026-11-25",
     "collected_at": "2026-11-26T06:00:00Z",
     "reviewed": true,
-    "notes": "Tracker-observed ~8 FPS; project README reports 5–7 FPS (less while driving). Needs ~22 GB RAM and >16 GB VRAM. Single-machine result.",
-    "schema_version": "1.0"
+    "notes": "Tracker-observed ~8 FPS; project README reports 5–7 FPS (less while driving). Needs ~22 GB RAM and >16 GB VRAM. Single-machine result. ~8 FPS is a reported figure from the reviewed recording, not a measured average.",
+    "schema_version": "1.0",
+    "fps_reported": 8
   },
   {
-    "id": "bench-avatarmanz-7900xtx-001",
+    "id": "bench-avatarmanz-7900xtx-001a",
     "project_id": "project-victory-7900xtx",
     "project_version": null,
     "gpu_id": "gpu-rx-7900-xtx",
@@ -35,9 +36,9 @@
     "ram_gb": null,
     "resolution": null,
     "graphics_settings": null,
-    "test_scenario": "On foot outdoors / street chases",
-    "average_fps": 14,
-    "minimum_fps": 6,
+    "test_scenario": "On foot outdoors",
+    "average_fps": null,
+    "minimum_fps": 11,
     "maximum_fps": 17,
     "test_duration_minutes": null,
     "operating_system": "Windows",
@@ -50,8 +51,37 @@
     "tested_at": "2026-11-25",
     "collected_at": "2026-11-26T06:00:00Z",
     "reviewed": true,
-    "notes": "README-reported: 11–17 FPS on foot outdoors, 6–10 FPS in busy street chases. Average shown is the midpoint of the on-foot range; ranges preserved in notes.",
-    "schema_version": "1.0"
+    "notes": "Reported range for on-foot outdoor traversal. Split from the former merged record on 2026-11-26: the old \"avg 14\" was the midpoint of 11–17, not a measured average.",
+    "schema_version": "1.0",
+    "fps_reported": null
+  },
+  {
+    "id": "bench-avatarmanz-7900xtx-001b",
+    "project_id": "project-victory-7900xtx",
+    "project_version": null,
+    "gpu_id": "gpu-rx-7900-xtx",
+    "cpu": null,
+    "ram_gb": null,
+    "resolution": null,
+    "graphics_settings": null,
+    "test_scenario": "Busy street chases",
+    "average_fps": null,
+    "minimum_fps": 6,
+    "maximum_fps": 10,
+    "test_duration_minutes": null,
+    "operating_system": "Windows",
+    "driver_version": null,
+    "evidence_level": "E3",
+    "source_ids": [
+      "source-reddit-avatarmanz-playable",
+      "source-portwatch-tracker"
+    ],
+    "tested_at": "2026-11-25",
+    "collected_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "notes": "Reported range for busy street chase scenes. Kept separate from on-foot traversal — different scenes are never merged (Methodology).",
+    "schema_version": "1.0",
+    "fps_reported": null
   },
   {
     "id": "bench-victory-6700xt-001",
@@ -63,9 +93,9 @@
     "resolution": null,
     "graphics_settings": null,
     "test_scenario": "Menus + first-mission intro cinematic",
-    "average_fps": 30,
+    "average_fps": null,
     "minimum_fps": null,
-    "maximum_fps": 30,
+    "maximum_fps": null,
     "test_duration_minutes": null,
     "operating_system": "Windows 11",
     "driver_version": null,
@@ -76,8 +106,9 @@
     "tested_at": "2026-11-24",
     "collected_at": "2026-11-26T06:00:00Z",
     "reviewed": true,
-    "notes": "30 FPS applies to menus only. Opening cinematic ran at ~1–2 seconds per frame; world load ~50 s; in-world ~1 FPS. Do not compare with gameplay FPS figures.",
-    "schema_version": "1.0"
+    "notes": "30 FPS applies to menus only. Opening cinematic ran at ~1–2 seconds per frame; world load ~50 s; in-world ~1 FPS. Do not compare with gameplay FPS figures. Value is a reported menu FPS figure, not a measured average; it does not represent in-game performance.",
+    "schema_version": "1.0",
+    "fps_reported": 30
   },
   {
     "id": "bench-tuxbox-4070tis-001",
@@ -141,9 +172,9 @@
     "resolution": null,
     "graphics_settings": null,
     "test_scenario": "Language selection screen + world load attempt",
-    "average_fps": 30,
+    "average_fps": null,
     "minimum_fps": null,
-    "maximum_fps": 30,
+    "maximum_fps": null,
     "test_duration_minutes": null,
     "operating_system": "Windows 10",
     "driver_version": null,
@@ -154,8 +185,9 @@
     "tested_at": "2026-11-24",
     "collected_at": "2026-11-26T06:00:00Z",
     "reviewed": true,
-    "notes": "~30 FPS applies to the language screen. World load stalled and the process crashed; no in-world FPS recorded.",
-    "schema_version": "1.0"
+    "notes": "~30 FPS applies to the language screen. World load stalled and the process crashed; no in-world FPS recorded. Value is a reported language-selection screen FPS figure, not a measured average; world load stalled and crashed.",
+    "schema_version": "1.0",
+    "fps_reported": 30
   },
   {
     "id": "bench-ztrx-3050-001",
@@ -167,7 +199,7 @@
     "resolution": null,
     "graphics_settings": null,
     "test_scenario": "Lucia prologue into Jason's first mission",
-    "average_fps": 2,
+    "average_fps": null,
     "minimum_fps": 1,
     "maximum_fps": 3,
     "test_duration_minutes": 90,
@@ -181,7 +213,8 @@
     "tested_at": "2026-11-25",
     "collected_at": "2026-11-26T06:00:00Z",
     "reviewed": true,
-    "notes": "Single developer session of 90+ minutes without a crash; in-world 1–3 FPS. First in-mission kill verified by the original tracker from a public clip.",
-    "schema_version": "1.0"
+    "notes": "Single developer session of 90+ minutes without a crash; in-world 1–3 FPS. First in-mission kill verified by the original tracker from a public clip. Reported figure from the kill clip, not a measured average. The separate 90-minute stability session is developer-reported (E2) and recorded on the project page.",
+    "schema_version": "1.0",
+    "fps_reported": 2
   }
 ]

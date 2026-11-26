@@ -7,7 +7,7 @@
   "description": "ztrx is ZETTROX's build combining VIctory and hyphennn's victory-fork, tuned for NVIDIA cards. The developer's test notes record a single session of more than 90 minutes without a crash on a Windows 11 PC with an RTX 3050, playing from Lucia's prologue into Jason's first mission, \"Gone Fishing\". The original tracker verified the first kill with a gun in GTA VI on PC from a clip attributed to this build. In-world performance is 1–3 FPS and rendering is still poor: anything in shadow is black and bright scenes overexpose. Code was published on November 25; independent reproduction on other setups is still pending.",
   "status": "active",
   "current_stage": "S4",
-  "evidence_level": "E1",
+  "evidence_level": "E3",
   "latest_version": null,
   "repository_url": "https://github.com/Zettrox/ztrx",
   "website_url": null,
@@ -33,6 +33,15 @@
         "source-portwatch-tracker"
       ],
       "notes": "First in-mission kill verified by the original tracker from a public clip; 90+ minute crash-free developer session on RTX 3050. E1 reflects third-party verification of the milestone, not lab certification."
+    },
+    {
+      "date": "2026-11-26",
+      "stage": "S4",
+      "evidence_level": "E3",
+      "notes": "Evidence audit: downgraded E1 → E3. First-kill video was reviewed by a tracker but independent reproduction is still pending. The 90-minute stability session stays a separate developer-reported (E2) record; S5 not awarded.",
+      "source_ids": [
+        "src-portwatch-ztrx"
+      ]
     }
   ],
   "source_ids": [
@@ -49,12 +58,13 @@
     "description": "ztrx (ZETTROX) build: first verified in-mission kill in GTA VI on PC, 90-minute crash-free session on RTX 3050, 1–3 FPS in-world. Evidence and sources."
   },
   "verification": {
-    "verification_type": "E1-B · Independent Evidence Review",
-    "original_evidence": "Public gameplay clip of the first in-mission kill + developer test notes (90+ min session)",
-    "reviewer": "Editorial team (editor)",
+    "verification_type": "E3 · Community Reported",
+    "original_evidence": "Public clip of the first in-mission kill (Lucia prologue), reviewed by the original tracker; developer's own 90-minute stability log (separate, developer-reported).",
+    "reviewer": "Editorial team",
     "verified_date": "2026-11-26",
-    "verified_milestone": "S4 — In-Game Movement (first in-mission kill)",
-    "reproduction": "Independently verified by PortWatch VI from the public clip. NOT reproduced on our own hardware.",
-    "note": "E1 granted on third-party verification plus editorial review of the original evidence, per Methodology. It certifies the milestone event, not general stability."
-  }
+    "verified_milestone": "First in-mission kill (video evidence); 90-minute session (developer-reported, E2, separate record)",
+    "reproduction": "Not independently reproduced. Reproduction on other hardware is still pending; reviewing a public clip does not meet our E1 reproduction requirement.",
+    "note": "Downgraded from E1 to E3 on 2026-11-26 audit. The 90-minute no-crash session is kept as a separate developer-reported (E2) record and is NOT merged into the kill-video conclusion. S5 not awarded — the 90-minute session is developer-reported and lacks independently verifiable public session evidence."
+  },
+  "last_data_change": "2026-11-26"
 }

@@ -52,6 +52,7 @@
     "verified_date": "2026-11-26",
     "verified_milestone": "S4 — In-Game Movement (character movement + NPC interaction, ~4 FPS)",
     "reproduction": "Not reproducible — the build is private and was not released.",
-    "note": "Graded E2 despite the tracker's private viewing because no public artifact allows independent checking."
-  }
+    "note": "Graded E2 despite the tracker's private viewing because no public artifact allows independent checking. Two separate runs are documented and must not be conflated: (1) a private test where the tracker observed character movement and NPC interaction; (2) a public clip showing visual output from a different run with unlit rendering. The public video does NOT prove the movement claims. Reproduction is not independently available for either run."
+  },
+  "last_data_change": "2026-11-26"
 }

@@ -72,9 +72,10 @@ export function activityTimeline(): { label: string; value: number }[] {
 }
 
 export function gpuFpsRows() {
+  const best = (b: Benchmark) => b.average_fps ?? b.fps_reported ?? b.maximum_fps ?? b.minimum_fps ?? -1;
   return benchmarks
     .slice()
-    .sort((a, b) => (b.average_fps ?? -1) - (a.average_fps ?? -1))
+    .sort((a, b) => best(b) - best(a))
     .map((b) => {
       const gpu = gpuById.get(b.gpu_id);
       const proj = projectById.get(b.project_id);
@@ -83,7 +84,8 @@ export function gpuFpsRows() {
         sub: proj?.name,
         min: b.minimum_fps,
         max: b.maximum_fps,
-        avg: b.average_fps,
+        avg: b.average_fps ?? b.fps_reported,
+        reportedOnly: b.average_fps == null && b.fps_reported != null,
         href: gpu ? `/gpu/${gpu.slug}/` : undefined,
       };
     });
@@ -148,5 +150,15 @@ export function trackerStats() {
   const gpuTested = gpus.filter((g) => benchmarksForGpu(g.id).length > 0).length;
   const benchCount = benchmarks.length;
   const e1 = projects.filter((p) => p.evidence_level === "E1").length;
-  return { tracked, active, bootable, inGame, gpuTested, benchCount, e1 };
+  const benchWithFps = benchmarks.filter((b) => b.average_fps != null || b.fps_reported != null || b.minimum_fps != null || b.maximum_fps != null).length;
+  return { tracked, active, bootable, inGame, gpuTested, benchCount, benchWithFps, e1 };
+}
+
+/** Last real project activity: latest public test report or non-audit stage change. */
+export function lastActivity(p: Project): string | null {
+  const dates = [
+    ...updatesForProject(p.id).map((u) => u.published_at),
+    ...p.stage_history.filter((h) => !h.notes.startsWith("Evidence audit")).map((h) => h.date),
+  ];
+  return dates.length ? dates.sort().at(-1)! : null;
 }

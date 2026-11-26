@@ -4,7 +4,7 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import Chips from "../../components/Chips.astro";
 import {
   projects, STAGES, EVIDENCE, PROJECT_STATUS, fmtDateLong,
-  benchmarksForProject, gpuById, sourceById, updatesForProject,
+  benchmarksForProject, gpuById, sourceById, updatesForProject, lastActivity,
 } from "../../lib/data";
 import type { Project } from "../../lib/types";
 
@@ -84,8 +84,16 @@ const jsonLd = {
                 <dd class="text-fg mt-0.5">{PROJECT_STATUS[project.status]}</dd>
               </div>
               <div>
+                <dt class="label-caps">Last Activity</dt>
+                <dd class="text-fg mt-0.5 font-mono tnum">{fmtDateLong(lastActivity(project))}</dd>
+              </div>
+              <div>
                 <dt class="label-caps">Last Verified</dt>
                 <dd class="text-fg mt-0.5 font-mono tnum">{fmtDateLong(project.verified_at)}</dd>
+              </div>
+              <div>
+                <dt class="label-caps">Last Data Change</dt>
+                <dd class="text-fg mt-0.5 font-mono tnum">{fmtDateLong(project.last_data_change ?? project.verified_at)}</dd>
               </div>
               {project.github?.stars != null && (
                 <div>
@@ -219,14 +227,24 @@ const jsonLd = {
               <tbody>
                 {capabilities.map((c) => {
                   const reached = currentIdx >= stageOrder.indexOf(c.minStage);
+                  // Capability status follows the project's evidence grade — "reached" never
+                  // means independently verified unless the grade is E1.
+                  const statusMap: Record<string, { label: string; cls: string }> = {
+                    E1: { label: "Confirmed", cls: "chip-e1" },
+                    E2: { label: "Developer Reported", cls: "chip-e2" },
+                    E3: { label: "Community Reported", cls: "chip-e3" },
+                    E4: { label: "Unverified", cls: "chip-e4" },
+                    E5: { label: "Disputed", cls: "chip-e5" },
+                  };
+                  const st = statusMap[project.evidence_level] ?? { label: "Unverified", cls: "chip-e4" };
                   return (
                     <tr>
                       <td class="text-fg">{c.label}</td>
                       <td>
                         {reached ? (
-                          <span class="chip chip-e1">Verified</span>
+                          <span class={`chip ${st.cls}`}>{st.label}</span>
                         ) : (
-                          <span class="chip chip-neutral">Not Verified</span>
+                          <span class="chip chip-neutral">Not Reached</span>
                         )}
                       </td>
                     </tr>
@@ -235,7 +253,10 @@ const jsonLd = {
               </tbody>
             </table>
           </div>
-          <p class="text-xs text-fg-3 mt-2">"Not Verified" means no public evidence yet — it does not mean the capability failed.</p>
+          <p class="text-xs text-fg-3 mt-2">
+            Capability status follows the project's evidence grade: a capability is only "Confirmed" at E1
+            (independent reproduction). "Not Reached" means no public evidence yet — not that the capability failed.
+          </p>
         </section>
 
         <!-- Technical details -->
@@ -274,7 +295,7 @@ const jsonLd = {
                 <thead>
                   <tr>
                     <th>GPU</th><th>Scenario</th><th>OS</th>
-                    <th class="num">Avg FPS</th><th class="num">Min–Max</th><th class="num">Duration</th><th>Evidence</th>
+                    <th class="num">Reported FPS</th><th class="num">Min–Max</th><th class="num">Duration</th><th>Evidence</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -287,7 +308,9 @@ const jsonLd = {
                         </td>
                         <td class="text-fg-2 text-xs">{b.test_scenario}</td>
                         <td class="text-fg-2 text-xs">{b.operating_system ?? "—"}</td>
-                        <td class="num text-accent font-medium">{b.average_fps ?? "—"}</td>
+                        <td class="num text-accent font-medium">
+                          {b.average_fps ?? b.fps_reported ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : "—")}
+                        </td>
                         <td class="num text-fg-2">{b.minimum_fps ?? "—"}–{b.maximum_fps ?? "—"}</td>
                         <td class="num text-fg-2">{b.test_duration_minutes ? `${b.test_duration_minutes} min` : "—"}</td>
                         <td><Chips evidence={b.evidence_level} withName={false} /></td>

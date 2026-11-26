@@ -82,7 +82,7 @@ const jsonLd = {
           <thead>
             <tr>
               <th>Project</th><th>Scenario</th><th>OS</th><th>CPU</th><th class="num">RAM</th>
-              <th class="num">Avg FPS</th><th class="num">Min–Max</th><th class="num">Duration</th>
+              <th class="num">Reported FPS</th><th class="num">Min–Max</th><th class="num">Duration</th>
               <th>Evidence</th><th class="num">Tested</th>
             </tr>
           </thead>
@@ -98,7 +98,9 @@ const jsonLd = {
                   <td class="text-fg-2 text-xs">{b.operating_system ?? "—"}</td>
                   <td class="text-fg-2 text-xs">{b.cpu ?? "—"}</td>
                   <td class="num text-fg-2">{b.ram_gb ? `${b.ram_gb} GB` : "—"}</td>
-                  <td class="num text-accent font-medium">{b.average_fps ?? "—"}</td>
+                  <td class="num text-accent font-medium">
+                    {b.average_fps ?? b.fps_reported ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : "—")}
+                  </td>
                   <td class="num text-fg-2">{b.minimum_fps ?? "—"}–{b.maximum_fps ?? "—"}</td>
                   <td class="num text-fg-2">{b.test_duration_minutes ? `${b.test_duration_minutes} min` : "—"}</td>
                   <td><Chips evidence={b.evidence_level} withName={false} /></td>

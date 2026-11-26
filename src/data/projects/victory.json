@@ -64,5 +64,6 @@
     "verified_milestone": "S4 — In-Game Movement (owner-reported, unstable)",
     "reproduction": "Not independently reproduced. Controlled gameplay reachability is the owner's report.",
     "note": "Menus at ~30 FPS are directly observable in public material; in-game claims remain developer-reported."
-  }
+  },
+  "last_data_change": "2026-11-26"
 }

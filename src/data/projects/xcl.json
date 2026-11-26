@@ -55,6 +55,7 @@
     "verified_date": "2026-11-26",
     "verified_milestone": "S3 — Interactive (menu reachable)",
     "reproduction": "Reported by several independent testers; no single controlled reproduction.",
-    "note": "The 30 FPS figure applies to the language-selection screen only."
-  }
+    "note": "The 30 FPS figure applies to the language-selection screen only. S3 here means the language-selection menu responds to input (~30 FPS). In-world interaction has NOT been demonstrated — the world load stalls and crashes after the menu. Do not read S3 as character control inside the game."
+  },
+  "last_data_change": "2026-11-26"
 }

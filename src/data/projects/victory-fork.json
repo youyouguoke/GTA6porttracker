@@ -54,5 +54,6 @@
     "verified_milestone": "S4 — In-Game Movement (prologue with RT, ~3 FPS)",
     "reproduction": "Not independently reproduced.",
     "note": "The developer later corrected earlier FPS comparisons; current records reflect the corrected notes."
-  }
+  },
+  "last_data_change": "2026-11-26"
 }

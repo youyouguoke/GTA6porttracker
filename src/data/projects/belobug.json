@@ -7,7 +7,7 @@
   "description": "Belobug's VIctory fork targets AMD Radeon and is, per the original tracker's November 25 review, the furthest ahead visually: the open world looks close to the retail game — lit, with textures, people, vehicles, vegetation, water and sky. The tracker observed near-console open world and mission gameplay at about 8 FPS on an AMD Radeon RX 9070 XT 16 GB, Ryzen 7 9800X3D, 64 GB RAM, Windows 11. The owner now reports ray tracing working on AMD, though the README still describes the ray-tracing path as failing. The README reports 5–7 FPS (less while driving) and calls the build \"not playable yet\". The build needs about 22 GB of RAM and more than 16 GB of VRAM; nothing has been tested on NVIDIA or Intel yet.",
   "status": "active",
   "current_stage": "S4",
-  "evidence_level": "E1",
+  "evidence_level": "E3",
   "latest_version": null,
   "repository_url": "https://github.com/Belobug/VIctory-Belobug-AMD",
   "website_url": null,
@@ -34,6 +34,15 @@
         "source-portwatch-tracker"
       ],
       "notes": "Tracker observed open-world and mission gameplay at ~8 FPS on RX 9070 XT; owner reports ray tracing working on AMD. E1 reflects tracker observation, not lab certification."
+    },
+    {
+      "date": "2026-11-26",
+      "stage": "S4",
+      "evidence_level": "E3",
+      "notes": "Evidence audit: downgraded E1 → E3. The run was reviewed by a tracker from a public video, but no independent third-party reproduction exists, which E1 requires under our Methodology.",
+      "source_ids": [
+        "src-portwatch-belobug"
+      ]
     }
   ],
   "source_ids": [
@@ -50,12 +59,13 @@
     "description": "Belobug's AMD VIctory fork: near-console open world rendering at ~8 FPS on RX 9070 XT, ray tracing claims, hardware requirements and evidence."
   },
   "verification": {
-    "verification_type": "E1-B · Independent Evidence Review",
-    "original_evidence": "Public gameplay footage + project README test notes (RX 9070 XT, Ryzen 7 9800X3D, 64 GB)",
-    "reviewer": "Editorial team (editor)",
+    "verification_type": "E3 · Community Reported",
+    "original_evidence": "Public gameplay recording (open world + mission) reviewed by the original tracker; PortWatch VI article summarizing the run.",
+    "reviewer": "Editorial team",
     "verified_date": "2026-11-26",
-    "verified_milestone": "S4 — In-Game Movement (open world + mission gameplay)",
-    "reproduction": "Gameplay observed and verified by PortWatch VI. NOT reproduced on our own hardware.",
-    "note": "E1 granted on third-party verification plus editorial review of the original evidence. The README's ray-tracing claim is E2 and tracked separately."
-  }
+    "verified_milestone": "Open-world gameplay reported on RX 9070 XT (~8 FPS)",
+    "reproduction": "Not independently reproduced. No third-party reproduction of this run is publicly documented — a tracker reviewing a video is not reproduction.",
+    "note": "Downgraded from E1 to E3 on 2026-11-26 audit: our Methodology requires independent third-party reproduction for E1, and none exists for this run. The S4 stage stands on the public recording; the grade reflects that only one party's evidence exists."
+  },
+  "last_data_change": "2026-11-26"
 }

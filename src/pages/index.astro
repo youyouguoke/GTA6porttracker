@@ -152,9 +152,9 @@ const jsonLd = [
           <p class="text-xs text-fg-3 mt-1">S4 — character movement reached</p>
         </div>
         <div class="card p-4 sm:p-5">
-          <p class="label-caps">GPUs with Valid Tests</p>
+          <p class="label-caps">GPUs Tracked</p>
           <p class="font-mono text-[28px] sm:text-[32px] font-medium text-fg tnum mt-1">{stats.gpuTested}</p>
-          <p class="text-xs text-fg-3 mt-1">{stats.benchCount} sourced test records</p>
+          <p class="text-xs text-fg-3 mt-1">{stats.benchCount} sourced records · {stats.benchWithFps} with FPS · {stats.benchCount - stats.benchWithFps} without</p>
         </div>
       </div>
 
@@ -250,7 +250,7 @@ const jsonLd = [
       </div>
       <div class="card p-4 sm:p-5 mb-4">
         <p class="label-caps mb-1">Reported FPS by GPU</p>
-        <p class="text-[11px] text-fg-3 mb-4">Individual sourced records — different builds & scenarios, not comparable rankings. Bar = reported range; marker = average.</p>
+        <p class="text-[11px] text-fg-3 mb-4">Individual sourced records — different builds & scenarios, not comparable rankings. Bar = reported range; marker = reported/avg value.</p>
         <RangeBars rows={fpsRows} />
       </div>
       <div class="card overflow-x-auto">
@@ -260,7 +260,7 @@ const jsonLd = [
               <th>GPU</th>
               <th>Project</th>
               <th>Test Scenario</th>
-              <th class="num">Avg FPS</th>
+              <th class="num">Reported FPS</th>
               <th>Evidence</th>
             </tr>
           </thead>
@@ -281,7 +281,9 @@ const jsonLd = [
                     </a>
                   </td>
                   <td class="text-fg-2 text-xs">{b.test_scenario}</td>
-                  <td class="num text-accent font-medium">{b.average_fps}</td>
+                  <td class="num text-accent font-medium">
+                    {b.average_fps ?? b.fps_reported ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : "—")}
+                  </td>
                   <td><Chips evidence={b.evidence_level} withName={false} /></td>
                 </tr>
               );

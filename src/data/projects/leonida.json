@@ -59,6 +59,7 @@
     "verified_date": "2026-11-26",
     "verified_milestone": "S1 — Bootable (black frames)",
     "reproduction": "Not reproduced. Repository offline since the Take-Two DMCA notice; we do not link mirrors.",
-    "note": "DMCA fact is confirmed by the published notice; technical capability was never independently verified."
-  }
+    "note": "DMCA fact is confirmed by the published notice; technical capability was never independently verified. S1 is the historical best capability, not a current state: the executable ran but rendered frames stayed black. The project is discontinued and the repository is offline — this stage does not represent a currently runnable build."
+  },
+  "last_data_change": "2026-11-26"
 }

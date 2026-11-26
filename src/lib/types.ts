@@ -44,6 +44,7 @@ export interface Project {
   verified_at: string | null;
   reviewed_by: string | null;
   verification?: Verification;
+  last_data_change?: string;
   featured: boolean;
   seo: Seo;
 }
@@ -74,6 +75,7 @@ export interface Benchmark {
   graphics_settings: string | null;
   test_scenario: string | null;
   average_fps: number | null;
+  fps_reported: number | null;
   minimum_fps: number | null;
   maximum_fps: number | null;
   test_duration_minutes: number | null;
