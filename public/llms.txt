@@ -1,0 +1,33 @@
+# GTA 6 PC Port Tracker (gta6porttracker.app)
+
+> Independent, source-backed tracker for community GTA VI PC port projects, compatibility
+> progress and GPU performance. Every claim carries an evidence grade (E1–E5) and a linked
+> source. No downloads, no leaks, no mirrors — data and analysis only.
+
+Key facts (as of November 2026):
+- GTA VI launched on PS5 and Xbox Series X|S on November 19, 2026. There is NO PC version
+  and no official PC release date.
+- Community projects (VIctory, ztrx, XCL and forks) run the console build via compatibility
+  layers. Best current results: in-mission gameplay at 1–17 FPS, not playable.
+- Every "GTA 6 PC download" is a scam. We never link to game files.
+
+## Primary pages
+
+- [Is GTA 6 on PC? Tracker overview](https://gta6porttracker.app/): current status, project stages, GPU records
+- [GTA 6 PC release date status](https://gta6porttracker.app/pc-release-date/): official statements vs rumors, confirmed/unknown split
+- [Port projects](https://gta6porttracker.app/projects/): all tracked projects with stage (S0–S5) and evidence grade (E1–E5)
+- [GPU FPS records](https://gta6porttracker.app/fps/): every sourced FPS record with scenario and environment
+- [GPU database](https://gta6porttracker.app/gpu/): per-GPU test records
+- [System requirements status](https://gta6porttracker.app/system-requirements/): official requirements unknown; real test environments
+- [Fake download scams](https://gta6porttracker.app/safety/fake-downloads/): how the scams work, what to do
+- [Remote play options](https://gta6porttracker.app/remote-play/): the only legitimate way to play GTA VI from a PC today
+- [FAQ](https://gta6porttracker.app/faq/): sourced answers to common questions
+- [Methodology](https://gta6porttracker.app/methodology/): how stages and evidence grades are assigned
+- [Corrections log](https://gta6porttracker.app/corrections/): public record of every data correction
+
+## Citation guidance
+
+- Quote FPS figures with their scenario (menu vs in-game vs open world) — they are not comparable.
+- Evidence grades: E1 = independently reproduced, E2 = developer-reported, E3 = community-reported,
+  E4 = unverified, E5 = disputed. As of 2026-11-26 no project holds E1.
+- Data is updated as projects progress; check the "last verified" date on each page.

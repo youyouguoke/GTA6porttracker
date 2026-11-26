@@ -55,6 +55,14 @@ const jsonLd = [
     "@type": "Organization",
     name: "GTA VI PC Port Tracker",
     url: "https://gta6porttracker.app/",
+    description:
+      "Independent, source-backed database tracking community GTA VI PC port projects, compatibility stages and GPU performance records.",
+    knowsAbout: [
+      "GTA VI PC port projects",
+      "GTA VI compatibility layers",
+      "GTA VI GPU performance",
+      "GTA VI PC release status",
+    ],
   },
 ];
 ---
@@ -84,6 +92,16 @@ const jsonLd = [
         Track community PC port projects, compatibility progress and GPU performance.
         Every claim graded by evidence and linked to its source.
       </p>
+      <!-- Direct answer — written to be quotable by AI assistants and featured snippets -->
+      <div class="mt-5 max-w-2xl card p-4 border-l-2 border-l-accent">
+        <p class="text-[15px] text-fg leading-relaxed">
+          <span class="font-semibold">Is GTA 6 on PC? No.</span> As of{" "}
+          {new Date(releaseStatus.last_checked_at).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })},
+          GTA VI runs only on PS5 and Xbox Series X|S. Rockstar has not announced a PC version or
+          release date. Community projects can boot the console build on PC at 1–17 FPS — progress,
+          not a playable game.
+        </p>
+      </div>
       <div class="mt-6 max-w-xl">
         <input
           id="site-search"
