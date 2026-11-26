@@ -40,15 +40,16 @@ const activityRanges = (() => {
   });
 })();
 
-/** Decorative card art, cycled by index. Not project screenshots. */
-const cardArt = [
-  "/images/project-card-1.jpg",
-  "/images/memory-virtualization-pipeline.jpg",
-  "/images/syscall-interception-matrix.jpg",
-  "/images/bvh-ray-tracing-structure.jpg",
-  "/images/leonida-runtime-engine-wireframe-mesh.jpg",
-  "/images/project-vice-layer-microkernel-emblem.jpg",
-];
+/** Card art per project slug — one image per project, never cycled.
+ *  Projects without an entry render no banner until artwork is provided. */
+const cardArt: Record<string, string> = {
+  "americas-recomp": "/images/project-card-1.jpg",
+  belobug: "/images/memory-virtualization-pipeline.jpg",
+  cgbj: "/images/syscall-interception-matrix.jpg",
+  "dexnom-victory": "/images/bvh-ray-tracing-structure.jpg",
+  leonida: "/images/leonida-runtime-engine-wireframe-mesh.jpg",
+  tuxbox: "/images/project-vice-layer-microkernel-emblem.jpg",
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -142,9 +143,9 @@ const jsonLd = {
     </div>
 
     <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="project-grid">
-      {projects.map((p, i) => (
+      {projects.map((p) => (
         <div data-stage={p.current_stage} data-evidence={p.evidence_level}>
-          <ProjectCard project={p} image={cardArt[i % cardArt.length]} />
+          <ProjectCard project={p} image={cardArt[p.slug]} />
         </div>
       ))}
     </div>
