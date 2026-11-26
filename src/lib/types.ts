@@ -3,6 +3,16 @@ export interface Seo {
   description: string;
 }
 
+export interface Verification {
+  verification_type: string;
+  original_evidence: string;
+  reviewer: string;
+  verified_date: string;
+  verified_milestone: string;
+  reproduction: string;
+  note?: string;
+}
+
 export interface StageHistoryEntry {
   stage: string;
   date: string;
@@ -33,6 +43,7 @@ export interface Project {
   updated_at: string;
   verified_at: string | null;
   reviewed_by: string | null;
+  verification?: Verification;
   featured: boolean;
   seo: Seo;
 }

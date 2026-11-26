@@ -1,0 +1,49 @@
+---
+interface Props {
+  manufacturer: string;
+  architecture?: string | null;
+  memoryGb?: number | null;
+  name: string;
+}
+
+const { manufacturer, architecture, memoryGb, name } = Astro.props;
+const isNvidia = manufacturer === "NVIDIA";
+const brandColor = isNvidia ? "#76B900" : "#ED1C24";
+const vramPct = memoryGb ? Math.min(100, (memoryGb / 24) * 100) : 0;
+---
+
+<div class="relative h-24 overflow-hidden border-b border-border-soft bg-canvas flex items-center px-5">
+  {/* subtle circuit texture */}
+  <svg class="absolute inset-0 w-full h-full opacity-[0.12]" aria-hidden="true">
+    <defs>
+      <pattern id="circ" width="28" height="28" patternUnits="userSpaceOnUse">
+        <path d="M0 14h10l4-4h14M14 28V18l-4-4" stroke="#A3AFBF" stroke-width="0.75" fill="none"></path>
+        <circle cx="14" cy="14" r="1.5" fill="#A3AFBF"></circle>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#circ)"></rect>
+  </svg>
+  <div class="relative flex items-center gap-4 w-full">
+    <div
+      class="w-11 h-11 rounded-lg flex items-center justify-center shrink-0 font-mono font-bold text-[17px]"
+      style={`background:${brandColor}1f;color:${brandColor};border:1px solid ${brandColor}55`}
+      aria-hidden="true"
+    >
+      {isNvidia ? "N" : "A"}
+    </div>
+    <div class="min-w-0 flex-1">
+      <p class="font-mono text-[11px] tracking-[0.14em] font-semibold" style={`color:${brandColor}`}>
+        {manufacturer.toUpperCase()}
+      </p>
+      <p class="text-[12px] text-fg-2 truncate">{architecture ?? "Architecture unspecified"}</p>
+    </div>
+    {memoryGb != null && (
+      <div class="text-right shrink-0">
+        <p class="font-mono tnum text-[20px] font-semibold text-fg leading-none">{memoryGb}<span class="text-[11px] text-fg-3 ml-0.5">GB</span></p>
+        <div class="w-20 h-1 rounded-full bg-elevated mt-1.5 overflow-hidden">
+          <div class="h-full rounded-full" style={`width:${vramPct}%;background:${brandColor}`}></div>
+        </div>
+      </div>
+    )}
+  </div>
+</div>

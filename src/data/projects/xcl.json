@@ -11,19 +11,34 @@
   "latest_version": null,
   "repository_url": "https://github.com/xcl-dev/xcl",
   "website_url": null,
-  "platform": ["Windows", "Linux"],
-  "technologies": ["Compatibility layer"],
-  "github": { "stars": 8348, "forks": null, "note": "Stars as recorded by the original tracker on 2026-11-26" },
+  "platform": [
+    "Windows",
+    "Linux"
+  ],
+  "technologies": [
+    "Compatibility layer"
+  ],
+  "github": {
+    "stars": 8348,
+    "forks": null,
+    "note": "Stars as recorded by the original tracker on 2026-11-26"
+  },
   "stage_history": [
     {
       "stage": "S3",
       "date": "2026-11-24",
       "evidence_level": "E3",
-      "source_ids": ["source-xcl-issue-646", "source-portwatch-tracker"],
+      "source_ids": [
+        "source-xcl-issue-646",
+        "source-portwatch-tracker"
+      ],
       "notes": "Testers reached the language screen at ~30 FPS; world load stalls and the GPU watchdog ends runs 3–14 minutes in."
     }
   ],
-  "source_ids": ["source-portwatch-tracker", "source-xcl-issue-646"],
+  "source_ids": [
+    "source-portwatch-tracker",
+    "source-xcl-issue-646"
+  ],
   "created_at": "2026-11-26T06:00:00Z",
   "updated_at": "2026-11-26T06:00:00Z",
   "verified_at": "2026-11-26T06:00:00Z",
@@ -32,5 +47,14 @@
   "seo": {
     "title": "XCL — GTA VI PC Port Progress, Tester Reports & Status",
     "description": "XCL compatibility layer: GTA VI menu milestone at ~30 FPS, world-loading watchdog crashes, tester reports and evidence sources."
+  },
+  "verification": {
+    "verification_type": "E3 · Community-Reported",
+    "original_evidence": "Multiple public tester reports (language screen ~30 FPS; world-load crashes)",
+    "reviewer": "Editorial team (editor)",
+    "verified_date": "2026-11-26",
+    "verified_milestone": "S3 — Interactive (menu reachable)",
+    "reproduction": "Reported by several independent testers; no single controlled reproduction.",
+    "note": "The 30 FPS figure applies to the language-selection screen only."
   }
 }

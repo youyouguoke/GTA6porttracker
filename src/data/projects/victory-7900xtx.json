@@ -11,19 +11,35 @@
   "latest_version": null,
   "repository_url": "https://github.com/avatarmanz/VIctory-7900XTX",
   "website_url": null,
-  "platform": ["Windows"],
-  "technologies": ["Compatibility layer", "VIctory fork", "AMD Radeon"],
-  "github": { "stars": 1057, "forks": null, "note": "Stars as recorded by the original tracker on 2026-11-26" },
+  "platform": [
+    "Windows"
+  ],
+  "technologies": [
+    "Compatibility layer",
+    "VIctory fork",
+    "AMD Radeon"
+  ],
+  "github": {
+    "stars": 1057,
+    "forks": null,
+    "note": "Stars as recorded by the original tracker on 2026-11-26"
+  },
   "stage_history": [
     {
       "stage": "S4",
       "date": "2026-11-25",
       "evidence_level": "E3",
-      "source_ids": ["source-reddit-avatarmanz-playable", "source-portwatch-tracker"],
+      "source_ids": [
+        "source-reddit-avatarmanz-playable",
+        "source-portwatch-tracker"
+      ],
       "notes": "On-foot outdoors 11–17 FPS; street chases 6–10 FPS on RX 7900 XTX. README-reported figures."
     }
   ],
-  "source_ids": ["source-portwatch-tracker", "source-reddit-avatarmanz-playable"],
+  "source_ids": [
+    "source-portwatch-tracker",
+    "source-reddit-avatarmanz-playable"
+  ],
   "created_at": "2026-11-26T06:00:00Z",
   "updated_at": "2026-11-26T06:00:00Z",
   "verified_at": "2026-11-26T06:00:00Z",
@@ -32,5 +48,14 @@
   "seo": {
     "title": "VIctory-7900XTX (AvatarManz) — GTA VI at 11–17 FPS on RX 7900 XTX",
     "description": "AvatarManz's speed-tuned VIctory fork on RX 7900 XTX: 11–17 FPS on foot, 6–10 in chases. Test environment and evidence."
+  },
+  "verification": {
+    "verification_type": "E3 · Community-Reported",
+    "original_evidence": "Public Reddit video + README figures (RX 7900 XTX: 11–17 FPS on foot)",
+    "reviewer": "Editorial team (editor)",
+    "verified_date": "2026-11-26",
+    "verified_milestone": "S4 — In-Game Movement",
+    "reproduction": "Video is public; no independent hardware reproduction.",
+    "note": "FPS ranges are README-reported."
   }
 }

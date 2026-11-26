@@ -112,6 +112,7 @@ export const EVIDENCE: Record<string, { name: string; desc: string }> = {
 
 export const PROJECT_STATUS: Record<string, string> = {
   active: "Active",
+  inactive: "Inactive",
   paused: "Paused",
   archived: "Archived",
   discontinued: "Discontinued",

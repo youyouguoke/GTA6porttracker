@@ -11,19 +11,31 @@
   "latest_version": null,
   "repository_url": null,
   "website_url": null,
-  "platform": ["Windows"],
-  "technologies": ["Compatibility layer", "VIctory/XCL based", "Private code"],
+  "platform": [
+    "Windows"
+  ],
+  "technologies": [
+    "Compatibility layer",
+    "VIctory/XCL based",
+    "Private code"
+  ],
   "github": null,
   "stage_history": [
     {
       "stage": "S4",
       "date": "2026-11-24",
       "evidence_level": "E2",
-      "source_ids": ["source-portwatch-tracker", "source-reddit-cgbj-video"],
+      "source_ids": [
+        "source-portwatch-tracker",
+        "source-reddit-cgbj-video"
+      ],
       "notes": "Private build: character movement and NPC interaction reported by the tracker; ~20 FPS average claimed; code private, not independently reproducible."
     }
   ],
-  "source_ids": ["source-portwatch-tracker", "source-reddit-cgbj-video"],
+  "source_ids": [
+    "source-portwatch-tracker",
+    "source-reddit-cgbj-video"
+  ],
   "created_at": "2026-11-26T06:00:00Z",
   "updated_at": "2026-11-26T06:00:00Z",
   "verified_at": "2026-11-26T06:00:00Z",
@@ -32,5 +44,14 @@
   "seo": {
     "title": "CGBJ — Private GTA VI Build with Reported Character Movement",
     "description": "CGBJ private VIctory/XCL build: reported character movement and NPC interaction at ~20 FPS, evidence limits and what remains unverified."
+  },
+  "verification": {
+    "verification_type": "E2 · Developer-Reported (Private Build)",
+    "original_evidence": "Private demonstration reviewed by the original tracker; public clip does not name the project",
+    "reviewer": "Editorial team (editor)",
+    "verified_date": "2026-11-26",
+    "verified_milestone": "S4 — In-Game Movement (character movement + NPC interaction, ~4 FPS)",
+    "reproduction": "Not reproducible — the build is private and was not released.",
+    "note": "Graded E2 despite the tracker's private viewing because no public artifact allows independent checking."
   }
 }

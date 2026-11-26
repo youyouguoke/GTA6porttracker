@@ -4,6 +4,7 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import Chips from "../../components/Chips.astro";
 import Donut from "../../components/Donut.astro";
 import RangeBars from "../../components/RangeBars.astro";
+import GpuBrand from "../../components/GpuBrand.astro";
 import { gpus, benchmarksForGpu, projectById, fmtDateLong, gpuFpsRows } from "../../lib/data";
 
 const fpsRows = gpuFpsRows();
@@ -31,10 +32,7 @@ const archDist = Object.entries(
   color: ["#56A8F5", "#E5A93D", "#B48CE8", "#718096"][i % 4],
 }));
 
-const cardPhoto = (manufacturer: string) =>
-  manufacturer === "AMD"
-    ? "/images/amd-radeon-rx-7900-xtx-graphics-card.jpg"
-    : "/images/nvidia-geforce-rtx-4090-graphics-card.jpg";
+const cardPhoto = null;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -98,14 +96,7 @@ const jsonLd = {
         const best = benches.filter((b) => b.average_fps !== null).sort((a, b) => (b.average_fps ?? 0) - (a.average_fps ?? 0))[0];
         return (
           <article class="card hover:border-[#384b60] transition-colors overflow-hidden">
-            <div class="h-24 overflow-hidden border-b border-border-soft">
-              <img
-                src={cardPhoto(g.manufacturer)}
-                alt={`Illustrative ${g.manufacturer} graphics card photo (generic, not the tested card)`}
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
+            <GpuBrand manufacturer={g.manufacturer} architecture={g.architecture} memoryGb={g.memory_gb} name={g.name} />
             <div class="p-4 sm:p-5">
               <div class="flex items-start justify-between gap-3">
                 <div>

@@ -9,9 +9,13 @@ interface Props {
   color?: string;
   height?: number;
   yLabel?: string;
+  pointsB?: Point[];
+  colorB?: string;
+  legendA?: string;
+  legendB?: string;
 }
 
-const { points, color = "#56A8F5", height = 180, yLabel } = Astro.props;
+const { points, color = "#56A8F5", height = 180, yLabel, pointsB, colorB = "#E5A93D", legendA, legendB } = Astro.props;
 
 const W = 600;
 const H = 200;
@@ -20,19 +24,24 @@ const PAD_R = 12;
 const PAD_T = 14;
 const PAD_B = 30;
 
-const max = Math.max(3, ...points.map((p) => p.value));
+const max = Math.max(3, ...points.map((p) => p.value), ...(pointsB ?? []).map((p) => p.value));
 const innerW = W - PAD_L - PAD_R;
 const innerH = H - PAD_T - PAD_B;
-const stepX = points.length > 1 ? innerW / (points.length - 1) : innerW;
 
-const coords = points.map((p, i) => ({
-  x: PAD_L + i * stepX,
-  y: PAD_T + innerH - (p.value / max) * innerH,
-  ...p,
-}));
+function toCoords(pts: Point[]) {
+  const stepX = pts.length > 1 ? innerW / (pts.length - 1) : innerW;
+  return pts.map((p, i) => ({
+    x: PAD_L + i * stepX,
+    y: PAD_T + innerH - (p.value / max) * innerH,
+    ...p,
+  }));
+}
+const coords = toCoords(points);
+const coordsB = pointsB ? toCoords(pointsB) : null;
 
 const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
 const areaPath = `${linePath} L${(PAD_L + innerW).toFixed(1)},${(PAD_T + innerH).toFixed(1)} L${PAD_L},${(PAD_T + innerH).toFixed(1)} Z`;
+const linePathB = coordsB ? coordsB.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ") : "";
 
 const yTicks = [0, Math.round(max / 2), max];
 const gid = `ag-${Math.random().toString(36).slice(2, 8)}`;
@@ -64,12 +73,30 @@ const gid = `ag-${Math.random().toString(36).slice(2, 8)}`;
   })}
   <path d={areaPath} fill={`url(#${gid})`}></path>
   <path d={linePath} fill="none" stroke={color} stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
+  {coordsB && <path d={linePathB} fill="none" stroke={colorB} stroke-width="2" stroke-dasharray="5,3" stroke-linejoin="round" stroke-linecap="round"></path>}
   {coords.map((c) => (
     <g>
       <circle cx={c.x} cy={c.y} r="3.5" fill="#0B0F14" stroke={color} stroke-width="2"></circle>
       <text x={c.x} y={H - 10} text-anchor="middle" fill="#718096" font-size="9.5" font-family="ui-monospace,monospace">{c.label}</text>
-      <text x={c.x} y={c.y - 8} text-anchor="middle" fill="#A3AFBF" font-size="10" font-family="ui-monospace,monospace">{c.value}</text>
+      {c.value > 0 && <text x={c.x} y={c.y - 8} text-anchor="middle" fill="#A3AFBF" font-size="10" font-family="ui-monospace,monospace">{c.value}</text>}
     </g>
+  ))}
+  {coordsB && coordsB.map((c) => (
+    <circle cx={c.x} cy={c.y} r="3" fill="#0B0F14" stroke={colorB} stroke-width="2"></circle>
   ))}
   {yLabel && <text x={PAD_L} y={9} fill="#718096" font-size="9" font-family="ui-monospace,monospace" letter-spacing="1">{yLabel}</text>}
 </svg>
+{(legendA || legendB) && (
+  <div class="flex items-center gap-4 mt-2 text-[11px] text-fg-3 font-mono">
+    {legendA && (
+      <span class="flex items-center gap-1.5">
+        <span class="inline-block w-4 h-0.5" style={`background:${color}`}></span>{legendA}
+      </span>
+    )}
+    {legendB && (
+      <span class="flex items-center gap-1.5">
+        <span class="inline-block w-4 h-0.5" style={`background:${colorB}`}></span>{legendB}
+      </span>
+    )}
+  </div>
+)}

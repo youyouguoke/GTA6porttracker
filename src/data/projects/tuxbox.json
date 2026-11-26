@@ -11,19 +11,28 @@
   "latest_version": null,
   "repository_url": null,
   "website_url": null,
-  "platform": ["Linux"],
-  "technologies": ["Proton", "Wine"],
+  "platform": [
+    "Linux"
+  ],
+  "technologies": [
+    "Proton",
+    "Wine"
+  ],
   "github": null,
   "stage_history": [
     {
       "stage": "S2",
       "date": "2026-11-25",
       "evidence_level": "E3",
-      "source_ids": ["source-portwatch-tracker"],
+      "source_ids": [
+        "source-portwatch-tracker"
+      ],
       "notes": "Proton run on RTX 4070 Ti SUPER logged the story intro at 9m41s before crashing; player control unverified."
     }
   ],
-  "source_ids": ["source-portwatch-tracker"],
+  "source_ids": [
+    "source-portwatch-tracker"
+  ],
   "created_at": "2026-11-26T06:00:00Z",
   "updated_at": "2026-11-26T06:00:00Z",
   "verified_at": "2026-11-26T06:00:00Z",
@@ -32,5 +41,14 @@
   "seo": {
     "title": "TuxBox — GTA VI on Linux via Proton: First Screens and Intro Log",
     "description": "TuxBox Proton attempt: GTA VI story intro logged at 9m41s on RTX 4070 Ti SUPER before a crash. Evidence level and test details."
+  },
+  "verification": {
+    "verification_type": "E3 · Community-Reported",
+    "original_evidence": "Run record under Linux/Proton (RTX 4070 Ti SUPER)",
+    "reviewer": "Editorial team (editor)",
+    "verified_date": "2026-11-26",
+    "verified_milestone": "S2 — Visual Output (story intro reached at 9m41s, then crash)",
+    "reproduction": "Single recorded run; no independent repeat.",
+    "note": "No FPS figure was reported; the record documents progression and crash, not performance."
   }
 }

@@ -115,9 +115,9 @@
     "resolution": null,
     "graphics_settings": null,
     "test_scenario": "Opening room rendering",
-    "average_fps": 3,
-    "minimum_fps": 2,
-    "maximum_fps": 5,
+    "average_fps": null,
+    "minimum_fps": 7,
+    "maximum_fps": 8,
     "test_duration_minutes": null,
     "operating_system": "Windows 11",
     "driver_version": null,
@@ -126,9 +126,9 @@
       "source-portwatch-tracker"
     ],
     "tested_at": "2026-11-25",
-    "collected_at": "2026-11-26T06:00:00Z",
+    "collected_at": "2026-11-26T08:00:00Z",
     "reviewed": true,
-    "notes": "Opening room at ~2–5 FPS (walls, characters, lamps visible). Developer README separately measures 8–10 FPS in first rooms with optional switches.",
+    "notes": "Opening room rendering. The developer withdrew an earlier ~3 FPS comparison; corrected notes report about 7–8 FPS in the opening rooms, with stability still open.",
     "schema_version": "1.0"
   },
   {

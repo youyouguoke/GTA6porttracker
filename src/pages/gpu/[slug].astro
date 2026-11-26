@@ -31,6 +31,40 @@ const jsonLd = {
       {gpu.manufacturer}{gpu.architecture ? ` · ${gpu.architecture}` : ""}{gpu.memory_gb ? ` · ${gpu.memory_gb} GB memory` : ""}
     </p>
 
+    <!-- Hardware spec visualization -->
+    <div class="card mt-6 p-5">
+      <p class="label-caps mb-4">Hardware Profile</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4">
+        <div>
+          <p class="label-caps">Manufacturer</p>
+          <p class="text-fg mt-1 font-medium">{gpu.manufacturer}</p>
+        </div>
+        <div>
+          <p class="label-caps">Architecture</p>
+          <p class="text-fg mt-1 font-medium">{gpu.architecture ?? "—"}</p>
+        </div>
+        <div>
+          <p class="label-caps">Memory</p>
+          <p class="text-fg mt-1 font-medium font-mono tnum">{gpu.memory_gb ? `${gpu.memory_gb} GB` : "—"}</p>
+        </div>
+        <div>
+          <p class="label-caps">Test Records</p>
+          <p class="text-fg mt-1 font-medium font-mono tnum">{benches.length}</p>
+        </div>
+      </div>
+      {gpu.memory_gb != null && (
+        <div class="mt-5">
+          <div class="flex items-baseline justify-between mb-1.5">
+            <span class="text-xs text-fg-3">VRAM relative to the largest tested card (24 GB)</span>
+            <span class="font-mono tnum text-xs text-fg-2">{Math.round((gpu.memory_gb / 24) * 100)}%</span>
+          </div>
+          <div class="h-2 rounded-full bg-elevated overflow-hidden">
+            <div class="h-full rounded-full bg-info" style={`width:${Math.min(100, (gpu.memory_gb / 24) * 100)}%`}></div>
+          </div>
+        </div>
+      )}
+    </div>
+
     {limited && (
       <div class="card mt-6 p-4 border-l-2 border-l-warn">
         <p class="text-[13px] text-warn font-medium">Limited sample size</p>

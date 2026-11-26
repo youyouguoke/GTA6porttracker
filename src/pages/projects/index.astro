@@ -4,11 +4,41 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import Donut from "../../components/Donut.astro";
 import AreaChart from "../../components/AreaChart.astro";
-import { projects, STAGES, EVIDENCE, stageDistribution, evidenceDistribution, activityTimeline } from "../../lib/data";
+import { projects, updates, STAGES, EVIDENCE, stageDistribution, evidenceDistribution } from "../../lib/data";
 
 const stageDist = stageDistribution();
 const evidenceDist = evidenceDistribution();
-const activity = activityTimeline();
+
+// Development activity: split by event type, pre-rendered per time range.
+// Sources: updates (public test reports) + stage_history (verified stage changes).
+// Repository commits are intentionally excluded — they are not verified progress.
+const activityRanges = (() => {
+  const events = [
+    ...updates.map((u) => ({ date: u.published_at, type: "report" as const })),
+    ...projects.flatMap((p) => p.stage_history.map((h) => ({ date: h.date, type: "stage" as const }))),
+  ];
+  const last = Math.max(...events.map((e) => new Date(e.date + "T00:00:00Z").getTime()));
+  return [7, 30, 90].map((span) => {
+    const buckets = span <= 7 ? 7 : span <= 30 ? 15 : 15;
+    const stepMs = (span * 86400000) / buckets;
+    const start = last - span * 86400000;
+    const mk = (type: "report" | "stage") => {
+      const counts = new Array(buckets).fill(0);
+      events.filter((e) => e.type === type).forEach((e) => {
+        const t = new Date(e.date + "T00:00:00Z").getTime();
+        if (t >= start) {
+          const idx = Math.min(buckets - 1, Math.floor((t - start) / stepMs));
+          counts[idx] += 1;
+        }
+      });
+      return counts.map((value, i) => {
+        const bd = new Date(start + i * stepMs);
+        return { label: `${bd.toLocaleString("en-US", { month: "short", timeZone: "UTC" })} ${bd.getUTCDate()}`, value };
+      });
+    };
+    return { span, reports: mk("report"), stages: mk("stage") };
+  });
+})();
 
 /** Decorative card art, cycled by index. Not project screenshots. */
 const cardArt = [
@@ -60,9 +90,28 @@ const jsonLd = {
     <!-- Charts: real derived data -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
       <div class="card lg:col-span-2 p-4 sm:p-5">
-        <p class="label-caps mb-1">Development Activity — Public Reports</p>
-        <p class="text-[11px] text-fg-3 mb-3">Sourced events per day (updates + verified stage changes)</p>
-        <AreaChart points={activity} color="#E5A93D" height={180} yLabel="EVENTS" />
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <p class="label-caps">Development Activity</p>
+          <div class="flex gap-1" role="group" aria-label="Chart time range">
+            {activityRanges.map((r, i) => (
+              <button
+                data-range-btn={r.span}
+                class:list={["range-btn px-2.5 py-1 rounded text-[11px] font-mono border transition-colors", i === 1 ? "border-accent text-accent" : "border-border text-fg-3 hover:text-fg-2"]}
+              >
+                {r.span}D
+              </button>
+            ))}
+          </div>
+        </div>
+        {activityRanges.map((r, i) => (
+          <div data-range-panel={r.span} class:list={[i === 1 ? "" : "hidden"]}>
+            <AreaChart points={r.reports} pointsB={r.stages} color="#56A8F5" colorB="#E5A93D" legendA="Public test reports" legendB="Verified stage changes" height={190} />
+          </div>
+        ))}
+        <p class="text-[11px] text-fg-3 mt-3 leading-relaxed">
+          Sourced tracker events only — public test reports and verified stage changes. Repository commit
+          counts are excluded: commits do not represent verified technical progress.
+        </p>
       </div>
       <div class="card p-4 sm:p-5 flex flex-col justify-between gap-5">
         <div>
@@ -112,6 +161,23 @@ const jsonLd = {
   </div>
 
   <script>
+    // Range toggle for the development activity chart
+    document.querySelectorAll("[data-range-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const span = btn.getAttribute("data-range-btn");
+        document.querySelectorAll("[data-range-panel]").forEach((p) => {
+          p.classList.toggle("hidden", p.getAttribute("data-range-panel") !== span);
+        });
+        document.querySelectorAll("[data-range-btn]").forEach((b) => {
+          const on = b.getAttribute("data-range-btn") === span;
+          b.classList.toggle("border-accent", on);
+          b.classList.toggle("text-accent", on);
+          b.classList.toggle("border-border", !on);
+          b.classList.toggle("text-fg-3", !on);
+        });
+      });
+    });
+
     const state: Record<string, string> = { stage: "all", evidence: "all" };
     const params = new URLSearchParams(location.search);
     if (params.get("stage")) state.stage = params.get("stage")!;

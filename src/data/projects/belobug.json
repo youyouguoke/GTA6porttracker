@@ -11,19 +11,35 @@
   "latest_version": null,
   "repository_url": "https://github.com/Belobug/VIctory-Belobug-AMD",
   "website_url": null,
-  "platform": ["Windows"],
-  "technologies": ["Compatibility layer", "VIctory fork", "AMD Radeon"],
-  "github": { "stars": 1671, "forks": 299, "note": "Stars/forks as recorded by the original tracker on 2026-11-26" },
+  "platform": [
+    "Windows"
+  ],
+  "technologies": [
+    "Compatibility layer",
+    "VIctory fork",
+    "AMD Radeon"
+  ],
+  "github": {
+    "stars": 1671,
+    "forks": 299,
+    "note": "Stars/forks as recorded by the original tracker on 2026-11-26"
+  },
   "stage_history": [
     {
       "stage": "S4",
       "date": "2026-11-25",
       "evidence_level": "E1",
-      "source_ids": ["source-reddit-belobug-trickshot", "source-portwatch-tracker"],
+      "source_ids": [
+        "source-reddit-belobug-trickshot",
+        "source-portwatch-tracker"
+      ],
       "notes": "Tracker observed open-world and mission gameplay at ~8 FPS on RX 9070 XT; owner reports ray tracing working on AMD. E1 reflects tracker observation, not lab certification."
     }
   ],
-  "source_ids": ["source-portwatch-tracker", "source-reddit-belobug-trickshot"],
+  "source_ids": [
+    "source-portwatch-tracker",
+    "source-reddit-belobug-trickshot"
+  ],
   "created_at": "2026-11-26T06:00:00Z",
   "updated_at": "2026-11-26T06:00:00Z",
   "verified_at": "2026-11-26T06:00:00Z",
@@ -32,5 +48,14 @@
   "seo": {
     "title": "Belobug VIctory-Belobug-AMD — GTA VI on RX 9070 XT at 8 FPS",
     "description": "Belobug's AMD VIctory fork: near-console open world rendering at ~8 FPS on RX 9070 XT, ray tracing claims, hardware requirements and evidence."
+  },
+  "verification": {
+    "verification_type": "E1-B · Independent Evidence Review",
+    "original_evidence": "Public gameplay footage + project README test notes (RX 9070 XT, Ryzen 7 9800X3D, 64 GB)",
+    "reviewer": "Editorial team (editor)",
+    "verified_date": "2026-11-26",
+    "verified_milestone": "S4 — In-Game Movement (open world + mission gameplay)",
+    "reproduction": "Gameplay observed and verified by PortWatch VI. NOT reproduced on our own hardware.",
+    "note": "E1 granted on third-party verification plus editorial review of the original evidence. The README's ray-tracing claim is E2 and tracked separately."
   }
 }

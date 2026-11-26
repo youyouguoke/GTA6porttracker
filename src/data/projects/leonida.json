@@ -11,15 +11,25 @@
   "latest_version": null,
   "repository_url": null,
   "website_url": null,
-  "platform": ["Windows"],
-  "technologies": ["Static recompilation"],
-  "github": { "stars": 32312, "forks": 3007, "note": "Stars/forks at takedown, per original tracker and GitHub DMCA notice" },
+  "platform": [
+    "Windows"
+  ],
+  "technologies": [
+    "Static recompilation"
+  ],
+  "github": {
+    "stars": 32312,
+    "forks": 3007,
+    "note": "Stars/forks at takedown, per original tracker and GitHub DMCA notice"
+  },
   "stage_history": [
     {
       "stage": "S1",
       "date": "2026-11-23",
       "evidence_level": "E2",
-      "source_ids": ["source-portwatch-tracker"],
+      "source_ids": [
+        "source-portwatch-tracker"
+      ],
       "notes": "The GTA VI executable ran; every presented frame stayed black."
     }
   ],
@@ -29,7 +39,10 @@
     "repos_disabled": 3007,
     "note": "GitHub processed Take-Two's notice against the full fork network. The notice identifies the GitHub repository and forks; it does not establish what happened to the project's Discord."
   },
-  "source_ids": ["source-portwatch-tracker", "source-github-dmca-taketwo-2026-11-24"],
+  "source_ids": [
+    "source-portwatch-tracker",
+    "source-github-dmca-taketwo-2026-11-24"
+  ],
   "created_at": "2026-11-26T06:00:00Z",
   "updated_at": "2026-11-26T06:00:00Z",
   "verified_at": "2026-11-26T06:00:00Z",
@@ -38,5 +51,14 @@
   "seo": {
     "title": "Leonida — GTA VI Recompilation Project & Take-Two DMCA Record",
     "description": "Leonida static recompilation project: final status, the November 24 Take-Two DMCA notice covering 3,007 forks, last verified state and sources."
+  },
+  "verification": {
+    "verification_type": "E2 · Developer-Reported",
+    "original_evidence": "Project repository (now offline) + GitHub DMCA notice 2026-11-24",
+    "reviewer": "Editorial team (editor)",
+    "verified_date": "2026-11-26",
+    "verified_milestone": "S1 — Bootable (black frames)",
+    "reproduction": "Not reproduced. Repository offline since the Take-Two DMCA notice; we do not link mirrors.",
+    "note": "DMCA fact is confirmed by the published notice; technical capability was never independently verified."
   }
 }
