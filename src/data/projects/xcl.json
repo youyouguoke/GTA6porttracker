@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "project-xcl",
+  "slug": "xcl",
+  "name": "XCL",
+  "short_description": "Wine-style compatibility layer running Xbox game code natively; GTA VI reaches its menus on the main branch.",
+  "description": "XCL is a Wine-style compatibility layer that runs game code natively rather than recompiling it. On its main branch, GTA VI gets past its menus into the world for several testers, but the screen stays on a loading spinner and a GPU watchdog ends each run 3 to 14 minutes in, on both AMD and NVIDIA hardware. A November 24 tester report (issue #646) describes a Windows 10 run on an RTX 3060 reaching the language selection screen at around 30 FPS before the world load stalled and crashed. An unmerged NVIDIA branch reportedly reaches the world at about 5 FPS with parts of the picture missing. The project remains unverified for sustained gameplay.",
+  "status": "active",
+  "current_stage": "S3",
+  "evidence_level": "E3",
+  "latest_version": null,
+  "repository_url": "https://github.com/xcl-dev/xcl",
+  "website_url": null,
+  "platform": ["Windows", "Linux"],
+  "technologies": ["Compatibility layer"],
+  "github": { "stars": 8348, "forks": null, "note": "Stars as recorded by the original tracker on 2026-11-26" },
+  "stage_history": [
+    {
+      "stage": "S3",
+      "date": "2026-11-24",
+      "evidence_level": "E3",
+      "source_ids": ["source-xcl-issue-646", "source-portwatch-tracker"],
+      "notes": "Testers reached the language screen at ~30 FPS; world load stalls and the GPU watchdog ends runs 3–14 minutes in."
+    }
+  ],
+  "source_ids": ["source-portwatch-tracker", "source-xcl-issue-646"],
+  "created_at": "2026-11-26T06:00:00Z",
+  "updated_at": "2026-11-26T06:00:00Z",
+  "verified_at": "2026-11-26T06:00:00Z",
+  "reviewed_by": "editor",
+  "featured": true,
+  "seo": {
+    "title": "XCL — GTA VI PC Port Progress, Tester Reports & Status",
+    "description": "XCL compatibility layer: GTA VI menu milestone at ~30 FPS, world-loading watchdog crashes, tester reports and evidence sources."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "project-tuxbox",
+  "slug": "tuxbox",
+  "name": "TuxBox",
+  "short_description": "Linux/Proton attempt that drew GTA VI's first screens and logged the story intro before crashing.",
+  "description": "TuxBox approaches GTA VI through Proton on Linux rather than a custom compatibility layer. On November 24 it drew GTA VI's first screen — a visible player-selection prompt under Proton. A November 25 Proton test on an RTX 4070 Ti SUPER logged the story intro at 9 minutes 41 seconds, then crashed. The test leaves visible output quality, player control and frame pacing unverified. It remains an early but notable data point for Linux compatibility.",
+  "status": "active",
+  "current_stage": "S2",
+  "evidence_level": "E3",
+  "latest_version": null,
+  "repository_url": null,
+  "website_url": null,
+  "platform": ["Linux"],
+  "technologies": ["Proton", "Wine"],
+  "github": null,
+  "stage_history": [
+    {
+      "stage": "S2",
+      "date": "2026-11-25",
+      "evidence_level": "E3",
+      "source_ids": ["source-portwatch-tracker"],
+      "notes": "Proton run on RTX 4070 Ti SUPER logged the story intro at 9m41s before crashing; player control unverified."
+    }
+  ],
+  "source_ids": ["source-portwatch-tracker"],
+  "created_at": "2026-11-26T06:00:00Z",
+  "updated_at": "2026-11-26T06:00:00Z",
+  "verified_at": "2026-11-26T06:00:00Z",
+  "reviewed_by": "editor",
+  "featured": false,
+  "seo": {
+    "title": "TuxBox — GTA VI on Linux via Proton: First Screens and Intro Log",
+    "description": "TuxBox Proton attempt: GTA VI story intro logged at 9m41s on RTX 4070 Ti SUPER before a crash. Evidence level and test details."
+  }
+}

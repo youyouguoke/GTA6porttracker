@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "project-americas-recomp",
+  "slug": "americas-recomp",
+  "name": "americas-recomp",
+  "short_description": "AnyPS5-based fork testing PS5 shader recompilation on the Xbox build. Repository offline since Nov 23; no frame rendered.",
+  "description": "americas-recomp was a fork of AnyPS5 that tested whether the PS5 port tool's RDNA2 shader recompiler can handle the Xbox build of GTA VI. It took a different technical route from the compatibility-layer projects: relinker plus shader recompilation. The repository went offline on November 23 — it answers 404 while its owner's account remains active, and no DMCA notice naming it has been published. It never rendered a frame; vertex layout, blend and descriptor state were derived from the executable. We do not infer a legal reason for the repository's disappearance.",
+  "status": "unknown",
+  "current_stage": "S0",
+  "evidence_level": "E4",
+  "latest_version": null,
+  "repository_url": null,
+  "website_url": null,
+  "platform": ["Windows"],
+  "technologies": ["Relinker", "Shader recompiler", "AnyPS5 fork"],
+  "github": { "stars": 586, "forks": null, "note": "Stars at last record before the repository went offline" },
+  "stage_history": [
+    {
+      "stage": "S0",
+      "date": "2026-11-23",
+      "evidence_level": "E4",
+      "source_ids": ["source-portwatch-tracker"],
+      "notes": "No frame rendered; repository 404 since Nov 23 with no published DMCA notice. Status unknown."
+    }
+  ],
+  "source_ids": ["source-portwatch-tracker"],
+  "created_at": "2026-11-26T06:00:00Z",
+  "updated_at": "2026-11-26T06:00:00Z",
+  "verified_at": "2026-11-26T06:00:00Z",
+  "reviewed_by": "editor",
+  "featured": false,
+  "seo": {
+    "title": "americas-recomp — AnyPS5-Based GTA VI Recompilation Attempt",
+    "description": "americas-recomp: PS5 shader-recompiler approach to GTA VI on PC. Repository offline, no frame rendered, status unknown."
+  }
+}

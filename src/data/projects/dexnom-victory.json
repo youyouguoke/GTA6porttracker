@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "project-dexnom-victory",
+  "slug": "dexnom-victory",
+  "name": "DexNom/VIctory",
+  "short_description": "DexNom's VIctory fork reaching in-world gameplay at about 3 FPS.",
+  "description": "DexNom's VIctory fork is one of the community compatibility-layer efforts running the GTA VI executable in-game. The original tracker records it reaching menus, the world and basic playable movement at about 3 FPS, with story progress limited. Public verification is thin compared with the leading builds; treat its reported state as community-reported until independent testers reproduce it.",
+  "status": "active",
+  "current_stage": "S4",
+  "evidence_level": "E3",
+  "latest_version": null,
+  "repository_url": "https://github.com/DexNom/VIctory",
+  "website_url": null,
+  "platform": ["Windows"],
+  "technologies": ["Compatibility layer", "VIctory fork"],
+  "github": { "stars": 985, "forks": null, "note": "Stars as recorded by the original tracker on 2026-11-26" },
+  "stage_history": [
+    {
+      "stage": "S4",
+      "date": "2026-11-25",
+      "evidence_level": "E3",
+      "source_ids": ["source-portwatch-tracker"],
+      "notes": "Menus, world and basic playable movement recorded at ~3 FPS by the original tracker."
+    }
+  ],
+  "source_ids": ["source-portwatch-tracker"],
+  "created_at": "2026-11-26T06:00:00Z",
+  "updated_at": "2026-11-26T06:00:00Z",
+  "verified_at": "2026-11-26T06:00:00Z",
+  "reviewed_by": "editor",
+  "featured": false,
+  "seo": {
+    "title": "DexNom/VIctory — GTA VI Fork Status at ~3 FPS",
+    "description": "DexNom's VIctory fork: in-world gameplay reported at ~3 FPS. Stage, evidence level and sources."
+  }
+}

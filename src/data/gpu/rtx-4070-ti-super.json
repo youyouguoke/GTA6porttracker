@@ -1,0 +1,22 @@
+{
+  "id": "gpu-rtx-4070-ti-super",
+  "slug": "rtx-4070-ti-super",
+  "name": "GeForce RTX 4070 Ti SUPER",
+  "manufacturer": "NVIDIA",
+  "architecture": "Ada Lovelace",
+  "memory_gb": 16,
+  "seo": {
+    "title": "GTA VI on RTX 4070 Ti SUPER — TuxBox Proton Test",
+    "description": "GTA VI story intro logged at 9m41s under Proton on RTX 4070 Ti SUPER before crashing. Test record and evidence."
+  },
+  "schema_version": "1.0",
+  "product_url": null,
+  "benchmark_ids": [
+    "bench-tuxbox-4070tis-001"
+  ],
+  "source_ids": [
+    "source-portwatch-tracker"
+  ],
+  "created_at": "2026-11-26T06:00:00Z",
+  "updated_at": "2026-11-26T06:00:00Z"
+}

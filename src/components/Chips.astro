@@ -1,0 +1,21 @@
+---
+import { STAGES, EVIDENCE, stageChipClass, evidenceChipClass } from "../lib/data";
+
+interface Props {
+  stage?: string;
+  evidence?: string;
+  withName?: boolean;
+}
+const { stage, evidence, withName = true } = Astro.props;
+---
+
+{stage && (
+  <span class={stageChipClass(stage)} title={STAGES[stage]?.desc}>
+    {stage}{withName && <span class="hidden sm:inline">· {STAGES[stage]?.name}</span>}
+  </span>
+)}
+{evidence && (
+  <span class={evidenceChipClass(evidence)} title={EVIDENCE[evidence]?.desc}>
+    {evidence}{withName && <span class="hidden sm:inline">· {EVIDENCE[evidence]?.name}</span>}
+  </span>
+)}

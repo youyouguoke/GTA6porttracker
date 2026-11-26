@@ -1,0 +1,309 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Chips from "../../components/Chips.astro";
+import {
+  projects, STAGES, EVIDENCE, PROJECT_STATUS, fmtDateLong,
+  benchmarksForProject, gpuById, sourceById, updatesForProject,
+} from "../../lib/data";
+import type { Project } from "../../lib/types";
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project } = Astro.props as { project: Project };
+const benches = benchmarksForProject(project.id);
+const relatedUpdates = updatesForProject(project.id);
+const stageOrder = ["S0", "S1", "S2", "S3", "S4", "S5"];
+const currentIdx = stageOrder.indexOf(project.current_stage);
+
+const capabilities = [
+  { label: "Booting", minStage: "S1" },
+  { label: "Visual Output", minStage: "S2" },
+  { label: "Input / Interaction", minStage: "S3" },
+  { label: "In-Game Movement", minStage: "S4" },
+  { label: "Sustained Session (30+ min)", minStage: "S5" },
+];
+
+const related = projects.filter((p) => p.id !== project.id && p.current_stage === project.current_stage).slice(0, 3);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: project.seo.title,
+  description: project.seo.description,
+  dateModified: project.updated_at,
+  author: { "@type": "Organization", name: "GTA VI PC Port Tracker" },
+};
+---
+
+<Base title={project.seo.title} description={project.seo.description} jsonLd={jsonLd}>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: "/", label: "Home" }, { href: "/projects/", label: "Projects" }, { label: project.name }]} />
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6">
+      <!-- Main column -->
+      <div class="min-w-0">
+        <h1 class="text-[28px] sm:text-[32px] font-semibold leading-[1.2] tracking-tight text-fg">{project.name}</h1>
+        <p class="mt-2 text-[15px] text-fg-2 leading-relaxed">{project.short_description}</p>
+
+        <!-- Status panel -->
+        <div class="card mt-6">
+          <div class="card-header">Current Status</div>
+          <div class="p-5">
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <Chips stage={project.current_stage} evidence={project.evidence_level} />
+              <span class:list={["chip", project.status === "active" ? "chip-e1" : project.status === "discontinued" ? "chip-e5" : "chip-neutral"]}>
+                {PROJECT_STATUS[project.status]}
+              </span>
+            </div>
+            <!-- Stage scale -->
+            <div class="flex gap-1 mb-4" aria-label={`Stage ${project.current_stage} of S0–S5`}>
+              {stageOrder.map((s, i) => (
+                <div
+                  class:list={[
+                    "h-1.5 flex-1 rounded-sm",
+                    i < currentIdx ? "bg-ok" : i === currentIdx ? "bg-accent" : "bg-border-soft",
+                  ]}
+                  title={`${s} ${STAGES[s].name}`}
+                />
+              ))}
+            </div>
+            <dl class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-3 text-[13px]">
+              <div>
+                <dt class="label-caps">Stage</dt>
+                <dd class="text-fg mt-0.5">{project.current_stage} — {STAGES[project.current_stage].name}</dd>
+              </div>
+              <div>
+                <dt class="label-caps">Evidence</dt>
+                <dd class="text-fg mt-0.5">{project.evidence_level} — {EVIDENCE[project.evidence_level].name}</dd>
+              </div>
+              <div>
+                <dt class="label-caps">Last Verified</dt>
+                <dd class="text-fg mt-0.5 font-mono tnum">{fmtDateLong(project.verified_at)}</dd>
+              </div>
+              {project.github?.stars != null && (
+                <div>
+                  <dt class="label-caps">GitHub Stars</dt>
+                  <dd class="text-fg mt-0.5 font-mono tnum">{project.github.stars.toLocaleString()}</dd>
+                </div>
+              )}
+              {project.latest_version && (
+                <div>
+                  <dt class="label-caps">Latest Version</dt>
+                  <dd class="text-fg mt-0.5 font-mono">{project.latest_version}</dd>
+                </div>
+              )}
+            </dl>
+            <p class="text-xs text-fg-3 mt-4 leading-relaxed">
+              Stage reflects the best verified capability, not a completion percentage. Evidence grade:
+              {" "}{EVIDENCE[project.evidence_level].desc}.
+            </p>
+          </div>
+        </div>
+
+        <!-- About -->
+        <section class="mt-8">
+          <h2 class="text-[22px] font-semibold text-fg mb-3">About This Project</h2>
+          <p class="text-[15px] text-fg-2 leading-relaxed">{project.description}</p>
+        </section>
+
+        {project.takedown && (
+          <section class="mt-8">
+            <h2 class="text-[22px] font-semibold text-fg mb-3">Takedown Record</h2>
+            <div class="card p-5 border-l-2 border-l-danger">
+              <p class="text-[14px] text-fg leading-relaxed">
+                On <span class="font-mono tnum">{fmtDateLong(project.takedown.date)}</span>, GitHub processed a
+                Take-Two DMCA notice covering this project and <span class="font-semibold text-danger">{project.takedown.repos_disabled.toLocaleString()} forked repositories</span>.
+              </p>
+              <p class="text-[13px] text-fg-2 mt-2 leading-relaxed">{project.takedown.note}</p>
+              <a href={project.takedown.notice_url} target="_blank" rel="nofollow noopener" class="text-[13px] text-info hover:text-accent mt-2 inline-block">
+                Read the public DMCA notice on GitHub ↗
+              </a>
+              <p class="text-xs text-fg-3 mt-3">We do not link to remaining copies or mirrors.</p>
+            </div>
+          </section>
+        )}
+
+        <!-- Compatibility -->
+        <section class="mt-8">
+          <h2 class="text-[22px] font-semibold text-fg mb-3">Current Compatibility</h2>
+          <div class="card overflow-x-auto">
+            <table class="ttable min-w-[420px]">
+              <thead>
+                <tr><th>Capability</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                {capabilities.map((c) => {
+                  const reached = currentIdx >= stageOrder.indexOf(c.minStage);
+                  return (
+                    <tr>
+                      <td class="text-fg">{c.label}</td>
+                      <td>
+                        {reached ? (
+                          <span class="chip chip-e1">Verified</span>
+                        ) : (
+                          <span class="chip chip-neutral">Not Verified</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-fg-3 mt-2">"Not Verified" means no public evidence yet — it does not mean the capability failed.</p>
+        </section>
+
+        <!-- Technical details -->
+        <section class="mt-8">
+          <h2 class="text-[22px] font-semibold text-fg mb-3">Technical Details</h2>
+          <div class="card p-5">
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-[13px]">
+              <div>
+                <dt class="label-caps">Approach</dt>
+                <dd class="text-fg mt-0.5">{project.technologies.join(" · ") || "—"}</dd>
+              </div>
+              <div>
+                <dt class="label-caps">Platform</dt>
+                <dd class="text-fg mt-0.5">{project.platform.join(" · ") || "—"}</dd>
+              </div>
+              {project.repository_url && (
+                <div class="sm:col-span-2">
+                  <dt class="label-caps">Repository</dt>
+                  <dd class="mt-0.5">
+                    <a href={project.repository_url} target="_blank" rel="nofollow noopener" class="font-mono text-[13px]">
+                      {project.repository_url.replace("https://github.com/", "github.com/")} ↗
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        </section>
+
+        <!-- Test results -->
+        {benches.length > 0 && (
+          <section class="mt-8">
+            <h2 class="text-[22px] font-semibold text-fg mb-3">Latest Test Results</h2>
+            <div class="card overflow-x-auto">
+              <table class="ttable min-w-[680px]">
+                <thead>
+                  <tr>
+                    <th>GPU</th><th>Scenario</th><th>OS</th>
+                    <th class="num">Avg FPS</th><th class="num">Min–Max</th><th class="num">Duration</th><th>Evidence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {benches.map((b) => {
+                    const g = gpuById.get(b.gpu_id);
+                    return (
+                      <tr>
+                        <td>
+                          <a href={`/gpu/${g?.slug}/`} class="text-fg hover:text-accent no-underline hover:no-underline">{g?.name}</a>
+                        </td>
+                        <td class="text-fg-2 text-xs">{b.test_scenario}</td>
+                        <td class="text-fg-2 text-xs">{b.operating_system ?? "—"}</td>
+                        <td class="num text-accent font-medium">{b.average_fps ?? "—"}</td>
+                        <td class="num text-fg-2">{b.minimum_fps ?? "—"}–{b.maximum_fps ?? "—"}</td>
+                        <td class="num text-fg-2">{b.test_duration_minutes ? `${b.test_duration_minutes} min` : "—"}</td>
+                        <td><Chips evidence={b.evidence_level} withName={false} /></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-fg-3 mt-2">Single-run results. Limited sample size — not a definitive benchmark. Full notes on each GPU page.</p>
+          </section>
+        )}
+
+        <!-- Development history -->
+        <section class="mt-8">
+          <h2 class="text-[22px] font-semibold text-fg mb-3">Development History</h2>
+          <div class="space-y-3">
+            {project.stage_history
+              .slice()
+              .sort((a, b) => b.date.localeCompare(a.date))
+              .map((h) => (
+                <div class="card p-4 flex gap-4">
+                  <span class="text-xs text-fg-3 font-mono tnum shrink-0 pt-0.5">{fmtDateLong(h.date)}</span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                      <Chips stage={h.stage} evidence={h.evidence_level} withName={false} />
+                    </div>
+                    <p class="text-[13px] text-fg-2 leading-relaxed">{h.notes}</p>
+                  </div>
+                </div>
+              ))}
+          </div>
+        </section>
+
+        <!-- Related updates -->
+        {relatedUpdates.length > 0 && (
+          <section class="mt-8">
+            <h2 class="text-[22px] font-semibold text-fg mb-3">Related Updates</h2>
+            <div class="space-y-3">
+              {relatedUpdates.map((u) => (
+                <div class="card p-4">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-xs text-fg-3 font-mono tnum">{fmtDateLong(u.published_at)}</span>
+                    <Chips evidence={u.evidence_level} withName={false} />
+                  </div>
+                  <p class="text-[14px] font-medium text-fg">{u.title}</p>
+                  <p class="text-[13px] text-fg-2 mt-1 leading-relaxed">{u.summary}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="space-y-6">
+        <div class="card">
+          <div class="card-header">Evidence & Sources</div>
+          <div class="divide-y divide-border-soft">
+            {project.source_ids.map((id) => {
+              const s = sourceById.get(id);
+              if (!s) return null;
+              return (
+                <div class="px-4 py-3">
+                  <a href={s.url} target="_blank" rel="nofollow noopener" class="text-[13px] font-medium text-info hover:text-accent">
+                    {s.name} ↗
+                  </a>
+                  <p class="text-xs text-fg-3 mt-0.5">{s.type} · checked {fmtDateLong(s.collected_at)}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {related.length > 0 && (
+          <div class="card">
+            <div class="card-header">Related Projects</div>
+            <div class="divide-y divide-border-soft">
+              {related.map((p) => (
+                <a href={`/projects/${p.slug}/`} class="block px-4 py-3 no-underline hover:no-underline hover:bg-elevated">
+                  <p class="text-[13px] font-medium text-fg">{p.name}</p>
+                  <div class="flex gap-1.5 mt-1">
+                    <Chips stage={p.current_stage} evidence={p.evidence_level} withName={false} />
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="card p-4">
+          <p class="label-caps mb-2">Report an Error</p>
+          <p class="text-xs text-fg-3 leading-relaxed">
+            Something wrong on this page? Corrections are reviewed and logged publicly.
+          </p>
+          <a href="/corrections/" class="text-xs text-info hover:text-accent mt-2 inline-block">How corrections work →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

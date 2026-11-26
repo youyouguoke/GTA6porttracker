@@ -1,0 +1,131 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { releaseStatus, sourceById, fmtDateLong } from "../lib/data";
+
+const officialStatusLabel: Record<string, string> = {
+  not_announced: "Not Announced",
+  announced: "Officially Announced",
+  released: "Released",
+  unknown: "Unknown",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "GTA 6 PC Release Date — Official Status",
+  url: "https://gta6porttracker.app/pc-release-date/",
+  dateModified: releaseStatus.last_checked_at,
+};
+---
+
+<Base
+  title="GTA 6 PC Release Date — Official Status (Last Checked Nov 26, 2026)"
+  description="Is GTA 6 coming to PC? Rockstar has announced no PC version. Official sources, Take-Two statements, the unconfirmed Q1 2027 report, and what remains unknown."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "PC Release Date" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      GTA 6 PC Release Date
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      Current official status, what Rockstar and Take-Two have actually said, and how to read the rumors.
+    </p>
+
+    <!-- Status banner -->
+    <div class="card mt-8">
+      <div class="card-header">Current Official Status</div>
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div>
+            <p class="label-caps mb-1">Official PC Release</p>
+            <p class="text-[30px] sm:text-[34px] font-semibold text-warn leading-tight">
+              {officialStatusLabel[releaseStatus.status]}
+            </p>
+          </div>
+          <div>
+            <p class="label-caps mb-1">Confirmed Platforms</p>
+            <p class="text-[15px] text-fg font-medium">PlayStation 5 · Xbox Series X|S</p>
+            <p class="text-xs text-fg-3 font-mono tnum mt-0.5">Released November 19, 2026</p>
+          </div>
+          <div>
+            <p class="label-caps mb-1">Last Verified</p>
+            <p class="text-[13px] text-fg-2 font-mono tnum">{fmtDateLong(releaseStatus.last_checked_at)}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">What Rockstar Has Officially Announced</h2>
+      <div class="space-y-4 text-[15px] text-fg-2 leading-relaxed">
+        <p>
+          Rockstar's only platform announcement covers consoles. Its delay notice — moving the game to
+          <span class="text-fg font-medium"> November 19, 2026</span> — names PlayStation 5 and Xbox Series X|S,
+          and no other platform has been added since.
+        </p>
+        <p>
+          Take-Two's own paperwork agrees. The company's Q2 FY2027 earnings release (filed with the SEC on
+          November 9, 2026) lists Grand Theft Auto VI for PS5 and Xbox Series X|S only. In the same filing,
+          other Take-Two titles carry PC tags — GTA VI does not.
+        </p>
+        <p>
+          Asked about PC by Bloomberg in May 2026, Take-Two CEO Strauss Zelnick said Rockstar
+          <em> "always starts on console"</em> and that serving the core console audience comes first.
+          On the November earnings call he deferred PC questions to Rockstar: information about new versions
+          <em> "always comes from our labels."</em>
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">Confirmed Information</h2>
+      <div class="card divide-y divide-border-soft">
+        {[
+          ["GTA VI launched on PS5 and Xbox Series X|S on November 19, 2026", "Rockstar / Take-Two"],
+          ["No PC version has been announced", "Rockstar channels, checked " + fmtDateLong(releaseStatus.last_checked_at)],
+          ["GTA VI is not listed on Steam, Epic Games Store or Rockstar Games Launcher", "Storefront checks, Nov 2026"],
+          ["Take-Two's SEC filing lists console platforms only", "SEC Q2 FY2027 earnings release"],
+        ].map(([fact, src]) => (
+          <div class="px-4 sm:px-5 py-3.5 flex items-start justify-between gap-4">
+            <p class="text-[14px] text-fg">{fact}</p>
+            <span class="text-xs text-fg-3 shrink-0 text-right">{src}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">What Remains Unknown</h2>
+      <ul class="space-y-3 text-[15px] text-fg-2 leading-relaxed list-none">
+        <li class="flex gap-3"><span class="text-warn shrink-0">—</span>Whether a PC version is in development (almost certainly yes by series tradition, but unannounced).</li>
+        <li class="flex gap-3"><span class="text-warn shrink-0">—</span>The PC release window. A GamesBeat report citing four unnamed industry sources claims <span class="text-fg">Q1 2027</span>; Rockstar and Take-Two have not confirmed it, and we label it a rumor.</li>
+        <li class="flex gap-3"><span class="text-warn shrink-0">—</span>PC system requirements, storefront, pricing, and whether GTA VI Online ships alongside it (Bloomberg reporting points to late 2027 for multiplayer, also unconfirmed).</li>
+      </ul>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">Official Sources</h2>
+      <div class="card divide-y divide-border-soft">
+        {releaseStatus.source_ids.map((id) => {
+          const s = sourceById.get(id);
+          if (!s) return null;
+          return (
+            <div class="px-4 sm:px-5 py-3.5">
+              <a href={s.url} target="_blank" rel="nofollow noopener" class="text-[14px] font-medium text-info hover:text-accent">
+                {s.name} ↗
+              </a>
+              <p class="text-xs text-fg-3 mt-0.5">{s.publisher} · published {s.published_at ?? "—"} · checked {fmtDateLong(s.collected_at)}</p>
+            </div>
+          );
+        })}
+      </div>
+      <p class="text-xs text-fg-3 mt-3">
+        This page is re-verified against official channels on every data update. Last checked
+        <span class="font-mono tnum"> {fmtDateLong(releaseStatus.last_checked_at)}</span>.
+      </p>
+    </section>
+  </div>
+</Base>

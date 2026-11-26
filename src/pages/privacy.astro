@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+---
+
+<Base
+  title="Privacy Policy — GTA VI PC Port Tracker"
+  description="Privacy policy: minimal data collection, no accounts, no sale of data. Analytics and cookie practices explained."
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "Privacy Policy" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">Privacy Policy</h1>
+    <p class="mt-2 text-xs text-fg-3 font-mono tnum">Last updated: November 26, 2026</p>
+
+    <div class="mt-8 space-y-8 text-[15px] text-fg-2 leading-relaxed">
+      <section>
+        <h2 class="text-[20px] font-semibold text-fg mb-3">Data We Collect</h2>
+        <p>
+          This site has no accounts, no comment systems, and no contact forms that store data on our servers.
+          We collect the minimum needed to operate: standard server logs (IP address, user agent, requested
+          URL) retained by our hosting provider, Cloudflare, under its own privacy policy.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-[20px] font-semibold text-fg mb-3">Analytics</h2>
+        <p>
+          If analytics are enabled, we use privacy-respecting, aggregate-only measurement. Where required by
+          applicable law (including GDPR and ePrivacy rules), non-essential tracking is disabled until you
+          consent. We do not use advertising trackers and we do not sell or share personal data.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-[20px] font-semibold text-fg mb-3">Cookies</h2>
+        <p>
+          We use no third-party advertising cookies. Any functional cookies (for example, remembering a filter
+          preference) stay on your device and are not transmitted to us.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-[20px] font-semibold text-fg mb-3">Your Rights</h2>
+        <p>
+          Depending on your jurisdiction you may have rights to access, correct, or delete personal data.
+          Because we hold essentially no personal data beyond transient server logs, most requests can be
+          answered immediately. Contact
+          <a href="mailto:editor@gta6porttracker.app" class="text-info hover:text-accent"> editor@gta6porttracker.app</a>.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-[20px] font-semibold text-fg mb-3">Changes</h2>
+        <p>Material changes to this policy are noted on this page with an updated date.</p>
+      </section>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,155 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  jsonLd?: object | object[];
+}
+
+const { title, description, canonical, jsonLd } = Astro.props;
+const site = "https://gta6porttracker.app";
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site).href;
+
+const nav = [
+  { href: "/", label: "Overview" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/gpu/", label: "GPU Database" },
+  { href: "/updates/", label: "Updates" },
+  { href: "/faq/", label: "FAQ" },
+];
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="GTA VI PC Port Tracker" />
+    <meta name="twitter:card" content="summary" />
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(Array.isArray(jsonLd) ? jsonLd : [jsonLd])} />
+    )}
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="border-b border-border bg-card sticky top-0 z-40">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2 no-underline hover:no-underline shrink-0">
+          <span class="font-mono text-[13px] font-semibold tracking-[0.08em] text-fg">
+            GTA VI <span class="text-accent">TRACKER</span>
+          </span>
+        </a>
+        <nav class="hidden md:flex items-center gap-1" aria-label="Main">
+          {nav.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                "px-3 py-1.5 rounded text-[13px] no-underline hover:no-underline transition-colors",
+                isActive(item.href)
+                  ? "bg-elevated text-fg border border-border"
+                  : "text-fg-2 hover:text-fg border border-transparent",
+              ]}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <button
+          id="mobile-menu-btn"
+          class="md:hidden w-9 h-9 flex items-center justify-center rounded border border-border bg-elevated text-fg-2"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 4h12M2 8h12M2 12h12" />
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-card">
+        <nav class="px-4 py-3 flex flex-col gap-1" aria-label="Mobile">
+          {nav.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                "px-3 py-2.5 rounded text-sm no-underline hover:no-underline",
+                isActive(item.href) ? "bg-elevated text-fg" : "text-fg-2",
+              ]}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a href="/about/" class="px-3 py-2.5 rounded text-sm text-fg-2 no-underline hover:no-underline">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-border bg-card mt-16">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+          <div>
+            <p class="label-caps mb-3">Explore</p>
+            <ul class="space-y-2 text-[13px]">
+              <li><a href="/" class="text-fg-2 hover:text-fg">Overview</a></li>
+              <li><a href="/projects/" class="text-fg-2 hover:text-fg">Projects</a></li>
+              <li><a href="/gpu/" class="text-fg-2 hover:text-fg">GPU Database</a></li>
+              <li><a href="/updates/" class="text-fg-2 hover:text-fg">Updates</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="label-caps mb-3">Information</p>
+            <ul class="space-y-2 text-[13px]">
+              <li><a href="/methodology/" class="text-fg-2 hover:text-fg">Methodology</a></li>
+              <li><a href="/sources/" class="text-fg-2 hover:text-fg">Sources</a></li>
+              <li><a href="/corrections/" class="text-fg-2 hover:text-fg">Corrections</a></li>
+              <li><a href="/faq/" class="text-fg-2 hover:text-fg">FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="label-caps mb-3">About</p>
+            <ul class="space-y-2 text-[13px]">
+              <li><a href="/about/" class="text-fg-2 hover:text-fg">About Us</a></li>
+              <li><a href="/about/#contact" class="text-fg-2 hover:text-fg">Contact</a></li>
+              <li><a href="/privacy/" class="text-fg-2 hover:text-fg">Privacy Policy</a></li>
+              <li><a href="/about/#disclaimer" class="text-fg-2 hover:text-fg">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-10 pt-6 border-t border-border-soft">
+          <p class="text-xs text-fg-3 leading-relaxed max-w-3xl">
+            GTA VI PC Port Tracker is an independent community tracking project and is not affiliated with
+            Rockstar Games or Take-Two Interactive. We do not host or link to game files, cracked builds,
+            or leaked assets. All data comes from public sources, cited on each page.
+          </p>
+          <p class="text-xs text-fg-3 mt-3 font-mono">
+            © 2026 gta6porttracker.app · Data last verified <span class="tnum">2026-11-26</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      btn?.addEventListener("click", () => {
+        const open = menu?.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(!open));
+      });
+    </script>
+  </body>
+</html>

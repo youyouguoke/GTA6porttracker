@@ -1,0 +1,22 @@
+{
+  "id": "gpu-rx-9070-xt",
+  "slug": "rx-9070-xt",
+  "name": "Radeon RX 9070 XT",
+  "manufacturer": "AMD",
+  "architecture": "RDNA 4",
+  "memory_gb": 16,
+  "seo": {
+    "title": "GTA VI on Radeon RX 9070 XT — PC Port Benchmarks",
+    "description": "GTA VI PC port test records for the RX 9070 XT: Belobug's VIctory fork at ~8 FPS in the open world. Full test environment and evidence."
+  },
+  "schema_version": "1.0",
+  "product_url": null,
+  "benchmark_ids": [
+    "bench-belobug-9070xt-001"
+  ],
+  "source_ids": [
+    "source-portwatch-tracker"
+  ],
+  "created_at": "2026-11-26T06:00:00Z",
+  "updated_at": "2026-11-26T06:00:00Z"
+}

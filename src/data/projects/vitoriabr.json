@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "project-vitoriabr",
+  "slug": "vitoriabr",
+  "name": "VItoriaBr",
+  "short_description": "uiliannn's Portuguese-language VIctory fork reaching in-world play at about 4 FPS.",
+  "description": "VItoriaBr is uiliannn's VIctory fork, notable as a Portuguese-language entry in the GTA VI PC port scene. The original tracker records it reaching menus, the world and basic playable movement at about 4 FPS, with early story progress. Public documentation is limited; its state should be treated as community-reported until independently reproduced.",
+  "status": "active",
+  "current_stage": "S4",
+  "evidence_level": "E3",
+  "latest_version": null,
+  "repository_url": "https://github.com/uiliannn/VItoriaBr",
+  "website_url": null,
+  "platform": ["Windows"],
+  "technologies": ["Compatibility layer", "VIctory fork"],
+  "github": { "stars": 203, "forks": null, "note": "Stars as recorded by the original tracker on 2026-11-26" },
+  "stage_history": [
+    {
+      "stage": "S4",
+      "date": "2026-11-25",
+      "evidence_level": "E3",
+      "source_ids": ["source-portwatch-tracker"],
+      "notes": "Menus, world and basic playable movement at ~4 FPS per the original tracker."
+    }
+  ],
+  "source_ids": ["source-portwatch-tracker"],
+  "created_at": "2026-11-26T06:00:00Z",
+  "updated_at": "2026-11-26T06:00:00Z",
+  "verified_at": "2026-11-26T06:00:00Z",
+  "reviewed_by": "editor",
+  "featured": false,
+  "seo": {
+    "title": "VItoriaBr — GTA VI VIctory Fork at ~4 FPS",
+    "description": "uiliannn's VItoriaBr fork: in-world play reported at ~4 FPS. Stage, evidence and sources."
+  }
+}

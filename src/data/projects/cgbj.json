@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "project-cgbj",
+  "slug": "cgbj",
+  "name": "CGBJ",
+  "short_description": "Private VIctory/XCL-based build: character movement and NPC interaction reported, but not publicly reproducible.",
+  "description": "CGBJ is a private build combining work from VIctory and XCL. On November 24 the original tracker reported from a private test session: a character could move, interact with NPCs and access the in-game menu. The owner rates story progress at 80%, rendering 0.85 and stability 0.85, and reports an average of 20 FPS on an NVIDIA card with 10 GB RAM and 16 GB VRAM. A public clip shows an unlit scene from a separate run. Because the code is private, nobody outside the group can test or reproduce it — the movement run had a black screen, and the public clip does not identify its build. Gameplay does not sustain 30 FPS.",
+  "status": "active",
+  "current_stage": "S4",
+  "evidence_level": "E2",
+  "latest_version": null,
+  "repository_url": null,
+  "website_url": null,
+  "platform": ["Windows"],
+  "technologies": ["Compatibility layer", "VIctory/XCL based", "Private code"],
+  "github": null,
+  "stage_history": [
+    {
+      "stage": "S4",
+      "date": "2026-11-24",
+      "evidence_level": "E2",
+      "source_ids": ["source-portwatch-tracker", "source-reddit-cgbj-video"],
+      "notes": "Private build: character movement and NPC interaction reported by the tracker; ~20 FPS average claimed; code private, not independently reproducible."
+    }
+  ],
+  "source_ids": ["source-portwatch-tracker", "source-reddit-cgbj-video"],
+  "created_at": "2026-11-26T06:00:00Z",
+  "updated_at": "2026-11-26T06:00:00Z",
+  "verified_at": "2026-11-26T06:00:00Z",
+  "reviewed_by": "editor",
+  "featured": false,
+  "seo": {
+    "title": "CGBJ — Private GTA VI Build with Reported Character Movement",
+    "description": "CGBJ private VIctory/XCL build: reported character movement and NPC interaction at ~20 FPS, evidence limits and what remains unverified."
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "faq-pc-release",
+    "question": "Is GTA 6 available on PC?",
+    "answer": "No. Grand Theft Auto VI launched on November 19, 2026 for PlayStation 5 and Xbox Series X|S only. Rockstar has not announced a PC version or a release date. A GamesBeat report citing unnamed sources claims a Q1 2027 PC window, but neither Rockstar nor Take-Two has confirmed it.",
+    "category": "release",
+    "source_ids": [
+      "source-taketwo-earnings-q2fy27",
+      "source-gamesbeat-q1-2027"
+    ],
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "schema_version": "1.0"
+  },
+  {
+    "id": "faq-pc-date",
+    "question": "Has Rockstar announced a PC release date?",
+    "answer": "No. Take-Two CEO Strauss Zelnick has said that news about new versions always comes from Rockstar, and that Rockstar \"always starts on console\". Any specific PC date you see today — including the reported Q1 2027 window — is a rumor until Rockstar announces it.",
+    "category": "release",
+    "source_ids": [
+      "source-ign-zelnick-pc",
+      "source-gamesbeat-q1-2027"
+    ],
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "schema_version": "1.0"
+  },
+  {
+    "id": "faq-what-is-port",
+    "question": "What is a GTA 6 PC port project?",
+    "answer": "Community projects trying to run the console (Xbox Series) build of GTA VI on PC. Most current efforts are compatibility layers that translate the game's system calls and graphics API in real time; one project (Leonida, now taken down) attempted static recompilation. None of these is an official PC version, and none is affiliated with Rockstar.",
+    "category": "projects",
+    "source_ids": [
+      "source-portwatch-tracker"
+    ],
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "schema_version": "1.0"
+  },
+  {
+    "id": "faq-playable",
+    "question": "Can GTA 6 be played on PC right now?",
+    "answer": "Not in any practical sense. The furthest verified results run the game in-world at 1–17 FPS with heavy visual defects, on specific developer or tester machines. No build sustains stable, reproducible gameplay on Windows. Any site offering a \"GTA 6 PC download\" is fake — and some are malware.",
+    "category": "projects",
+    "source_ids": [
+      "source-portwatch-tracker"
+    ],
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "schema_version": "1.0"
+  },
+  {
+    "id": "faq-bootable",
+    "question": "What does \"Bootable\" mean on this tracker?",
+    "answer": "Stage S1: the program starts and reaches a recognizable running state. It does not mean the game is playable. Our stages run S0 (Not Booting) through S5 (Sustained Session — 30+ minutes without a crash in a public test environment). Stages are verified capabilities, not completion percentages.",
+    "category": "methodology",
+    "source_ids": [],
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "schema_version": "1.0"
+  },
+  {
+    "id": "faq-emulation-vs-recomp",
+    "question": "What is the difference between emulation, compatibility layers and recompilation?",
+    "answer": "A compatibility layer (like XCL or VIctory) supplies system interfaces so the original executable runs natively on another OS. Recompilation translates the game's machine code ahead of time into native PC code (Leonida's approach). Emulation simulates the console hardware itself. Streaming runs the game on another machine entirely.",
+    "category": "emulation",
+    "source_ids": [],
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "schema_version": "1.0"
+  },
+  {
+    "id": "faq-benchmarks",
+    "question": "How are the GPU benchmark numbers collected?",
+    "answer": "Every figure comes from a public test report — a project README, a dated developer status, or a community tester log — with the environment (GPU, OS, scenario) recorded. We never mix results from different test conditions into one ranking, and single-run results are marked as limited samples. See Methodology for the full rules.",
+    "category": "performance",
+    "source_ids": [],
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "schema_version": "1.0"
+  },
+  {
+    "id": "faq-reliability",
+    "question": "How reliable are community test results?",
+    "answer": "We grade every claim E1–E5. E1 (Confirmed) requires independently reproduced public evidence with a known environment and version — it is never assigned by AI. E2 is developer-reported, E3 community-reported, E4 unverified, E5 disputed. The evidence grade is always shown next to the stage, so you can judge for yourself.",
+    "category": "methodology",
+    "source_ids": [],
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "schema_version": "1.0"
+  },
+  {
+    "id": "faq-legal",
+    "question": "Is tracking these projects legal? Do you host game files?",
+    "answer": "We host no game files, no cracked builds, no leaked assets and no download links — and we never link to taken-down repositories. We track publicly reported technical progress and cite sources. On November 24, 2026, Take-Two issued a DMCA notice covering Leonida and 3,007 forks; that record is public on GitHub.",
+    "category": "general",
+    "source_ids": [
+      "source-github-dmca-taketwo-2026-11-24"
+    ],
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "schema_version": "1.0"
+  },
+  {
+    "id": "faq-report",
+    "question": "How can I report incorrect information?",
+    "answer": "Use the contact address on the About page. Corrections follow a documented review process and are logged publicly on the Corrections page — we never silently edit or delete a correction record.",
+    "category": "general",
+    "source_ids": [],
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "schema_version": "1.0"
+  }
+]

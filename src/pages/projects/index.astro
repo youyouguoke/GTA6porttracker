@@ -1,0 +1,105 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { projects, STAGES, EVIDENCE } from "../../lib/data";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "GTA VI PC Port Projects",
+  url: "https://gta6porttracker.app/projects/",
+};
+---
+
+<Base
+  title="GTA VI PC Port Projects — All Tracked Compatibility Efforts"
+  description="Every tracked GTA VI PC port project: VIctory, XCL, ztrx, Belobug, Leonida and more. Stage, evidence level and update history for each, with sources."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "Projects" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      GTA VI PC Port Projects
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
+      Community projects working on GTA VI compatibility. Stages are verified capabilities (S0–S5),
+      not completion percentages. Evidence grades (E1–E5) show how much you can trust each claim.
+    </p>
+
+    <!-- Filters -->
+    <div class="mt-6 flex flex-wrap items-center gap-2" id="filters">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Stage filter">
+        <button class="chip chip-neutral filter-btn" data-kind="stage" data-value="all">All stages</button>
+        {Object.entries(STAGES).map(([code, s]) => (
+          <button class="chip chip-neutral filter-btn" data-kind="stage" data-value={code}>{code} {s.name}</button>
+        ))}
+      </div>
+      <div class="flex flex-wrap gap-1.5 mt-2 w-full" role="group" aria-label="Evidence filter">
+        <button class="chip chip-neutral filter-btn" data-kind="evidence" data-value="all">All evidence</button>
+        {Object.entries(EVIDENCE).map(([code, e]) => (
+          <button class="chip chip-neutral filter-btn" data-kind="evidence" data-value={code}>{code} {e.name}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="project-grid">
+      {projects.map((p) => (
+        <div data-stage={p.current_stage} data-evidence={p.evidence_level}>
+          <ProjectCard project={p} />
+        </div>
+      ))}
+    </div>
+    <p id="no-results" class="hidden text-sm text-fg-3 mt-6">No projects match the selected filters.</p>
+
+    <div class="card mt-10 p-5">
+      <p class="label-caps mb-2">How to read this directory</p>
+      <p class="text-[13px] text-fg-2 leading-relaxed">
+        A project's stage reflects its best <em>verified</em> capability with a linked source. A private build
+        that cannot be reproduced is graded lower than a public one, even if its claims are bigger. We do not
+        publish completion percentages — nobody can honestly measure them yet.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const state: Record<string, string> = { stage: "all", evidence: "all" };
+    const params = new URLSearchParams(location.search);
+    if (params.get("stage")) state.stage = params.get("stage")!;
+    if (params.get("evidence")) state.evidence = params.get("evidence")!;
+
+    function apply() {
+      const cards = document.querySelectorAll("#project-grid > div");
+      let visible = 0;
+      cards.forEach((c) => {
+        const el = c as HTMLElement;
+        const ok =
+          (state.stage === "all" || el.dataset.stage === state.stage) &&
+          (state.evidence === "all" || el.dataset.evidence === state.evidence);
+        el.style.display = ok ? "" : "none";
+        if (ok) visible++;
+      });
+      document.getElementById("no-results")?.classList.toggle("hidden", visible > 0);
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        const el = b as HTMLElement;
+        const on = state[el.dataset.kind!] === el.dataset.value;
+        el.classList.toggle("chip-s", on);
+        el.classList.toggle("chip-neutral", !on);
+      });
+      const p = new URLSearchParams();
+      if (state.stage !== "all") p.set("stage", state.stage);
+      if (state.evidence !== "all") p.set("evidence", state.evidence);
+      history.replaceState(null, "", location.pathname + (p.size ? "?" + p : ""));
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        const el = b as HTMLElement;
+        state[el.dataset.kind!] = el.dataset.value!;
+        apply();
+      }),
+    );
+    apply();
+  </script>
+</Base>

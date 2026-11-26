@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+---
+
+<Base
+  title="About GTA VI PC Port Tracker — Independence, Editorial Rules & Contact"
+  description="What this site is, what it is not, our editorial principles, and how to contact us. Independent of Rockstar Games and Take-Two Interactive."
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "About" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">About This Site</h1>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">What This Site Is</h2>
+      <p class="text-[15px] text-fg-2 leading-relaxed">
+        GTA VI PC Port Tracker is an independent database tracking community projects that attempt to run
+        the console version of Grand Theft Auto VI on PC. We record each project's verified stage, grade
+        the evidence behind every claim, and preserve the public record — including takedowns — with dates
+        and sources.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">What This Site Is Not</h2>
+      <ul class="space-y-2.5 text-[15px] text-fg-2 leading-relaxed list-none">
+        <li class="flex gap-3"><span class="text-danger shrink-0">—</span>Not affiliated with, endorsed by, or connected to Rockstar Games or Take-Two Interactive.</li>
+        <li class="flex gap-3"><span class="text-danger shrink-0">—</span>Not a download site. We host no game files, no cracked builds, no leaked assets, and we link to no mirrors of taken-down repositories.</li>
+        <li class="flex gap-3"><span class="text-danger shrink-0">—</span>Not a news rumor mill. Claims without traceable evidence are labeled Unverified, and AI-assisted drafts never publish without human review.</li>
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Editorial Principles</h2>
+      <ol class="space-y-2.5 text-[15px] text-fg-2 leading-relaxed list-decimal list-inside">
+        <li>No source, no conclusion.</li>
+        <li>No test environment, no performance comparison.</li>
+        <li>No valid test record, no GPU page.</li>
+        <li>Project stages and evidence grades change only through human review.</li>
+        <li>Community reports are never packaged as official information.</li>
+        <li>Corrections are logged publicly and never silently deleted.</li>
+      </ol>
+      <p class="text-[13px] text-fg-2 mt-4">
+        Details: <a href="/methodology/">Methodology</a> · <a href="/sources/">Sources</a> · <a href="/corrections/">Corrections</a>
+      </p>
+    </section>
+
+    <section class="mt-8" id="disclaimer">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Disclaimer</h2>
+      <div class="card p-5">
+        <p class="text-[13px] text-fg-2 leading-relaxed">
+          GTA VI PC Port Tracker is an independent community tracking project and is not affiliated with
+          Rockstar Games or Take-Two Interactive. "Grand Theft Auto" and "GTA" are trademarks of Take-Two
+          Interactive. All project data comes from public sources and is provided for informational purposes.
+          Community port projects are unofficial; test results on this site do not represent official support,
+          do not imply that any project is legal in your jurisdiction, and should not be treated as an
+          endorsement of circumventing copy protection. We do not provide game files, cracks, bypasses,
+          or links to taken-down repositories.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-8" id="contact">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Contact</h2>
+      <p class="text-[15px] text-fg-2 leading-relaxed">
+        Corrections, evidence submissions and press:
+        <a href="mailto:editor@gta6porttracker.app" class="text-info hover:text-accent"> editor@gta6porttracker.app</a>
+      </p>
+      <p class="text-[13px] text-fg-3 mt-2">For legal notices, please use the same address with "LEGAL" in the subject line.</p>
+    </section>
+  </div>
+</Base>

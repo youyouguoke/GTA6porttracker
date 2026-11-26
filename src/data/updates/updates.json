@@ -1,0 +1,289 @@
+[
+  {
+    "id": "update-2026-11-25-belobug",
+    "slug": "belobug-amd-build-verified",
+    "title": "Belobug's AMD build verified: near-console open world at ~8 FPS",
+    "summary": "The original tracker reviewed Belobug's VIctory-Belobug-AMD fork on an RX 9070 XT: the open world looks close to the retail game — lit, textured, with people, vehicles, vegetation, water and sky — at about 8 FPS. The owner reports ray tracing now working on AMD; the README still lists the RT path as failing.",
+    "category": "project",
+    "related_project_ids": [
+      "project-belobug"
+    ],
+    "related_gpu_ids": [
+      "gpu-rx-9070-xt"
+    ],
+    "source_ids": [
+      "source-portwatch-tracker",
+      "source-reddit-belobug-trickshot"
+    ],
+    "evidence_level": "E1",
+    "published_at": "2026-11-25",
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "seo": {
+      "title": "Belobug AMD Build Verified at ~8 FPS — GTA VI PC Update",
+      "description": "Tracker-verified Belobug VIctory fork on RX 9070 XT: near-console open world at ~8 FPS, ray tracing claims and limits."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-11-25-ztrx-session",
+    "slug": "ztrx-90-minute-session",
+    "title": "ztrx logs a 90+ minute crash-free session on RTX 3050",
+    "summary": "ZETTROX's test notes record a single Windows 11 session of more than 90 minutes without a crash, playing from Lucia's prologue into Jason's first mission at 1–3 FPS in-world. The tracker verified the first in-mission kill from a public clip.",
+    "category": "project",
+    "related_project_ids": [
+      "project-ztrx"
+    ],
+    "related_gpu_ids": [
+      "gpu-rtx-3050"
+    ],
+    "source_ids": [
+      "source-portwatch-tracker",
+      "source-reddit-first-kill"
+    ],
+    "evidence_level": "E1",
+    "published_at": "2026-11-25",
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "seo": {
+      "title": "ztrx 90-Minute Crash-Free Session — GTA VI PC Update",
+      "description": "ztrx on RTX 3050: 90+ minutes without a crash, first verified mission kill, 1–3 FPS in-world."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-11-25-tuxbox-proton",
+    "slug": "tuxbox-proton-intro",
+    "title": "TuxBox reaches the story intro on Linux, then crashes",
+    "summary": "A Proton test on an RTX 4070 Ti SUPER logged GTA VI's story intro at 9 minutes 41 seconds before the run crashed. Visible output quality, player control and frame pacing remain unverified.",
+    "category": "project",
+    "related_project_ids": [
+      "project-tuxbox"
+    ],
+    "related_gpu_ids": [
+      "gpu-rtx-4070-ti-super"
+    ],
+    "source_ids": [
+      "source-portwatch-tracker"
+    ],
+    "evidence_level": "E3",
+    "published_at": "2026-11-25",
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "seo": {
+      "title": "TuxBox Proton Test: Story Intro at 9m41s — GTA VI PC Update",
+      "description": "GTA VI story intro logged under Proton on RTX 4070 Ti SUPER, then a crash. Test scope and evidence."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-11-25-vfork-room",
+    "slug": "victory-fork-opening-room",
+    "title": "victory-fork renders the opening room at 2–5 FPS",
+    "summary": "hyphennn's victory-fork rendered the opening room — walls, characters and lamps — at about 2–5 FPS on a Windows 11 PC with an RTX 4070. Developer streams show the prologue playing with ray-traced lighting at ~3 FPS.",
+    "category": "project",
+    "related_project_ids": [
+      "project-victory-fork"
+    ],
+    "related_gpu_ids": [
+      "gpu-rtx-4070"
+    ],
+    "source_ids": [
+      "source-portwatch-tracker"
+    ],
+    "evidence_level": "E2",
+    "published_at": "2026-11-25",
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "seo": {
+      "title": "victory-fork Opening Room at 2–5 FPS — GTA VI PC Update",
+      "description": "Opening room rendering on RTX 4070 at 2–5 FPS; prologue with ray-traced lighting at ~3 FPS in streams."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-11-24-dmca-leonida",
+    "slug": "take-two-dmca-leonida",
+    "title": "Take-Two's first GTA VI port takedown disables Leonida and 3,007 forks",
+    "summary": "GitHub published a DMCA notice from Take-Two covering the Leonida repository and its fork network; 3,007 repositories were disabled. The notice identifies the GitHub repo and forks — it does not establish what happened to the project's Discord. We do not link to remaining copies.",
+    "category": "official_news",
+    "related_project_ids": [
+      "project-leonida"
+    ],
+    "related_gpu_ids": [],
+    "source_ids": [
+      "source-github-dmca-taketwo-2026-11-24"
+    ],
+    "evidence_level": "E1",
+    "published_at": "2026-11-24",
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "seo": {
+      "title": "Take-Two DMCA Disables Leonida + 3,007 Forks — GTA VI PC Update",
+      "description": "GitHub processed Take-Two's DMCA notice against the Leonida network on November 24, 2026."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-11-24-cgbj",
+    "slug": "cgbj-private-movement",
+    "title": "CGBJ's private build reaches character movement — not reproducible",
+    "summary": "The original tracker reported from a private session: CGBJ's VIctory/XCL-based build moved a character, interacted with NPCs and opened the in-game menu, averaging about 20 FPS. The movement run had a black screen; the public clip comes from a separate run, and the private code cannot be independently tested.",
+    "category": "project",
+    "related_project_ids": [
+      "project-cgbj"
+    ],
+    "related_gpu_ids": [],
+    "source_ids": [
+      "source-portwatch-tracker",
+      "source-reddit-cgbj-video"
+    ],
+    "evidence_level": "E2",
+    "published_at": "2026-11-24",
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "seo": {
+      "title": "CGBJ Private Build: Character Movement Reported — GTA VI PC Update",
+      "description": "Private CGBJ build reported moving a character at ~20 FPS; evidence limits explained."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-11-24-xcl-language",
+    "slug": "xcl-language-screen",
+    "title": "XCL testers reach the language screen at ~30 FPS; world load crashes",
+    "summary": "A Windows 10 tester on an RTX 3060 reached GTA VI's language selection screen at around 30 FPS under XCL (issue #646). Loading the world stalled and the process crashed. A GPU watchdog ends runs 3–14 minutes in across AMD and NVIDIA.",
+    "category": "project",
+    "related_project_ids": [
+      "project-xcl"
+    ],
+    "related_gpu_ids": [
+      "gpu-rtx-3060"
+    ],
+    "source_ids": [
+      "source-xcl-issue-646",
+      "source-portwatch-tracker"
+    ],
+    "evidence_level": "E3",
+    "published_at": "2026-11-24",
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "seo": {
+      "title": "XCL Language Screen at ~30 FPS — GTA VI PC Update",
+      "description": "XCL testers reach GTA VI's language screen at ~30 FPS on RTX 3060; world load crashes. Issue #646."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-11-24-victory-intro",
+    "slug": "victory-first-mission-intro",
+    "title": "VIctory renders the first mission's intro on RX 6700 XT",
+    "summary": "VIctory's developer status describes menus at 30 FPS and the first mission's intro drawing streets, vehicles and characters at roughly one to two seconds per frame, with unlit surfaces and missing geometry. World load took about 50 seconds on a Windows 11 PC with an RX 6700 XT.",
+    "category": "project",
+    "related_project_ids": [
+      "project-victory"
+    ],
+    "related_gpu_ids": [
+      "gpu-rx-6700-xt"
+    ],
+    "source_ids": [
+      "source-portwatch-tracker"
+    ],
+    "evidence_level": "E2",
+    "published_at": "2026-11-24",
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "seo": {
+      "title": "VIctory First-Mission Intro on RX 6700 XT — GTA VI PC Update",
+      "description": "VIctory dev status: menus 30 FPS, intro cinematic 1–2 s/frame, world load ~50 s on RX 6700 XT."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-11-23-leonida-offline",
+    "slug": "leonida-goes-offline",
+    "title": "Leonida goes offline: repo deleted, Discord gone, creator quits",
+    "summary": "Leonida's Discord server vanished, its GitHub repository was deleted, and the creator said he quit. Its last reported state: the GTA VI executable ran, but every presented frame stayed black.",
+    "category": "project",
+    "related_project_ids": [
+      "project-leonida"
+    ],
+    "related_gpu_ids": [],
+    "source_ids": [
+      "source-portwatch-tracker"
+    ],
+    "evidence_level": "E2",
+    "published_at": "2026-11-23",
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "seo": {
+      "title": "Leonida Goes Offline — GTA VI PC Update",
+      "description": "Leonida's repo deleted and Discord gone on November 23; last state: exe ran with black frames."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-11-23-exe",
+    "slug": "xbox-executable-claim",
+    "title": "Claimed Xbox executable posting starts the community clock",
+    "summary": "Cyberleek posted that the previously missing Xbox executable was out at 14:36 UTC — about 2.5 hours before its own announced deadline. The claim enabled port projects to attempt booting the real executable. It does not constitute a PC release.",
+    "category": "technical",
+    "related_project_ids": [],
+    "related_gpu_ids": [],
+    "source_ids": [
+      "source-portwatch-tracker"
+    ],
+    "evidence_level": "E3",
+    "published_at": "2026-11-23",
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "seo": {
+      "title": "Xbox Executable Claim Starts Port Attempts — GTA VI PC Update",
+      "description": "November 23 executable posting claim enabled community port attempts. What it does and doesn't mean."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-11-19-launch",
+    "slug": "gta-vi-console-launch",
+    "title": "GTA VI launches on PS5 and Xbox Series X|S — no PC version announced",
+    "summary": "Grand Theft Auto VI released on PlayStation 5 and Xbox Series X|S on November 19, 2026. Rockstar has announced no PC version or date. Take-Two's SEC earnings release lists only the two console platforms.",
+    "category": "official_news",
+    "related_project_ids": [],
+    "related_gpu_ids": [],
+    "source_ids": [
+      "source-rockstar-x-delay",
+      "source-taketwo-earnings-q2fy27"
+    ],
+    "evidence_level": "E1",
+    "published_at": "2026-11-19",
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "seo": {
+      "title": "GTA VI Console Launch, No PC Version — Official Status",
+      "description": "GTA VI launched Nov 19, 2026 on PS5 and Xbox Series X|S only. No PC version announced by Rockstar."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-11-19-scams",
+    "slug": "fake-pc-downloads-warning",
+    "title": "Every \"GTA VI for PC\" download is fake — and some steal accounts",
+    "summary": "With no official PC version, every download claiming to be GTA VI for PC is fake. Security reporting around launch warned that some of these downloads empty users' accounts. We do not link to any download and never will.",
+    "category": "official_news",
+    "related_project_ids": [],
+    "related_gpu_ids": [],
+    "source_ids": [
+      "source-portwatch-tracker"
+    ],
+    "evidence_level": "E2",
+    "published_at": "2026-11-19",
+    "updated_at": "2026-11-26T06:00:00Z",
+    "reviewed": true,
+    "seo": {
+      "title": "Fake GTA VI PC Downloads Warning",
+      "description": "No official PC version exists; every GTA VI PC download is fake and some steal accounts."
+    },
+    "schema_version": "1.0"
+  }
+]

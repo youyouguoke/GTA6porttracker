@@ -1,0 +1,22 @@
+{
+  "id": "gpu-rtx-3060",
+  "slug": "rtx-3060",
+  "name": "GeForce RTX 3060",
+  "manufacturer": "NVIDIA",
+  "architecture": "Ampere",
+  "memory_gb": 12,
+  "seo": {
+    "title": "GTA VI on GeForce RTX 3060 — XCL Tester Report",
+    "description": "GTA VI language screen at ~30 FPS on RTX 3060 under XCL (Windows 10), world load crashed. Test record and evidence."
+  },
+  "schema_version": "1.0",
+  "product_url": null,
+  "benchmark_ids": [
+    "bench-xcl-3060-001"
+  ],
+  "source_ids": [
+    "source-portwatch-tracker"
+  ],
+  "created_at": "2026-11-26T06:00:00Z",
+  "updated_at": "2026-11-26T06:00:00Z"
+}

@@ -1,0 +1,119 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Chips from "../../components/Chips.astro";
+import { gpus, benchmarksForGpu, projectById, sourceById, fmtDateLong } from "../../lib/data";
+import type { Gpu } from "../../lib/types";
+
+export function getStaticPaths() {
+  return gpus.map((g) => ({ params: { slug: g.slug }, props: { gpu: g } }));
+}
+
+const { gpu } = Astro.props as { gpu: Gpu };
+const benches = benchmarksForGpu(gpu.id).sort((a, b) => (b.tested_at ?? "").localeCompare(a.tested_at ?? ""));
+const limited = benches.length <= 1;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: gpu.seo.title,
+  description: gpu.seo.description,
+  dateModified: gpu.updated_at,
+};
+---
+
+<Base title={gpu.seo.title} description={gpu.seo.description} jsonLd={jsonLd}>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: "/", label: "Home" }, { href: "/gpu/", label: "GPU Database" }, { label: gpu.name }]} />
+
+    <h1 class="text-[28px] sm:text-[32px] font-semibold leading-[1.2] tracking-tight text-fg">{gpu.name}</h1>
+    <p class="mt-2 text-[15px] text-fg-2">
+      {gpu.manufacturer}{gpu.architecture ? ` · ${gpu.architecture}` : ""}{gpu.memory_gb ? ` · ${gpu.memory_gb} GB memory` : ""}
+    </p>
+
+    {limited && (
+      <div class="card mt-6 p-4 border-l-2 border-l-warn">
+        <p class="text-[13px] text-warn font-medium">Limited sample size</p>
+        <p class="text-[13px] text-fg-2 mt-1 leading-relaxed">
+          This GPU has {benches.length} recorded test{benches.length === 1 ? "" : "s"}. Results should not be
+          treated as a definitive performance benchmark.
+        </p>
+      </div>
+    )}
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Available Test Results</h2>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[860px]">
+          <thead>
+            <tr>
+              <th>Project</th><th>Scenario</th><th>OS</th><th>CPU</th><th class="num">RAM</th>
+              <th class="num">Avg FPS</th><th class="num">Min–Max</th><th class="num">Duration</th>
+              <th>Evidence</th><th class="num">Tested</th>
+            </tr>
+          </thead>
+          <tbody>
+            {benches.map((b) => {
+              const p = projectById.get(b.project_id);
+              return (
+                <tr>
+                  <td>
+                    <a href={`/projects/${p?.slug}/`} class="text-fg hover:text-accent no-underline hover:no-underline">{p?.name}</a>
+                  </td>
+                  <td class="text-fg-2 text-xs">{b.test_scenario}</td>
+                  <td class="text-fg-2 text-xs">{b.operating_system ?? "—"}</td>
+                  <td class="text-fg-2 text-xs">{b.cpu ?? "—"}</td>
+                  <td class="num text-fg-2">{b.ram_gb ? `${b.ram_gb} GB` : "—"}</td>
+                  <td class="num text-accent font-medium">{b.average_fps ?? "—"}</td>
+                  <td class="num text-fg-2">{b.minimum_fps ?? "—"}–{b.maximum_fps ?? "—"}</td>
+                  <td class="num text-fg-2">{b.test_duration_minutes ? `${b.test_duration_minutes} min` : "—"}</td>
+                  <td><Chips evidence={b.evidence_level} withName={false} /></td>
+                  <td class="num text-fg-3">{fmtDateLong(b.tested_at)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Test Notes</h2>
+      <div class="space-y-3">
+        {benches.map((b) => {
+          const p = projectById.get(b.project_id);
+          return (
+            <div class="card p-4">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-[13px] font-medium text-fg">{p?.name}</span>
+                <Chips evidence={b.evidence_level} withName={false} />
+                <span class="text-xs text-fg-3 font-mono tnum">{fmtDateLong(b.tested_at)}</span>
+              </div>
+              <p class="text-[13px] text-fg-2 leading-relaxed">{b.notes}</p>
+              <div class="flex flex-wrap gap-3 mt-2">
+                {b.source_ids.map((id) => {
+                  const s = sourceById.get(id);
+                  return s ? (
+                    <a href={s.url} target="_blank" rel="nofollow noopener" class="text-xs text-info hover:text-accent">
+                      {s.name} ↗
+                    </a>
+                  ) : null;
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Methodology</h2>
+      <p class="text-[13px] text-fg-2 leading-relaxed max-w-3xl">
+        Records are transcribed from public test reports with their original environments preserved.
+        We do not re-run tests, do not merge results across different scenarios, and do not interpolate
+        missing values — a blank cell means the original report did not include that field.
+        <a href="/methodology/" class="text-info hover:text-accent"> Full methodology →</a>
+      </p>
+    </section>
+  </div>
+</Base>

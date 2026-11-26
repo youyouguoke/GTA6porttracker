@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "status": "not_announced",
+  "release_date": null,
+  "last_checked_at": "2026-11-26T06:00:00Z",
+  "source_ids": ["source-rockstar-x-delay", "source-taketwo-earnings-q2fy27", "source-ign-zelnick-pc", "source-gamesbeat-q1-2027"],
+  "summary": "Rockstar Games has not announced a PC version of Grand Theft Auto VI. The November 19, 2026 launch covers PlayStation 5 and Xbox Series X|S only. Take-Two CEO Strauss Zelnick has said PC news will come from Rockstar and that Rockstar \"always starts on console\". A GamesBeat report citing unnamed industry sources claims a Q1 2027 PC window; Rockstar and Take-Two have not confirmed it.",
+  "rumor": {
+    "claim": "PC release targeted for Q1 2027 (January–March 2027)",
+    "origin": "GamesBeat, citing four unnamed industry sources",
+    "status": "unconfirmed"
+  },
+  "reviewed_by": "editor"
+}

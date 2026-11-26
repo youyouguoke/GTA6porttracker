@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "id": "project-victory",
+  "slug": "victory",
+  "name": "VIctory",
+  "short_description": "Marvis's Rust compatibility layer that runs the leaked Xbox Series GTA VI executable natively on Windows.",
+  "description": "VIctory is a Rust-written compatibility layer by developer Marvis, designed to run the GTA VI Xbox Series executable natively on PC. On November 23 the developer livestreamed the game reaching its menus at about 15 FPS. A November 24 developer status reported the first mission's intro rendering on a Windows 11 PC with an AMD RX 6700 XT: menus ran at 30 FPS, the opening cinematic drew streets, vehicles and characters at roughly one to two seconds per frame, and world load took about 50 seconds, with unlit surfaces and missing or distorted geometry. The developer reports controlled gameplay is now reachable, though the build remains unstable and the README still states it is not playable, with about 1 FPS in the world. Tested on one machine; not yet reproduced by independent testers.",
+  "status": "active",
+  "current_stage": "S4",
+  "evidence_level": "E2",
+  "latest_version": null,
+  "repository_url": "https://github.com/Marvisak/VIctory",
+  "website_url": null,
+  "platform": ["Windows"],
+  "technologies": ["Rust", "Compatibility layer"],
+  "github": { "stars": 12696, "forks": null, "note": "Stars as recorded by the original tracker on 2026-11-26" },
+  "stage_history": [
+    {
+      "stage": "S3",
+      "date": "2026-11-23",
+      "evidence_level": "E2",
+      "source_ids": ["source-portwatch-tracker"],
+      "notes": "Developer livestream showed GTA VI reaching its menus at about 15 FPS."
+    },
+    {
+      "stage": "S4",
+      "date": "2026-11-24",
+      "evidence_level": "E2",
+      "source_ids": ["source-portwatch-tracker"],
+      "notes": "Developer status reported first-mission intro rendering and controlled gameplay reachable; unstable, ~1 FPS in world, single-machine test."
+    }
+  ],
+  "source_ids": ["source-portwatch-tracker", "source-portwatch-github"],
+  "created_at": "2026-11-26T06:00:00Z",
+  "updated_at": "2026-11-26T06:00:00Z",
+  "verified_at": "2026-11-26T06:00:00Z",
+  "reviewed_by": "editor",
+  "featured": true,
+  "seo": {
+    "title": "VIctory — GTA VI PC Port Project Status & Evidence",
+    "description": "VIctory (Marvisak) compatibility layer: current stage, evidence level, test results on RX 6700 XT, development history and sources. Independently tracked."
+  }
+}

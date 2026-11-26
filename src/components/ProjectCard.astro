@@ -1,0 +1,35 @@
+---
+import type { Project } from "../lib/types";
+import { fmtDateLong, PROJECT_STATUS } from "../lib/data";
+import Chips from "./Chips.astro";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<article class="card hover:border-[#384b60] transition-colors flex flex-col">
+  <div class="p-4 sm:p-5 flex-1 flex flex-col">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <h3 class="text-[15px] font-semibold text-fg leading-snug">
+        <a href={`/projects/${project.slug}/`} class="text-fg hover:text-accent no-underline hover:no-underline">
+          {project.name}
+        </a>
+      </h3>
+      <span class:list={["chip", project.status === "active" ? "chip-e1" : project.status === "discontinued" ? "chip-e5" : "chip-neutral"]}>
+        {PROJECT_STATUS[project.status]}
+      </span>
+    </div>
+    <p class="text-[13px] text-fg-2 leading-relaxed mb-4 flex-1">{project.short_description}</p>
+    <div class="flex flex-wrap items-center gap-1.5 mb-3">
+      <Chips stage={project.current_stage} evidence={project.evidence_level} />
+    </div>
+    <div class="flex items-center justify-between pt-3 border-t border-border-soft">
+      <span class="text-xs text-fg-3 font-mono tnum">Updated {fmtDateLong(project.updated_at)}</span>
+      <a href={`/projects/${project.slug}/`} class="text-xs font-medium text-info hover:text-accent no-underline hover:no-underline">
+        View details →
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "id": "project-leonida",
+  "slug": "leonida",
+  "name": "Leonida",
+  "short_description": "Static recompilation project built specifically for GTA VI by Hookshot's author. Taken offline after a Take-Two DMCA notice.",
+  "description": "Leonida was a static recompilation project made specifically for GTA VI by the author of Hookshot. On November 23, 2026 the project went offline: its Discord server vanished, the GitHub repository was deleted, and the creator said he quit. Its last reported state was that the game executable ran but every presented frame stayed black. On November 24, GitHub published a DMCA notice from Take-Two covering the Leonida repository and its fork network — 3,007 repositories were disabled. Copies and a frozen mirror remain online, but we do not link to them. Leonida was the most-starred GTA VI PC project at the time it went offline.",
+  "status": "discontinued",
+  "current_stage": "S1",
+  "evidence_level": "E2",
+  "latest_version": null,
+  "repository_url": null,
+  "website_url": null,
+  "platform": ["Windows"],
+  "technologies": ["Static recompilation"],
+  "github": { "stars": 32312, "forks": 3007, "note": "Stars/forks at takedown, per original tracker and GitHub DMCA notice" },
+  "stage_history": [
+    {
+      "stage": "S1",
+      "date": "2026-11-23",
+      "evidence_level": "E2",
+      "source_ids": ["source-portwatch-tracker"],
+      "notes": "The GTA VI executable ran; every presented frame stayed black."
+    }
+  ],
+  "takedown": {
+    "date": "2026-11-24",
+    "notice_url": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md",
+    "repos_disabled": 3007,
+    "note": "GitHub processed Take-Two's notice against the full fork network. The notice identifies the GitHub repository and forks; it does not establish what happened to the project's Discord."
+  },
+  "source_ids": ["source-portwatch-tracker", "source-github-dmca-taketwo-2026-11-24"],
+  "created_at": "2026-11-26T06:00:00Z",
+  "updated_at": "2026-11-26T06:00:00Z",
+  "verified_at": "2026-11-26T06:00:00Z",
+  "reviewed_by": "editor",
+  "featured": true,
+  "seo": {
+    "title": "Leonida — GTA VI Recompilation Project & Take-Two DMCA Record",
+    "description": "Leonida static recompilation project: final status, the November 24 Take-Two DMCA notice covering 3,007 forks, last verified state and sources."
+  }
+}
