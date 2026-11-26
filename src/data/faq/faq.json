@@ -1,114 +1,272 @@
 [
   {
     "id": "faq-pc-release",
-    "question": "Is GTA 6 available on PC?",
-    "answer": "No. Grand Theft Auto VI launched on November 19, 2026 for PlayStation 5 and Xbox Series X|S only. Rockstar has not announced a PC version or a release date. A GamesBeat report citing unnamed sources claims a Q1 2027 PC window, but neither Rockstar nor Take-Two has confirmed it.",
+    "slug": "is-gta-6-on-pc",
     "category": "release",
-    "source_ids": [
-      "source-taketwo-earnings-q2fy27",
-      "source-gamesbeat-q1-2027"
-    ],
-    "updated_at": "2026-11-26T06:00:00Z",
-    "reviewed": true,
-    "schema_version": "1.0"
+    "question": "Is GTA 6 available on PC?",
+    "answer": "No. Rockstar launched GTA VI on November 19, 2026 for PlayStation 5 and Xbox Series X|S only. No PC version has been announced, dated or released. Any site or video offering a GTA VI PC download today is not legitimate.",
+    "source_ids": ["source-rockstar-x-delay", "source-taketwo-earnings-q2fy26"],
+    "updated_at": "2026-11-26"
   },
   {
     "id": "faq-pc-date",
-    "question": "Has Rockstar announced a PC release date?",
-    "answer": "No. Take-Two CEO Strauss Zelnick has said that news about new versions always comes from Rockstar, and that Rockstar \"always starts on console\". Any specific PC date you see today — including the reported Q1 2027 window — is a rumor until Rockstar announces it.",
+    "slug": "pc-release-date-announced",
     "category": "release",
-    "source_ids": [
-      "source-ign-zelnick-pc",
-      "source-gamesbeat-q1-2027"
-    ],
-    "updated_at": "2026-11-26T06:00:00Z",
-    "reviewed": true,
-    "schema_version": "1.0"
+    "question": "Has Rockstar announced a PC release date?",
+    "answer": "No. Take-Two CEO Strauss Zelnick has said PC news will come from Rockstar and that Rockstar \"always starts on console\". A GamesBeat report citing four unnamed industry sources claims a Q1 2027 PC window, but neither Rockstar nor Take-Two has confirmed it. We label that report as an unconfirmed rumor.",
+    "source_ids": ["source-ign-zelnick-interview", "source-gamesbeat-pc-window"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-console-first",
+    "slug": "why-console-first",
+    "category": "release",
+    "question": "Why does Rockstar launch on console first?",
+    "answer": "It is the studio's long-standing pattern: GTA V and Red Dead Redemption 2 both launched on consoles years before their PC versions. Zelnick publicly restated this pattern in November 2026. Historical gaps were 19 months (GTA V) and 13 months (RDR2), but past timing is not a promise about GTA VI.",
+    "source_ids": ["source-ign-zelnick-interview"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-community-pressure",
+    "slug": "does-community-progress-speed-up-pc",
+    "category": "release",
+    "question": "Will community port progress make Rockstar release the PC version sooner?",
+    "answer": "There is no evidence for that. Rockstar's PC timing is a business and engineering decision; Take-Two has not referenced community projects in any statement. Community progress does not accelerate an official release — and Take-Two's November 24 DMCA action against the Leonida project network shows the company actively polices this space.",
+    "source_ids": ["source-github-dmca-taketwo", "source-ign-zelnick-interview"],
+    "updated_at": "2026-11-26"
   },
   {
     "id": "faq-what-is-port",
-    "question": "What is a GTA 6 PC port project?",
-    "answer": "Community projects trying to run the console (Xbox Series) build of GTA VI on PC. Most current efforts are compatibility layers that translate the game's system calls and graphics API in real time; one project (Leonida, now taken down) attempted static recompilation. None of these is an official PC version, and none is affiliated with Rockstar.",
+    "slug": "what-is-a-pc-port-project",
     "category": "projects",
-    "source_ids": [
-      "source-portwatch-tracker"
-    ],
-    "updated_at": "2026-11-26T06:00:00Z",
-    "reviewed": true,
-    "schema_version": "1.0"
+    "question": "What is a GTA 6 PC port project?",
+    "answer": "A community effort to run the console build of GTA VI on PC hardware. Current approaches include compatibility layers that translate Xbox system calls on Windows (VIctory, XCL), static recompilation of the executable (Leonida, americas-recomp), and running the game under Linux/Proton (TuxBox). None is an official port, and none distributes game files — you need your own console copy's data.",
+    "source_ids": ["source-portwatch-tracker", "source-github-victory"],
+    "updated_at": "2026-11-26"
   },
   {
     "id": "faq-playable",
-    "question": "Can GTA 6 be played on PC right now?",
-    "answer": "Not in any practical sense. The furthest verified results run the game in-world at 1–17 FPS with heavy visual defects, on specific developer or tester machines. No build sustains stable, reproducible gameplay on Windows. Any site offering a \"GTA 6 PC download\" is fake — and some are malware.",
+    "slug": "can-gta-6-be-played-on-pc-now",
     "category": "projects",
-    "source_ids": [
-      "source-portwatch-tracker"
-    ],
-    "updated_at": "2026-11-26T06:00:00Z",
-    "reviewed": true,
-    "schema_version": "1.0"
+    "question": "Can GTA 6 be played on PC right now?",
+    "answer": "Not in any practical sense. The best verified results are S4 (in-game movement) at 1–20 FPS with major visual defects: ztrx played from the prologue into Jason's first mission at 1–3 FPS on an RTX 3050, and Belobug's AMD build renders a near-console-looking open world at about 8 FPS on an RX 9070 XT. No project has sustained 30+ FPS gameplay, and no public build is stable.",
+    "source_ids": ["source-portwatch-tracker", "source-reddit-ztrx-first-kill"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-victory-progress",
+    "slug": "how-far-has-victory-progressed",
+    "category": "projects",
+    "question": "How far has VIctory progressed?",
+    "answer": "VIctory (Marvis's Rust compatibility layer) renders menus at ~30 FPS and its developer reports the first-mission intro cinematic drawing streets, vehicles and characters — at 1–2 seconds per frame, with unlit surfaces and geometry defects. The owner reports controlled gameplay is reachable but unstable. Public demos do not yet establish sustained gameplay on independent hardware.",
+    "source_ids": ["source-portwatch-tracker", "source-github-victory"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-xcl-progress",
+    "slug": "how-far-has-xcl-progressed",
+    "category": "projects",
+    "question": "How far has XCL progressed?",
+    "answer": "Public tester reports support a language-selection screen running at about 30 FPS, followed by world-load attempts that stall on a loading screen or crash. The ~30 FPS figure applies to the menu, not gameplay. Claims of 30 FPS in-world would need much stronger evidence.",
+    "source_ids": ["source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-cgbj",
+    "slug": "did-cgbj-really-reach-gameplay",
+    "category": "projects",
+    "question": "Did CGBJ really reach the game world?",
+    "answer": "The original tracker reports player movement and NPC interaction in a private VIctory/XCL-based build at around 4 FPS, with major visual limitations (unlit footage). Because the build is private, outside testers could not reproduce it, and the public clip did not name the project. We grade it S4 with E2 (developer-reported) evidence — not independently confirmed.",
+    "source_ids": ["source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-tuxbox",
+    "slug": "what-about-tuxbox",
+    "category": "projects",
+    "question": "What about TuxBox and Linux/Proton attempts?",
+    "answer": "TuxBox is a Linux/Proton run record: it drew GTA VI's first screens and logged the story intro at 9 minutes 41 seconds on an RTX 4070 Ti SUPER, then crashed. No FPS figure was reported and sustained gameplay is unverified. It is currently our only tracked Linux-side attempt.",
+    "source_ids": ["source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-leonida",
+    "slug": "what-happened-to-leonida",
+    "category": "projects",
+    "question": "What happened to Project Leonida?",
+    "answer": "Leonida was a static recompilation project by Hookshot's author that had reached bootable state (black frames). On November 24, 2026, GitHub published a DMCA notice from Take-Two targeting the project's full network of 3,007 repositories, and the repository went offline. This is the first confirmed legal action against a GTA VI PC project — and a reminder that recompilation projects carry real legal exposure.",
+    "source_ids": ["source-github-dmca-taketwo"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-americas-404",
+    "slug": "does-americas-recomp-404-mean-dmca",
+    "category": "projects",
+    "question": "Does the missing americas-recomp repository prove a DMCA takedown?",
+    "answer": "No. The tracker recorded a 404 for the repository, but the published DMCA notice (which names the Leonida network) does not mention americas-recomp. A 404 can mean deletion, a rename, or a move to private access. Without a notice or a statement from the developer, we record the status as \"unknown\" rather than guessing.",
+    "source_ids": ["source-github-dmca-taketwo", "source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-different-results",
+    "slug": "why-different-visuals-fps",
+    "category": "projects",
+    "question": "Why do projects report such different visuals and frame rates?",
+    "answer": "Because they are different codebases at different stages, tested on different hardware. VIctory forks (ztrx, Belobug, victory-fork, DexNom, AvatarManz, VItoriaBr) each tune rendering differently — that is why an RX 9070 XT shows ~8 FPS in-world while an RTX 3050 shows 1–3 FPS. Numbers are only comparable within the same build, scenario and hardware, which is why we never merge them into one ranking.",
+    "source_ids": ["source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-approaches",
+    "slug": "ports-vs-layers-vs-streaming",
+    "category": "projects",
+    "question": "How do PC ports, compatibility layers and streaming differ?",
+    "answer": "A native port is official code built for PC (does not exist for GTA VI). A compatibility layer runs the console executable on PC by translating system calls (VIctory, XCL). Static recompilation translates the executable's code ahead of time (Leonida). Streaming is just playing the console version remotely — no PC code involved. Every project we track falls in the middle two categories.",
+    "source_ids": ["source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-other-xbox-game",
+    "slug": "other-xbox-game-on-pc-mean-gta6",
+    "category": "projects",
+    "question": "If a project runs another Xbox game, does it run GTA 6?",
+    "answer": "Not necessarily. Running a different Xbox Series title proves some compatibility features work, but GTA VI needs its own evidence for rendering, controls, performance and stability. Several tracked projects demonstrate menus or boot on other titles while GTA VI still crashes at world load. We only record GTA VI-specific results.",
+    "source_ids": ["source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
   },
   {
     "id": "faq-bootable",
-    "question": "What does \"Bootable\" mean on this tracker?",
-    "answer": "Stage S1: the program starts and reaches a recognizable running state. It does not mean the game is playable. Our stages run S0 (Not Booting) through S5 (Sustained Session — 30+ minutes without a crash in a public test environment). Stages are verified capabilities, not completion percentages.",
+    "slug": "what-does-bootable-mean",
     "category": "methodology",
+    "question": "What does \"Bootable\" mean on this tracker?",
+    "answer": "S1 (Bootable) means the executable starts and runs code on PC — nothing more. It does not imply visible output, menus, or gameplay. The stage scale runs S0 (not booting) to S5 (sustained 30+ minute session); a project can be bootable for months without reaching visual output.",
     "source_ids": [],
-    "updated_at": "2026-11-26T06:00:00Z",
-    "reviewed": true,
-    "schema_version": "1.0"
+    "updated_at": "2026-11-26"
   },
   {
-    "id": "faq-emulation-vs-recomp",
-    "question": "What is the difference between emulation, compatibility layers and recompilation?",
-    "answer": "A compatibility layer (like XCL or VIctory) supplies system interfaces so the original executable runs natively on another OS. Recompilation translates the game's machine code ahead of time into native PC code (Leonida's approach). Emulation simulates the console hardware itself. Streaming runs the game on another machine entirely.",
-    "category": "emulation",
+    "id": "faq-menu-vs-gameplay",
+    "slug": "menu-vs-gameplay",
+    "category": "methodology",
+    "question": "Why is reaching the menu different from reaching gameplay?",
+    "answer": "A responsive menu exercises some rendering and input paths. Gameplay additionally requires a working world, usable controls, sustained rendering and enough stability to play beyond a short demo. That is why XCL's 30 FPS language screen (S3) and ztrx's in-mission play (S4) are different stages — and why neither is \"the game running on PC\" in the everyday sense.",
+    "source_ids": ["source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-30fps",
+    "slug": "does-30fps-mean-it-runs-well",
+    "category": "methodology",
+    "question": "Does a report of 30 FPS mean the game runs well?",
+    "answer": "Check where the number comes from. A 30 FPS menu screen and 30 FPS in-world gameplay measure entirely different things — every 30 FPS figure we currently track is a menu or loading screen. A meaningful report also needs the build, hardware and test duration attached, which is why our benchmark records always include the test scenario.",
+    "source_ids": ["source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-compile-frame",
+    "slug": "compile-first-frame-frame-gen",
+    "category": "methodology",
+    "question": "What do a successful compile, a first frame, and frame generation prove?",
+    "answer": "Each proves one narrow thing: a compile means a tool passed its own check; a first frame means something appeared on screen; frame generation means extra frames were synthesized. None of them demonstrates playability. A playability claim needs sustained input, rendering and stability evidence over a meaningful session.",
     "source_ids": [],
-    "updated_at": "2026-11-26T06:00:00Z",
-    "reviewed": true,
-    "schema_version": "1.0"
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-stable-build",
+    "slug": "what-counts-as-stable-build",
+    "category": "methodology",
+    "question": "What would count as a stable community build?",
+    "answer": "Independent testers identifying the same build, playing continuously, reporting their hardware, and documenting rendering defects and crashes. In-game footage alone is one part of that evidence. No current project meets this bar — the longest verified session so far is ztrx's 90+ minute crash-free run, on one machine, by the developer.",
+    "source_ids": ["source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-stars",
+    "slug": "do-github-stars-show-progress",
+    "category": "methodology",
+    "question": "Do GitHub stars and forks tell me how close a project is?",
+    "answer": "No. Stars measure attention, not engineering progress. Leonida had over 32,000 stars when it was taken down at S1 (bootable, black frames); ztrx has around 1,500 stars and holds the best verified in-game result. We show star counts as context only — stages and evidence grades are the actual progress signal.",
+    "source_ids": ["source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-verify-video",
+    "slug": "verify-pc-gameplay-video",
+    "category": "evidence",
+    "question": "How can I verify a video that shows GTA 6 running on PC?",
+    "answer": "Look for the original posting (not a re-upload), recording date, named build and hardware. Continuous gameplay with visible input, an on-screen frame-rate measurement, and an independent repeat by someone else are far stronger than a short clipped demo. Anonymous clips of \"working GTA 6 PC\" circulate constantly — treat them as unverified until traced.",
+    "source_ids": [],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-4k-screenshot",
+    "slug": "does-4k-screenshot-show-performance",
+    "category": "evidence",
+    "question": "Does a 4K or 60 FPS screenshot tell me how the game plays?",
+    "answer": "No. A screenshot or a recorded video can be captured from a single rendered frame, a menu, or a cutscene. It says nothing about input latency, sustained frame rate, crashes or visual defects in motion. Judge projects by documented test sessions, not by captures.",
+    "source_ids": [],
+    "updated_at": "2026-11-26"
   },
   {
     "id": "faq-benchmarks",
+    "slug": "how-benchmarks-are-collected",
+    "category": "evidence",
     "question": "How are the GPU benchmark numbers collected?",
-    "answer": "Every figure comes from a public test report — a project README, a dated developer status, or a community tester log — with the environment (GPU, OS, scenario) recorded. We never mix results from different test conditions into one ranking, and single-run results are marked as limited samples. See Methodology for the full rules.",
-    "category": "performance",
-    "source_ids": [],
-    "updated_at": "2026-11-26T06:00:00Z",
-    "reviewed": true,
-    "schema_version": "1.0"
+    "answer": "Every record is transcribed from a public source — a project README, a developer's published test notes, or the original tracker's verified observation — and linked on the GPU page. We record the scenario (menus, intro cinematic, open world) because it changes what the number means. We never estimate, interpolate or invent figures; if no FPS was reported (e.g. TuxBox), the record says so.",
+    "source_ids": ["source-portwatch-tracker", "source-github-victory"],
+    "updated_at": "2026-11-26"
   },
   {
     "id": "faq-reliability",
+    "slug": "how-reliable-are-community-results",
+    "category": "evidence",
     "question": "How reliable are community test results?",
-    "answer": "We grade every claim E1–E5. E1 (Confirmed) requires independently reproduced public evidence with a known environment and version — it is never assigned by AI. E2 is developer-reported, E3 community-reported, E4 unverified, E5 disputed. The evidence grade is always shown next to the stage, so you can judge for yourself.",
-    "category": "methodology",
-    "source_ids": [],
-    "updated_at": "2026-11-26T06:00:00Z",
-    "reviewed": true,
-    "schema_version": "1.0"
+    "answer": "It varies, which is why every claim on this site carries an evidence grade. E1 means independently reproduced (only ztrx's first kill and Belobug's gameplay meet that bar today). E2 is developer-reported. E3 is community-reported. E4 is unverified. Read the grade before trusting the number — the grade is the product.",
+    "source_ids": ["source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-scams",
+    "slug": "are-gta6-pc-downloads-legit",
+    "category": "safety",
+    "question": "Are GTA 6 PC installers, betas or early-access downloads legitimate?",
+    "answer": "No. There is no official PC build, so every \"GTA VI PC download\", \"beta key\" or \"early access installer\" is fake. ESET has documented malware campaigns posing as GTA VI installers and beta access. Never run executables claiming to be the game — the real projects we track do not distribute game files or installers.",
+    "source_ids": ["source-eset-gta6-scams"],
+    "updated_at": "2026-11-26"
   },
   {
     "id": "faq-legal",
+    "slug": "is-tracking-legal",
+    "category": "safety",
     "question": "Is tracking these projects legal? Do you host game files?",
-    "answer": "We host no game files, no cracked builds, no leaked assets and no download links — and we never link to taken-down repositories. We track publicly reported technical progress and cite sources. On November 24, 2026, Take-Two issued a DMCA notice covering Leonida and 3,007 forks; that record is public on GitHub.",
-    "category": "general",
-    "source_ids": [
-      "source-github-dmca-taketwo-2026-11-24"
-    ],
-    "updated_at": "2026-11-26T06:00:00Z",
-    "reviewed": true,
-    "schema_version": "1.0"
+    "answer": "We publish editorial reporting and link to public sources — we host no game files, executables, dumps or keys, and we never will. The legality of the projects themselves is unsettled: Take-Two's November 24 DMCA takedown of the Leonida network shows rights holders are actively enforcing. We link to a published DMCA notice as evidence, not to infringing content.",
+    "source_ids": ["source-github-dmca-taketwo"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-how-we-track",
+    "slug": "how-do-you-track-progress",
+    "category": "sources",
+    "question": "Where does this site's data come from?",
+    "answer": "Primary sources: the original community tracker (portwatch-vi.xyz) and its public dataset, GitHub repositories and the github/dmca notice repository, developer READMEs and test notes, Reddit test clips, and official channels (Rockstar, Take-Two SEC filings and interviews). Every project, benchmark and update links its sources. We cite the underlying evidence rather than copying another site's conclusions.",
+    "source_ids": ["source-portwatch-tracker", "source-github-dmca-taketwo"],
+    "updated_at": "2026-11-26"
+  },
+  {
+    "id": "faq-excluded-projects",
+    "slug": "why-are-some-projects-excluded",
+    "category": "sources",
+    "question": "Why are some projects not tracked, or marked as excluded?",
+    "answer": "Discovery scans surface dozens of repositories — many are duplicates, renames, empty forks or unrelated projects. An exclusion or a flag is a screening lead, not an accusation: we only promote a project to tracked status when there is GTA VI-specific evidence worth recording. Being excluded is not a claim that a project is malicious.",
+    "source_ids": ["source-portwatch-tracker"],
+    "updated_at": "2026-11-26"
   },
   {
     "id": "faq-report",
+    "slug": "report-incorrect-information",
+    "category": "sources",
     "question": "How can I report incorrect information?",
-    "answer": "Use the contact address on the About page. Corrections follow a documented review process and are logged publicly on the Corrections page — we never silently edit or delete a correction record.",
-    "category": "general",
+    "answer": "Email editor@gta6porttracker.app with the page URL, the claim you believe is wrong, and ideally a link to better evidence. Corrections are reviewed against primary sources and logged publicly on the Corrections page — records are never silently edited or deleted.",
     "source_ids": [],
-    "updated_at": "2026-11-26T06:00:00Z",
-    "reviewed": true,
-    "schema_version": "1.0"
+    "updated_at": "2026-11-26"
   }
 ]

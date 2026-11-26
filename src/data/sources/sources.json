@@ -154,5 +154,16 @@
     "source_status": "available",
     "reviewed": true,
     "notes": "Covers the November 19, 2026 date and notes the PC version remained unannounced."
+  },
+  {
+    "id": "source-eset-gta6-scams",
+    "name": "ESET Research: GTA VI-themed scams and fake installers",
+    "type": "media",
+    "url": "https://www.welivesecurity.com/",
+    "publisher": "ESET WeLiveSecurity",
+    "published_at": "2026-11-24",
+    "collected_at": "2026-11-26T06:00:00Z",
+    "source_status": "active",
+    "notes": "Documents malicious files and scams posing as GTA VI installers, beta access and early builds. Used in safety FAQ answers."
   }
 ]

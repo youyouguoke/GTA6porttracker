@@ -1,7 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
-import { faqs, fmtDateLong } from "../lib/data";
+import { faqs, fmtDateLong, sourceById } from "../lib/data";
+
+const categoryMeta: Record<string, { label: string; desc: string }> = {
+  release: { label: "Release Status", desc: "Official PC version, dates and Rockstar's position" },
+  projects: { label: "Community Projects", desc: "What each project has actually achieved" },
+  methodology: { label: "Reading the Data", desc: "Stages, evidence grades and what claims mean" },
+  evidence: { label: "Evidence & Benchmarks", desc: "How test numbers are collected and verified" },
+  safety: { label: "Safety & Legal", desc: "Scams, downloads and the legal landscape" },
+  sources: { label: "Sources & Coverage", desc: "Where our data comes from" },
+};
+const categoryOrder = ["release", "projects", "methodology", "evidence", "safety", "sources"];
+const grouped = categoryOrder
+  .map((c) => ({ key: c, ...categoryMeta[c], items: faqs.filter((f) => f.category === c) }))
+  .filter((g) => g.items.length > 0);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -26,22 +39,51 @@ const jsonLd = {
       Frequently Asked Questions
     </h1>
     <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
-      Straight answers about the GTA VI PC situation. Every answer is human-reviewed; key claims link to sources.
+      {faqs.length} answers about the GTA VI PC situation, grouped by topic. Every answer is human-reviewed; key claims link to sources.
     </p>
 
-    <div class="card mt-8 divide-y divide-border-soft">
-      {faqs.map((f) => (
-        <details class="group" id={f.id}>
-          <summary class="px-4 sm:px-6 py-4 cursor-pointer text-[15px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
-            {f.question}
-            <span class="text-fg-3 group-open:rotate-45 transition-transform text-xl leading-none shrink-0">+</span>
-          </summary>
-          <div class="px-4 sm:px-6 pb-5">
-            <p class="text-[14px] text-fg-2 leading-relaxed">{f.answer}</p>
-            <p class="text-xs text-fg-3 mt-3 font-mono tnum">Updated {fmtDateLong(f.updated_at)}</p>
-          </div>
-        </details>
+    <!-- Category nav -->
+    <nav class="mt-6 flex flex-wrap gap-1.5" aria-label="FAQ categories">
+      {grouped.map((g) => (
+        <a href={`#cat-${g.key}`} class="chip chip-neutral hover:chip-s no-underline hover:no-underline">
+          {g.label} ({g.items.length})
+        </a>
       ))}
-    </div>
+    </nav>
+
+    {grouped.map((g) => (
+      <section class="mt-10" aria-labelledby={`cat-${g.key}`}>
+        <h2 id={`cat-${g.key}`} class="text-[20px] font-semibold text-fg">{g.label}</h2>
+        <p class="text-[13px] text-fg-3 mt-1 mb-4">{g.desc}</p>
+        <div class="card divide-y divide-border-soft">
+          {g.items.map((f) => (
+            <details class="group" id={f.id}>
+              <summary class="px-4 sm:px-6 py-4 cursor-pointer text-[15px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+                {f.question}
+                <span class="text-fg-3 group-open:rotate-45 transition-transform text-xl leading-none shrink-0">+</span>
+              </summary>
+              <div class="px-4 sm:px-6 pb-5">
+                <p class="text-[14px] text-fg-2 leading-relaxed">{f.answer}</p>
+                {f.source_ids && f.source_ids.length > 0 && (
+                  <p class="text-xs text-fg-3 mt-3">
+                    Sources:{" "}
+                    {f.source_ids.map((sid, i) => {
+                      const s = sourceById.get(sid);
+                      return s ? (
+                        <span>
+                          {i > 0 && " · "}
+                          <a href={s.url} target="_blank" rel="nofollow noopener" class="text-info hover:text-accent">{s.name} ↗</a>
+                        </span>
+                      ) : null;
+                    })}
+                  </p>
+                )}
+                <p class="text-xs text-fg-3 mt-2 font-mono tnum">Updated {fmtDateLong(f.updated_at)}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </Base>
