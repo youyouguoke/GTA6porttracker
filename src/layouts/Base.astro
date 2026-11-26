@@ -19,6 +19,7 @@ const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${site}${ogImage}`;
 // Footer freshness comes from the data files, never hardcoded.
 const dataLastVerified = projects
   .flatMap((p) => [p.verified_at, p.last_data_change].filter(Boolean) as string[])
+  .map((d) => d.slice(0, 10))
   .sort()
   .at(-1)!;
 
