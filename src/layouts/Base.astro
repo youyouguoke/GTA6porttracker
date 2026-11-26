@@ -129,9 +129,35 @@ const isActive = (href: string) =>
       </div>
     </header>
 
+    <!-- Adsterra Banner 728x90 (desktop only — fixed-width iframe would overflow mobile) -->
+    <div class="hidden md:flex justify-center pt-4">
+      <div>
+        <script is:inline>
+          atOptions = { 'key' : '6049b0eb5eaaa46e1a77de890e5a2f27', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script is:inline data-cfasync="false" src="https://bauval.org/22/6049b0eb5eaaa46e1a77de890e5a2f27"></script>
+      </div>
+    </div>
+
     <main class="flex-1">
       <slot />
     </main>
+
+    <!-- Adsterra Native Banner -->
+    <div class="max-w-6xl mx-auto px-4 mt-10">
+      <script is:inline async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/0fb8a6a7d44c9772b4e82a72ec2fc214"></script>
+      <div id="container-0fb8a6a7d44c9772b4e82a72ec2fc214"></div>
+    </div>
+
+    <!-- Adsterra Banner 300x250 -->
+    <div class="flex justify-center mt-8">
+      <div>
+        <script is:inline>
+          atOptions = { 'key' : 'cfa590f3e47af88ff5c8ff8855df1435', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+        </script>
+        <script is:inline data-cfasync="false" src="https://bauval.org/22/cfa590f3e47af88ff5c8ff8855df1435"></script>
+      </div>
+    </div>
 
     <footer class="border-t border-border bg-card mt-16">
       <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10">
@@ -198,5 +224,7 @@ const isActive = (href: string) =>
       data-lang="en"
       defer
     ></script>
+    <!-- Adsterra Social Bar — right above closing </body> per network instructions -->
+    <script is:inline data-cfasync="false" src="https://bauval.org/14/34a3b78d28dd4bc8a4876f2389b0f9eb"></script>
   </body>
 </html>
