@@ -99,13 +99,13 @@ const jsonLd = {
         const bestVal = best ? (best.average_fps ?? best.fps_reported ?? (best.minimum_fps != null && best.maximum_fps != null ? `${best.minimum_fps}–${best.maximum_fps}` : null)) : null;
         const bestKind = best?.average_fps != null ? "avg FPS" : best?.fps_reported != null ? "reported FPS" : "FPS range";
         return (
-          <article class="card hover:border-[#384b60] transition-colors overflow-hidden">
+          <article class="card relative group hover:border-[#384b60] transition-colors overflow-hidden">
             <GpuBrand manufacturer={g.manufacturer} architecture={g.architecture} memoryGb={g.memory_gb} name={g.name} />
             <div class="p-4 sm:p-5">
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <h2 class="text-[16px] font-semibold text-fg">
-                    <a href={`/gpu/${g.slug}/`} class="text-fg hover:text-accent no-underline hover:no-underline">{g.name}</a>
+                  <h2 class="text-[16px] font-semibold text-fg group-hover:text-accent transition-colors">
+                    {g.name}
                   </h2>
                   <p class="text-xs text-fg-3 mt-0.5">
                     {g.manufacturer}{g.architecture ? ` · ${g.architecture}` : ""}{g.memory_gb ? ` · ${g.memory_gb} GB` : ""}
@@ -121,9 +121,11 @@ const jsonLd = {
               )}
               <div class="mt-3 pt-3 border-t border-border-soft flex items-center justify-between">
                 <span class="text-xs text-fg-3 font-mono tnum">Updated {fmtDateLong(g.updated_at)}</span>
-                <a href={`/gpu/${g.slug}/`} class="text-xs font-medium text-info hover:text-accent no-underline hover:no-underline">Test records →</a>
+                <span class="text-xs font-medium text-info group-hover:text-accent transition-colors">Test records →</span>
               </div>
             </div>
+            {/* Full-card click target — single canonical link per card */}
+            <a href={`/gpu/${g.slug}/`} class="absolute inset-0 z-10 no-underline hover:no-underline" aria-label={`View ${g.name} test records`}></a>
           </article>
         );
       })}
