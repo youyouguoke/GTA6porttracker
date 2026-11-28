@@ -1,0 +1,87 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { sourceById } from "../../lib/data";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("es");
+const official = sourceById.get("source-rockstar-x-delay");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Opciones de juego remoto para GTA 6",
+  url: "https://gta6porttracker.app/es/remote-play/",
+};
+---
+
+<Base
+  title="GTA 6 en PC sin puerto — Opciones de juego remoto que sí funcionan"
+  description="Jugar GTA 6 en PC vía juego remoto: no existe versión para PC, pero los propietarios de consola pueden jugar GTA 6 transmitiendo su propia consola. PS Remote Play y Xbox Remote Play explicados, con límites honestos."
+  jsonLd={jsonLd}
+  lang="es"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "es"), label: ui.nav.overview }, { label: ui.footer.remotePlay }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      Jugar a GTA VI sin un puerto para PC: juego remoto
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      GTA VI solo funciona en PS5 y Xbox Series X|S. Si tienes una de esas consolas, el juego remoto
+      oficial te permite transmitir tu propia consola a un PC, teléfono o tablet. Esta es la única forma
+      legítima de «jugar a GTA 6 en un PC» hoy en día: todo lo demás es un proyecto de investigación
+      comunitario o una estafa.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+      <div class="card p-5">
+        <p class="label-caps mb-2">PlayStation 5</p>
+        <p class="text-[15px] font-semibold text-fg">PS Remote Play</p>
+        <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+          <li>Aplicación oficial para Windows y Mac</li>
+          <li>Transmite desde tu propia PS5 a través de tu red o de internet</li>
+          <li>Requiere una PS5 con GTA VI instalado y un mando DualSense</li>
+          <li>La calidad depende en gran medida del ancho de banda de subida</li>
+        </ul>
+      </div>
+      <div class="card p-5">
+        <p class="label-caps mb-2">Xbox Series X|S</p>
+        <p class="text-[15px] font-semibold text-fg">Xbox Remote Play</p>
+        <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+          <li>Funciona a través de la aplicación de Xbox en Windows o de un navegador</li>
+          <li>Transmite desde tu propia consola</li>
+          <li>Requiere una Xbox Series X|S con GTA VI instalado</li>
+          <li>La misma advertencia sobre la calidad de la red que en PS Remote Play</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">¿Y el juego en la nube?</h2>
+      <div class="card p-5">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          <span class="font-semibold text-fg">Desconocido.</span> No se ha anunciado si GTA VI llegará a
+          Xbox Cloud Gaming ni a ningún otro servicio en la nube. No listamos opciones de nube que no
+          podamos verificar.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Qué no funciona</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li><span class="text-fg font-medium">«Descargas de GTA 6 para PC»:</span> todas son falsas — consulta nuestro <a href={localizedPath("/safety/fake-downloads/", "es")} class="text-info hover:text-accent">aviso de estafa</a>.</li>
+        <li><span class="text-fg font-medium">Proyectos comunitarios de port:</span> esfuerzos de investigación que actualmente producen segundos de metraje a velocidad de presentación de diapositivas, no juegos jugables. Los <a href={localizedPath("/projects/", "es")} class="text-info hover:text-accent">seguimos</a> por transparencia, no como una forma de jugar.</li>
+        <li><span class="text-fg font-medium">Emuladores de consola:</span> no existe ningún emulador estable de PS5 ni de Xbox Series; cualquier cosa que afirme lo contrario es fraudulenta.</li>
+      </ul>
+    </section>
+
+    {official && (
+      <p class="text-xs text-fg-3 mt-8">
+        Lista oficial de plataformas: <a href={official.url} target="_blank" rel="nofollow noopener" class="text-info hover:text-accent">{official.name} ↗</a>
+      </p>
+    )}
+  </div>
+</Base>

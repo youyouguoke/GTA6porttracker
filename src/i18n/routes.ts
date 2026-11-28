@@ -37,6 +37,11 @@ export const ROUTE_LOCALES: Record<string, Locale[]> = {
   "/sources/": ["es"],
   "/corrections/": ["es"],
   "/updates/": ["es"],
+  "/port-progress/": ["es"],
+  "/remote-play/": ["es"],
+  "/safety/fake-downloads/": ["es"],
+  "/about/": ["es"],
+  "/privacy/": ["es"],
 };
 
 export function esUrl(enPath: string): string {
