@@ -21,6 +21,16 @@ export const ROUTE_LOCALES: Record<string, Locale[]> = {
   "/projects/vitoriabr/": ["es"],
   "/projects/xcl/": ["es"],
   "/projects/ztrx/": ["es"],
+  "/gpu/": ["es"],
+  "/gpu/rtx-3050/": ["es"],
+  "/gpu/rtx-3060/": ["es"],
+  "/gpu/rtx-4070/": ["es"],
+  "/gpu/rtx-4070-ti-super/": ["es"],
+  "/gpu/rx-6700-xt/": ["es"],
+  "/gpu/rx-7900-xtx/": ["es"],
+  "/gpu/rx-9070-xt/": ["es"],
+  "/fps/": ["es"],
+  "/system-requirements/": ["es"],
 };
 
 export function esUrl(enPath: string): string {
