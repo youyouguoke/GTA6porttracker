@@ -1,0 +1,8 @@
+{
+  "short_description": "Fork de VIctory de uiliannn en portugués que alcanza el juego dentro del mundo a unos 4 FPS.",
+  "description": "VItoriaBr es el fork de VIctory de uiliannn, notable como una entrada en portugués en la escena del port a PC de GTA VI. El tracker original registra que alcanza los menús, el mundo y un movimiento básico jugable a unos 4 FPS, con progreso temprano en la historia. La documentación pública es limitada; su estado debe tratarse como reportado por la comunidad hasta que se reproduzca de forma independiente.",
+  "seo": {
+    "title": "VItoriaBr — Fork de VIctory para GTA VI a ~4 FPS",
+    "description": "Fork VItoriaBr de uiliannn: juego dentro del mundo reportado a ~4 FPS. Etapa, evidencia y fuentes."
+  }
+}

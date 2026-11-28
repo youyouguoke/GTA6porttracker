@@ -1,0 +1,8 @@
+{
+  "short_description": "Intento en Linux/Proton que dibujó las primeras pantallas de GTA VI y registró la intro de la historia antes de crashear.",
+  "description": "TuxBox aborda GTA VI a través de Proton en Linux en lugar de una capa de compatibilidad propia. El 24 de noviembre dibujó la primera pantalla de GTA VI: un aviso de selección de jugador visible bajo Proton. Una prueba con Proton del 25 de noviembre en una RTX 4070 Ti SUPER registró la intro de la historia a los 9m41s y luego crasheó. La prueba deja sin verificar la calidad del output visible, el control del jugador y la cadencia de frames. Sigue siendo un dato temprano pero notable para la compatibilidad con Linux. No se registró ninguna cifra de FPS.",
+  "seo": {
+    "title": "TuxBox — GTA VI en Linux vía Proton: primeras pantallas y registro de la intro",
+    "description": "Intento de TuxBox con Proton: intro de la historia de GTA VI registrada a los 9m41s en una RTX 4070 Ti SUPER antes de un crash. Sin FPS registrados; nivel de evidencia y detalles de la prueba."
+  }
+}

@@ -7,7 +7,20 @@ export const LOCALES: Locale[] = ["en", "es"];
 
 /** EN path (Astro trailing-slash form, e.g. "/projects/") -> locales with a live translation. */
 export const ROUTE_LOCALES: Record<string, Locale[]> = {
-  // Phase 1+ rows land here together with their /es/ pages.
+  "/": ["es"],
+  "/projects/": ["es"],
+  "/projects/americas-recomp/": ["es"],
+  "/projects/belobug/": ["es"],
+  "/projects/cgbj/": ["es"],
+  "/projects/dexnom-victory/": ["es"],
+  "/projects/leonida/": ["es"],
+  "/projects/tuxbox/": ["es"],
+  "/projects/victory/": ["es"],
+  "/projects/victory-7900xtx/": ["es"],
+  "/projects/victory-fork/": ["es"],
+  "/projects/vitoriabr/": ["es"],
+  "/projects/xcl/": ["es"],
+  "/projects/ztrx/": ["es"],
 };
 
 export function esUrl(enPath: string): string {

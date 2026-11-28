@@ -1,8 +1,8 @@
 // Localized data accessors: EN JSON is the single source of facts (numbers,
 // dates, stages, evidence). Translation overlays carry ONLY translatable
 // strings, keyed by slug; missing keys fall back to EN.
-import { projects, gpus, updates, faqs } from "./data";
-import type { Project, Gpu, Update, Faq } from "./types";
+import { projects, gpus, updates, faqs, releaseStatus } from "./data";
+import type { Project, Gpu, Update, Faq, ReleaseStatus } from "./types";
 import type { Locale } from "../i18n/routes";
 
 type Overlay = Record<string, unknown>;
@@ -11,6 +11,7 @@ const projectOverlays = import.meta.glob<Overlay>("../i18n/es/projects/*.json", 
 const gpuOverlays = import.meta.glob<Overlay>("../i18n/es/gpu/*.json", { eager: true, import: "default" });
 const updateOverlays = import.meta.glob<Overlay>("../i18n/es/updates/*.json", { eager: true, import: "default" });
 const faqOverlays = import.meta.glob<Overlay>("../i18n/es/faq/*.json", { eager: true, import: "default" });
+const officialOverlays = import.meta.glob<Overlay>("../i18n/es/official/*.json", { eager: true, import: "default" });
 
 function findOverlay(map: Record<string, Overlay>, key: string): Overlay | undefined {
   const entry = Object.entries(map).find(([path]) => path.endsWith(`/${key}.json`));
@@ -53,4 +54,17 @@ export function localizedUpdates(locale: Locale): Update[] {
 export function localizedFaqs(locale: Locale): Faq[] {
   if (locale === "en") return faqs;
   return faqs.map((f) => mergeOverlay(f as unknown as Record<string, unknown>, findOverlay(faqOverlays, f.slug)) as unknown as Faq);
+}
+
+export function localizedReleaseStatus(locale: Locale): ReleaseStatus {
+  if (locale === "en") return releaseStatus;
+  const ov = findOverlay(officialOverlays, "release-status");
+  if (!ov) return releaseStatus;
+  const base = releaseStatus as unknown as Record<string, unknown>;
+  const out: Record<string, unknown> = { ...base };
+  if (typeof ov.summary === "string") out.summary = ov.summary;
+  if (ov.rumor && typeof ov.rumor === "object" && base.rumor && typeof base.rumor === "object") {
+    out.rumor = { ...(base.rumor as Record<string, unknown>), ...(ov.rumor as Record<string, unknown>) };
+  }
+  return out as unknown as ReleaseStatus;
 }

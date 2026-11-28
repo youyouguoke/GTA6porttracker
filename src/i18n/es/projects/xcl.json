@@ -1,0 +1,8 @@
+{
+  "short_description": "Capa de compatibilidad estilo Wine que ejecuta de forma nativa el código de juegos de Xbox; GTA VI alcanza sus menús en la rama principal.",
+  "description": "XCL es una capa de compatibilidad estilo Wine que ejecuta el código del juego de forma nativa en lugar de recompilarlo. En su rama principal, GTA VI pasa de sus menús al mundo para varios testers, pero la pantalla se queda en un indicador de carga y un watchdog de GPU termina cada ejecución entre 3 y 14 minutos después de iniciada, tanto en hardware AMD como NVIDIA. Un reporte de un tester del 24 de noviembre (issue #646) describe una ejecución en Windows 10 con una RTX 3060 que alcanza la pantalla de selección de idioma a unos 30 FPS antes de que la carga del mundo se estancara y fallara. Una rama para NVIDIA sin fusionar supuestamente alcanza el mundo a unos 5 FPS con partes de la imagen faltantes. El proyecto sigue sin estar verificado para una jugabilidad sostenida.",
+  "seo": {
+    "title": "XCL — Progreso del port a PC de GTA VI, reportes de testers y estado",
+    "description": "Capa de compatibilidad XCL: hito de menú de GTA VI a ~30 FPS, fallos del watchdog en la carga del mundo, reportes de testers y fuentes de evidencia."
+  }
+}

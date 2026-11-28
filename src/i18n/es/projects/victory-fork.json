@@ -1,0 +1,8 @@
+{
+  "short_description": "Fork de VIctory de hyphennn con renderizado propio; salas de apertura a unos ~7–8 FPS corregidos en RTX 4070.",
+  "description": "victory-fork es el fork de VIctory de hyphennn (antes conocido como victory-gta6), que lleva sus propios arreglos de renderizado y velocidad. En sus transmisiones de Rumble el prólogo se juega con iluminación por trazado de rayos, texturas detalladas y cabello a unos 3 FPS. Un reporte del 25 de noviembre describía la sala de apertura renderizándose a unos 2–5 FPS en un PC con Windows 11 y una RTX 4070, con paredes, personajes y lámparas visibles. El README mide 8–10 FPS en las primeras salas con interruptores opcionales, pero no ha alcanzado a las transmisiones — sigue diciendo que las sombras son negras y que la iluminación por trazado de rayos está desactivada.",
+  "seo": {
+    "title": "victory-fork (hyphennn) — Prólogo de GTA VI con trazado de rayos a 3 FPS",
+    "description": "victory-fork de hyphennn: el prólogo de GTA VI se renderiza con iluminación por trazado de rayos a ~3 FPS, datos de pruebas en RTX 4070 y estado del desarrollo."
+  }
+}

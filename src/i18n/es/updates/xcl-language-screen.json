@@ -1,0 +1,8 @@
+{
+  "title": "Los testers de XCL llegan a la pantalla de idioma a ~30 FPS; la carga del mundo falla",
+  "summary": "Un tester con Windows 10 y una RTX 3060 llegó a la pantalla de selección de idioma de GTA VI a unos 30 FPS con XCL (issue #646). La carga del mundo se estancó y el proceso falló. Un watchdog de GPU termina las ejecuciones entre los 3 y los 14 minutos tanto en AMD como en NVIDIA.",
+  "seo": {
+    "title": "Pantalla de idioma de XCL a ~30 FPS — Actualización de GTA VI PC",
+    "description": "Los testers de XCL llegan a la pantalla de idioma de GTA VI a ~30 FPS en RTX 3060; la carga del mundo falla. Issue #646."
+  }
+}

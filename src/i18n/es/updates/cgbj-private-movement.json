@@ -1,0 +1,8 @@
+{
+  "title": "La build privada de CGBJ logra movimiento de personaje — no reproducible",
+  "summary": "El rastreador original reportó desde una sesión privada: la build basada en VIctory/XCL de CGBJ movió a un personaje, interactuó con NPCs y abrió el menú dentro del juego, con un promedio de unos 20 FPS. La ejecución del movimiento tenía pantalla negra; el clip público proviene de una ejecución separada, y el código privado no puede probarse de forma independiente.",
+  "seo": {
+    "title": "Build privada de CGBJ: movimiento de personaje reportado — Actualización de GTA VI PC",
+    "description": "Build privada de CGBJ reportada moviendo a un personaje a ~20 FPS; se explican los límites de la evidencia."
+  }
+}

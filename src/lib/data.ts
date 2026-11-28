@@ -136,10 +136,10 @@ export function fmtDate(iso: string | null | undefined): string {
   return d;
 }
 
-export function fmtDateLong(iso: string | null | undefined): string {
+export function fmtDateLong(iso: string | null | undefined, locale = "en-US"): string {
   if (!iso) return "—";
   const d = new Date(iso.length === 10 ? iso + "T00:00:00Z" : iso);
-  return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+  return d.toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 }
 
 /* Derived tracker stats — computed from real data only */

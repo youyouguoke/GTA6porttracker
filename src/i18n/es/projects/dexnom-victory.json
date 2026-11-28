@@ -1,0 +1,8 @@
+{
+  "short_description": "Fork de VIctory de DexNom que alcanza gameplay dentro del mundo a unos 3 FPS.",
+  "description": "El fork de VIctory de DexNom es uno de los esfuerzos comunitarios de capa de compatibilidad que ejecutan el ejecutable de GTA VI dentro del juego. El tracker original registra que alcanza los menús, el mundo y movimiento básico jugable a unos 3 FPS, con el progreso de la historia limitado. La verificación pública es escasa en comparación con las builds líderes; trata su estado reportado como información de la comunidad hasta que testers independientes lo reproduzcan.",
+  "seo": {
+    "title": "DexNom/VIctory — Estado del fork de GTA VI a ~3 FPS",
+    "description": "Fork de VIctory de DexNom: gameplay dentro del mundo reportado a ~3 FPS. Etapa, nivel de evidencia y fuentes."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "title": "victory-fork corrige su benchmark de la sala de inicio a 7–8 FPS",
+  "summary": "hyphennn retiró una cifra anterior de aproximadamente 2–5 FPS para la sala de inicio. Las notas de prueba corregidas reportan unos 7–8 FPS en un PC con Windows 11 y una RTX 4070, con paredes, personajes y lámparas renderizados. La estabilidad más allá de la zona inicial sigue sin probarse. Registramos la cifra corregida, no la retirada.",
+  "seo": {
+    "title": "Sala de inicio de victory-fork a 2–5 FPS — Actualización de GTA VI PC",
+    "description": "Renderizado de la sala de inicio en RTX 4070 a 2–5 FPS; prólogo con iluminación por trazado de rayos a ~3 FPS en streams."
+  }
+}
