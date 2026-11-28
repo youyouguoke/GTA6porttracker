@@ -1,14 +1,19 @@
 ---
 import type { Project } from "../lib/types";
 import { fmtDateLong, PROJECT_STATUS } from "../lib/data";
+import { getUi } from "../i18n";
+import { localizedPath, type Locale } from "../i18n/routes";
 import Chips from "./Chips.astro";
 
 interface Props {
   project: Project;
   image?: string;
+  lang?: Locale;
 }
-const { project, image } = Astro.props;
-const url = `/projects/${project.slug}/`;
+const { project, image, lang = "en" } = Astro.props;
+const ui = getUi(lang);
+const url = localizedPath(`/projects/${project.slug}/`, lang);
+const statusLabel = lang === "en" ? PROJECT_STATUS[project.status] : (ui.status[project.status] ?? PROJECT_STATUS[project.status]);
 ---
 
 <article class="card relative group hover:border-[#384b60] transition-colors flex flex-col overflow-hidden">
@@ -28,20 +33,20 @@ const url = `/projects/${project.slug}/`;
         {project.name}
       </h3>
       <span class:list={["chip", project.status === "active" ? "chip-e1" : project.status === "discontinued" ? "chip-e5" : "chip-neutral"]}>
-        {PROJECT_STATUS[project.status]}
+        {statusLabel}
       </span>
     </div>
     <p class="text-[13px] text-fg-2 leading-relaxed mb-4 flex-1">{project.short_description}</p>
     <div class="flex flex-wrap items-center gap-1.5 mb-3">
-      <Chips stage={project.current_stage} evidence={project.evidence_level} />
+      <Chips stage={project.current_stage} evidence={project.evidence_level} lang={lang} />
     </div>
     <div class="flex items-center justify-between pt-3 border-t border-border-soft">
-      <span class="text-xs text-fg-3 font-mono tnum">Updated {fmtDateLong(project.updated_at)}</span>
+      <span class="text-xs text-fg-3 font-mono tnum">{ui.common.updated} {fmtDateLong(project.updated_at)}</span>
       <span class="text-xs font-medium text-info group-hover:text-accent transition-colors">
-        View details →
+        {ui.common.viewDetails} →
       </span>
     </div>
   </div>
   {/* Full-card click target — single canonical link per card */}
-  <a href={url} class="absolute inset-0 z-10 no-underline hover:no-underline" aria-label={`View ${project.name} details`}></a>
+  <a href={url} class="absolute inset-0 z-10 no-underline hover:no-underline" aria-label={`${ui.common.viewDetails}: ${project.name}`}></a>
 </article>

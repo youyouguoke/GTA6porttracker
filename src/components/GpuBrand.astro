@@ -1,12 +1,16 @@
 ---
+import type { Locale } from "../i18n/routes";
+
 interface Props {
   manufacturer: string;
   architecture?: string | null;
   memoryGb?: number | null;
   name: string;
+  lang?: Locale;
 }
 
-const { manufacturer, architecture, memoryGb, name } = Astro.props;
+const { manufacturer, architecture, memoryGb, name, lang = "en" } = Astro.props;
+const archFallback = lang === "es" ? "Arquitectura no especificada" : "Architecture unspecified";
 const isNvidia = manufacturer === "NVIDIA";
 const brandColor = isNvidia ? "#76B900" : "#ED1C24";
 const vramPct = memoryGb ? Math.min(100, (memoryGb / 24) * 100) : 0;
@@ -35,7 +39,7 @@ const vramPct = memoryGb ? Math.min(100, (memoryGb / 24) * 100) : 0;
       <p class="font-mono text-[11px] tracking-[0.14em] font-semibold" style={`color:${brandColor}`}>
         {manufacturer.toUpperCase()}
       </p>
-      <p class="text-[12px] text-fg-2 truncate">{architecture ?? "Architecture unspecified"}</p>
+      <p class="text-[12px] text-fg-2 truncate">{architecture ?? archFallback}</p>
     </div>
     {memoryGb != null && (
       <div class="text-right shrink-0">
