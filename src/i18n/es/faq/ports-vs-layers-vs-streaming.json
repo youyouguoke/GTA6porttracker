@@ -1,0 +1,5 @@
+{
+  "question": "¿En qué se diferencian los ports a PC, las capas de compatibilidad y el streaming?",
+  "answer": "Un port nativo es código oficial construido para PC (no existe para GTA VI). Una capa de compatibilidad ejecuta el ejecutable de consola en PC traduciendo llamadas del sistema (VIctory, XCL). La recompilación estática traduce el código del ejecutable por adelantado (Leonida). El streaming es simplemente jugar la versión de consola de forma remota — no interviene código de PC. Todos los proyectos que rastreamos caen en las dos categorías intermedias.",
+  "category": "projects"
+}

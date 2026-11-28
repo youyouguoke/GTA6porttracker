@@ -1,0 +1,5 @@
+{
+  "question": "¿Por qué algunos proyectos no se rastrean o se marcan como excluidos?",
+  "answer": "Los escaneos de descubrimiento sacan a la luz docenas de repositorios: muchos son duplicados, renombrados, forks vacíos o proyectos no relacionados. Una exclusión o una marca es una pista de filtrado, no una acusación: solo promovemos un proyecto al estado rastreado cuando hay evidencia específica de GTA VI que vale la pena registrar. Estar excluido no es una afirmación de que un proyecto sea malicioso.",
+  "category": "sources"
+}

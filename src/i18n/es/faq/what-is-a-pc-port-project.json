@@ -1,0 +1,5 @@
+{
+  "question": "¿Qué es un proyecto de port de GTA 6 a PC?",
+  "answer": "Un esfuerzo comunitario para ejecutar la build de consola de GTA VI en hardware de PC. Los enfoques actuales incluyen capas de compatibilidad que traducen llamadas del sistema de Xbox en Windows (VIctory, XCL), recompilación estática del ejecutable (Leonida, americas-recomp), y ejecutar el juego bajo Linux/Proton (TuxBox). Ninguno es un port oficial, y ninguno distribuye archivos del juego — necesitas los datos de tu propia copia de consola.",
+  "category": "projects"
+}

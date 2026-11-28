@@ -1,0 +1,5 @@
+{
+  "question": "¿El repositorio desaparecido americas-recomp prueba un retiro por DMCA?",
+  "answer": "No. El rastreador registró un 404 del repositorio, pero el aviso DMCA publicado (que nombra la red de Leonida) no menciona americas-recomp. Un 404 puede significar eliminación, un cambio de nombre, o un traslado a acceso privado. Sin un aviso o una declaración del desarrollador, registramos el estado como \\\"desconocido\\\" en lugar de adivinar.",
+  "category": "projects"
+}

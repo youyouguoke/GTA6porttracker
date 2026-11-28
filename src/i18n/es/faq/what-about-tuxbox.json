@@ -1,0 +1,5 @@
+{
+  "question": "¿Qué hay de TuxBox y los intentos con Linux/Proton?",
+  "answer": "TuxBox es un registro de ejecución en Linux/Proton: dibujó las primeras pantallas de GTA VI y registró la introducción de la historia en 9 minutos y 41 segundos en una RTX 4070 Ti SUPER, y luego falló. No se reportó ninguna cifra de FPS y el gameplay sostenido no está verificado. Actualmente es nuestro único intento rastreado del lado de Linux.",
+  "category": "projects"
+}

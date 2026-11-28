@@ -1,0 +1,5 @@
+{
+  "question": "¿Por qué llegar al menú es diferente de llegar a la jugabilidad?",
+  "answer": "Un menú que responde ejercita algunas rutas de renderizado y de entrada. La jugabilidad además requiere un mundo funcional, controles utilizables, renderizado sostenido y estabilidad suficiente para jugar más allá de una demo corta. Por eso la pantalla de idioma a 30 FPS de XCL (S3) y el juego en misión de ztrx (S4) son etapas diferentes, y por eso ninguna de las dos es «el juego funcionando en PC» en el sentido habitual.",
+  "category": "methodology"
+}

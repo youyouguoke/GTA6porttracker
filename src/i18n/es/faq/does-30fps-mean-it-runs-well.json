@@ -1,0 +1,5 @@
+{
+  "question": "¿Un informe de 30 FPS significa que el juego funciona bien?",
+  "answer": "Fíjate de dónde sale el número. Una pantalla de menú a 30 FPS y la jugabilidad dentro del mundo a 30 FPS miden cosas totalmente distintas: cada cifra de 30 FPS que rastreamos actualmente es un menú o una pantalla de carga. Un informe con sentido también necesita la build, el hardware y la duración de la prueba, por eso nuestros registros de prueba siempre incluyen el escenario de prueba.",
+  "category": "methodology"
+}

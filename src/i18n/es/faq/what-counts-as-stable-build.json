@@ -1,0 +1,5 @@
+{
+  "question": "¿Qué contaría como una build estable de la comunidad?",
+  "answer": "Testers independientes que identifiquen la misma build, jueguen de forma continua, reporten su hardware y documenten los defectos de renderizado y los fallos. Las imágenes dentro del juego por sí solas son solo una parte de esa evidencia. Ningún proyecto actual supera ese listón: la sesión verificada más larga hasta ahora es la sesión sin fallos de más de 90 minutos de ztrx, en una sola máquina y hecha por el desarrollador.",
+  "category": "methodology"
+}

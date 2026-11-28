@@ -1,0 +1,5 @@
+{
+  "question": "¿Cómo se recopilan los números de las pruebas de GPU?",
+  "answer": "Cada registro se transcribe de una fuente pública —el README de un proyecto, las notas de prueba publicadas por un desarrollador o la observación verificada del tracker original— y se enlaza en la página de la GPU. Registramos el escenario (menús, cinemática de introducción, mundo abierto) porque cambia lo que significa el número. Nunca estimamos, interpolamos ni inventamos cifras; si no se reportó ningún FPS (por ejemplo, TuxBox), el registro lo indica.",
+  "category": "evidence"
+}

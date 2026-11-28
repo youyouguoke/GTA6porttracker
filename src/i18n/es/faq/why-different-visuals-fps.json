@@ -1,0 +1,5 @@
+{
+  "question": "¿Por qué los proyectos reportan gráficos y tasas de fotogramas tan diferentes?",
+  "answer": "Porque son bases de código diferentes en distintas etapas, probadas en hardware diferente. Los forks de VIctory (ztrx, Belobug, victory-fork, DexNom, AvatarManz, VItoriaBr) ajustan el renderizado de manera distinta — por eso una RX 9070 XT muestra ~8 FPS dentro del mundo mientras una RTX 3050 muestra 1–3 FPS. Los números solo son comparables dentro de la misma build, escenario y hardware, razón por la que nunca los fusionamos en un solo ranking.",
+  "category": "projects"
+}

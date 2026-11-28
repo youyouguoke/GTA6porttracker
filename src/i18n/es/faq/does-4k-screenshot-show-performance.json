@@ -1,0 +1,5 @@
+{
+  "question": "¿Una captura en 4K o a 60 FPS me dice cómo juega el juego?",
+  "answer": "No. Una captura de pantalla o un vídeo grabado pueden salir de un único frame renderizado, de un menú o de una cinemática. No dicen nada sobre la latencia de entrada, el frame rate sostenido, los fallos o los defectos visuales en movimiento. Juzga los proyectos por sesiones de prueba documentadas, no por capturas.",
+  "category": "evidence"
+}

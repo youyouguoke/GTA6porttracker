@@ -1,0 +1,5 @@
+{
+  "question": "¿CGBJ realmente llegó al mundo del juego?",
+  "answer": "El rastreador original reporta movimiento del jugador e interacción con NPC en una build privada basada en VIctory/XCL a unos 4 FPS, con limitaciones visuales importantes (metraje sin iluminación). Como la build es privada, los testers externos no pudieron reproducirla, y el clip público no nombró el proyecto. Lo clasificamos como S4 con evidencia E2 (reportado por el desarrollador) — no confirmado de forma independiente.",
+  "category": "projects"
+}

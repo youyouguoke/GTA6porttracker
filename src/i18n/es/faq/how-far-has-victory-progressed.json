@@ -1,0 +1,5 @@
+{
+  "question": "¿Hasta dónde ha avanzado VIctory?",
+  "answer": "VIctory (la capa de compatibilidad en Rust de Marvis) renderiza menús a ~30 FPS y su desarrollador reporta que la cinemática de introducción de la primera misión dibuja calles, vehículos y personajes — a 1–2 segundos por fotograma, con superficies sin iluminación y defectos de geometría. El propietario reporta que el gameplay controlado es alcanzable pero inestable. Las demostraciones públicas aún no establecen gameplay sostenido en hardware independiente.",
+  "category": "projects"
+}

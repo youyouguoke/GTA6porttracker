@@ -1,0 +1,5 @@
+{
+  "question": "¿Hasta dónde ha avanzado XCL?",
+  "answer": "Los informes públicos de testers respaldan una pantalla de selección de idioma que funciona a unos 30 FPS, seguida de intentos de carga del mundo que se quedan atascados en una pantalla de carga o fallan. La cifra de ~30 FPS se aplica al menú, no al gameplay. Las afirmaciones de 30 FPS dentro del mundo necesitarían evidencia mucho más sólida.",
+  "category": "projects"
+}

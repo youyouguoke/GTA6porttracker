@@ -1,0 +1,5 @@
+{
+  "question": "¿Qué significa «Arrancable» en este tracker?",
+  "answer": "S1 (Arrancable) significa que el ejecutable inicia y ejecuta código en PC, nada más. No implica salida visual, menús ni jugabilidad. La escala de etapas va de S0 (no arranca) a S5 (sesión sostenida de más de 30 minutos); un proyecto puede ser arrancable durante meses sin llegar a la salida visual.",
+  "category": "methodology"
+}

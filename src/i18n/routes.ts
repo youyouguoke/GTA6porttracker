@@ -31,6 +31,12 @@ export const ROUTE_LOCALES: Record<string, Locale[]> = {
   "/gpu/rx-9070-xt/": ["es"],
   "/fps/": ["es"],
   "/system-requirements/": ["es"],
+  "/pc-release-date/": ["es"],
+  "/faq/": ["es"],
+  "/methodology/": ["es"],
+  "/sources/": ["es"],
+  "/corrections/": ["es"],
+  "/updates/": ["es"],
 };
 
 export function esUrl(enPath: string): string {

@@ -1,0 +1,5 @@
+{
+  "question": "¿Qué demuestran una compilación exitosa, un primer frame y la generación de frames?",
+  "answer": "Cada uno demuestra una cosa muy concreta: una compilación significa que una herramienta pasó su propia comprobación; un primer frame significa que algo apareció en pantalla; la generación de frames significa que se sintetizaron frames adicionales. Ninguno demuestra jugabilidad. Una afirmación de jugabilidad necesita evidencia sostenida de entrada, renderizado y estabilidad durante una sesión significativa.",
+  "category": "methodology"
+}
