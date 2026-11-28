@@ -1,21 +1,29 @@
 ---
 import { STAGES, EVIDENCE, stageChipClass, evidenceChipClass } from "../lib/data";
+import { getUi } from "../i18n";
+import type { Locale } from "../i18n/routes";
 
 interface Props {
   stage?: string;
   evidence?: string;
   withName?: boolean;
+  lang?: Locale;
 }
-const { stage, evidence, withName = true } = Astro.props;
+const { stage, evidence, withName = true, lang = "en" } = Astro.props;
+const ui = getUi(lang);
+const stageName = (s: string) => (lang === "en" ? STAGES[s]?.name : ui.stages[s]?.name) ?? STAGES[s]?.name;
+const stageDesc = (s: string) => (lang === "en" ? STAGES[s]?.desc : ui.stages[s]?.desc) ?? STAGES[s]?.desc;
+const evidenceName = (e: string) => (lang === "en" ? EVIDENCE[e]?.name : ui.evidence[e]?.name) ?? EVIDENCE[e]?.name;
+const evidenceDesc = (e: string) => (lang === "en" ? EVIDENCE[e]?.desc : ui.evidence[e]?.desc) ?? EVIDENCE[e]?.desc;
 ---
 
 {stage && (
-  <span class={stageChipClass(stage)} title={STAGES[stage]?.desc}>
-    {stage}{withName && <span class="hidden sm:inline">· {STAGES[stage]?.name}</span>}
+  <span class={stageChipClass(stage)} title={stageDesc(stage)}>
+    {stage}{withName && <span class="hidden sm:inline">· {stageName(stage)}</span>}
   </span>
 )}
 {evidence && (
-  <span class={evidenceChipClass(evidence)} title={EVIDENCE[evidence]?.desc}>
-    {evidence}{withName && <span class="hidden sm:inline">· {EVIDENCE[evidence]?.name}</span>}
+  <span class={evidenceChipClass(evidence)} title={evidenceDesc(evidence)}>
+    {evidence}{withName && <span class="hidden sm:inline">· {evidenceName(evidence)}</span>}
   </span>
 )}

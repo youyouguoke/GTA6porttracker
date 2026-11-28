@@ -1,6 +1,9 @@
 ---
 import "../styles/global.css";
 import { projects } from "../lib/data";
+import { getUi } from "../i18n";
+import { localizedPath, stripEsPrefix, switcherHref, type Locale } from "../i18n/routes";
+import HreflangLinks from "../components/HreflangLinks.astro";
 
 interface Props {
   title: string;
@@ -9,9 +12,11 @@ interface Props {
   jsonLd?: object | object[];
   noindex?: boolean;
   ogImage?: string;
+  lang?: Locale;
 }
 
-const { title, description, canonical, jsonLd, noindex = false, ogImage = "/og-image.jpg" } = Astro.props;
+const { title, description, canonical, jsonLd, noindex = false, ogImage = "/og-image.jpg", lang = "en" } = Astro.props;
+const ui = getUi(lang);
 const site = "https://gta6porttracker.app";
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site).href;
 const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${site}${ogImage}`;
@@ -24,19 +29,24 @@ const dataLastVerified = projects
   .at(-1)!;
 
 const nav = [
-  { href: "/", label: "Overview" },
-  { href: "/projects/", label: "Projects" },
-  { href: "/gpu/", label: "GPU Database" },
-  { href: "/updates/", label: "Updates" },
-  { href: "/faq/", label: "FAQ" },
+  { href: localizedPath("/", lang), label: ui.nav.overview },
+  { href: localizedPath("/projects/", lang), label: ui.nav.projects },
+  { href: localizedPath("/gpu/", lang), label: ui.nav.gpu },
+  { href: localizedPath("/updates/", lang), label: ui.nav.updates },
+  { href: localizedPath("/faq/", lang), label: ui.nav.faq },
 ];
 const currentPath = Astro.url.pathname;
 const isActive = (href: string) =>
-  href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+  href === "/" || href === "/es/" ? currentPath === href : currentPath.startsWith(href);
+
+// Language switcher targets: counterpart page when translated, else other language's home.
+const enPath = stripEsPrefix(currentPath);
+const enHref = lang === "en" ? currentPath : enPath;
+const esHref = lang === "es" ? currentPath : switcherHref(enPath, "es");
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -61,6 +71,7 @@ const isActive = (href: string) =>
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(Array.isArray(jsonLd) ? jsonLd : [jsonLd])} />
     )}
+    <HreflangLinks />
     <!-- Google tag (GTM) -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57DW5F2X"></script>
     <script is:inline>
@@ -87,7 +98,7 @@ const isActive = (href: string) =>
             GTA VI <span class="text-accent">TRACKER</span>
           </span>
         </a>
-        <nav class="hidden md:flex items-center gap-1" aria-label="Main">
+        <nav class="hidden md:flex items-center gap-1" aria-label={ui.common.mainNav}>
           {nav.map((item) => (
             <a
               href={item.href}
@@ -102,10 +113,35 @@ const isActive = (href: string) =>
             </a>
           ))}
         </nav>
+        <details class="relative hidden md:block">
+          <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer px-3 py-1.5 rounded text-[13px] text-fg-2 hover:text-fg border border-border bg-elevated select-none">
+            ◍ {lang.toUpperCase()} ▾
+          </summary>
+          <div class="absolute right-0 mt-2 w-36 rounded border border-border bg-card p-1 shadow-lg z-50">
+            <a
+              href={enHref}
+              class:list={[
+                "block px-3 py-2 rounded text-[13px] no-underline hover:no-underline",
+                lang === "en" ? "bg-elevated text-accent" : "text-fg-2 hover:text-fg",
+              ]}
+            >
+              English
+            </a>
+            <a
+              href={esHref}
+              class:list={[
+                "block px-3 py-2 rounded text-[13px] no-underline hover:no-underline",
+                lang === "es" ? "bg-elevated text-accent" : "text-fg-2 hover:text-fg",
+              ]}
+            >
+              Español
+            </a>
+          </div>
+        </details>
         <button
           id="mobile-menu-btn"
           class="md:hidden w-9 h-9 flex items-center justify-center rounded border border-border bg-elevated text-fg-2"
-          aria-label="Open menu"
+          aria-label={ui.common.openMenu}
           aria-expanded="false"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -114,7 +150,7 @@ const isActive = (href: string) =>
         </button>
       </div>
       <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-card">
-        <nav class="px-4 py-3 flex flex-col gap-1" aria-label="Mobile">
+        <nav class="px-4 py-3 flex flex-col gap-1" aria-label={ui.common.mobileNav}>
           {nav.map((item) => (
             <a
               href={item.href}
@@ -126,7 +162,27 @@ const isActive = (href: string) =>
               {item.label}
             </a>
           ))}
-          <a href="/about/" class="px-3 py-2.5 rounded text-sm text-fg-2 no-underline hover:no-underline">About</a>
+          <a href={localizedPath("/about/", lang)} class="px-3 py-2.5 rounded text-sm text-fg-2 no-underline hover:no-underline">{ui.nav.about}</a>
+          <div class="flex gap-1 mt-1 pt-2 border-t border-border-soft">
+            <a
+              href={enHref}
+              class:list={[
+                "px-3 py-2 rounded text-sm no-underline hover:no-underline",
+                lang === "en" ? "bg-elevated text-accent" : "text-fg-2",
+              ]}
+            >
+              English
+            </a>
+            <a
+              href={esHref}
+              class:list={[
+                "px-3 py-2 rounded text-sm no-underline hover:no-underline",
+                lang === "es" ? "bg-elevated text-accent" : "text-fg-2",
+              ]}
+            >
+              Español
+            </a>
+          </div>
         </nav>
       </div>
     </header>
@@ -165,46 +221,44 @@ const isActive = (href: string) =>
       <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10">
         <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
           <div>
-            <p class="label-caps mb-3">Explore</p>
+            <p class="label-caps mb-3">{ui.footer.explore}</p>
             <ul class="space-y-2 text-[13px]">
-              <li><a href="/" class="text-fg-2 hover:text-fg">Overview</a></li>
-              <li><a href="/projects/" class="text-fg-2 hover:text-fg">Projects</a></li>
-              <li><a href="/gpu/" class="text-fg-2 hover:text-fg">GPU Database</a></li>
-              <li><a href="/fps/" class="text-fg-2 hover:text-fg">FPS Data</a></li>
-              <li><a href="/updates/" class="text-fg-2 hover:text-fg">Updates</a></li>
+              <li><a href={localizedPath("/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.overview}</a></li>
+              <li><a href={localizedPath("/projects/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.projects}</a></li>
+              <li><a href={localizedPath("/gpu/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.gpu}</a></li>
+              <li><a href={localizedPath("/fps/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.fpsData}</a></li>
+              <li><a href={localizedPath("/updates/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.updates}</a></li>
             </ul>
           </div>
           <div>
-            <p class="label-caps mb-3">Information</p>
+            <p class="label-caps mb-3">{ui.footer.information}</p>
             <ul class="space-y-2 text-[13px]">
-              <li><a href="/methodology/" class="text-fg-2 hover:text-fg">Methodology</a></li>
-              <li><a href="/sources/" class="text-fg-2 hover:text-fg">Sources</a></li>
-              <li><a href="/corrections/" class="text-fg-2 hover:text-fg">Corrections</a></li>
-              <li><a href="/pc-release-date/" class="text-fg-2 hover:text-fg">PC Release Date</a></li>
-              <li><a href="/system-requirements/" class="text-fg-2 hover:text-fg">System Requirements</a></li>
-              <li><a href="/safety/fake-downloads/" class="text-fg-2 hover:text-fg">Fake Download Scams</a></li>
-              <li><a href="/remote-play/" class="text-fg-2 hover:text-fg">Remote Play Options</a></li>
-              <li><a href="/faq/" class="text-fg-2 hover:text-fg">FAQ</a></li>
+              <li><a href={localizedPath("/methodology/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.methodology}</a></li>
+              <li><a href={localizedPath("/sources/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.sources}</a></li>
+              <li><a href={localizedPath("/corrections/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.corrections}</a></li>
+              <li><a href={localizedPath("/pc-release-date/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.pcReleaseDate}</a></li>
+              <li><a href={localizedPath("/system-requirements/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.systemRequirements}</a></li>
+              <li><a href={localizedPath("/safety/fake-downloads/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.fakeDownloads}</a></li>
+              <li><a href={localizedPath("/remote-play/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.remotePlay}</a></li>
+              <li><a href={localizedPath("/faq/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.faq}</a></li>
             </ul>
           </div>
           <div>
-            <p class="label-caps mb-3">About</p>
+            <p class="label-caps mb-3">{ui.footer.about}</p>
             <ul class="space-y-2 text-[13px]">
-              <li><a href="/about/" class="text-fg-2 hover:text-fg">About Us</a></li>
-              <li><a href="/about/#contact" class="text-fg-2 hover:text-fg">Contact</a></li>
-              <li><a href="/privacy/" class="text-fg-2 hover:text-fg">Privacy Policy</a></li>
-              <li><a href="/about/#disclaimer" class="text-fg-2 hover:text-fg">Disclaimer</a></li>
+              <li><a href={localizedPath("/about/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.aboutUs}</a></li>
+              <li><a href={`${localizedPath("/about/", lang)}#contact`} class="text-fg-2 hover:text-fg">{ui.footer.contact}</a></li>
+              <li><a href={localizedPath("/privacy/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.privacy}</a></li>
+              <li><a href={`${localizedPath("/about/", lang)}#disclaimer`} class="text-fg-2 hover:text-fg">{ui.footer.disclaimer}</a></li>
             </ul>
           </div>
         </div>
         <div class="mt-10 pt-6 border-t border-border-soft">
           <p class="text-xs text-fg-3 leading-relaxed max-w-3xl">
-            GTA VI PC Port Tracker is an independent community tracking project and is not affiliated with
-            Rockstar Games or Take-Two Interactive. We do not host or link to game files, cracked builds,
-            or leaked assets. All data comes from public sources, cited on each page.
+            {ui.footer.disclaimerText}
           </p>
           <p class="text-xs text-fg-3 mt-3 font-mono">
-            © 2026 gta6porttracker.app · Data last verified <span class="tnum">{dataLastVerified}</span>
+            © 2026 gta6porttracker.app · {ui.footer.dataLastVerified} <span class="tnum">{dataLastVerified}</span>
           </p>
         </div>
       </div>
@@ -219,11 +273,11 @@ const isActive = (href: string) =>
       });
     </script>
 
-    <!-- Feedback Hub widget (monolingual EN site — data-lang is required) -->
+    <!-- Feedback Hub widget (data-lang follows page locale) -->
     <script
       src="https://feedback-hub.youyouguoke.workers.dev/widget.js"
       data-site-id="gta6porttracker"
-      data-lang="en"
+      data-lang={lang}
       defer
     ></script>
     <!-- Adsterra Social Bar — right above closing </body> per network instructions -->

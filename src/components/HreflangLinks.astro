@@ -1,0 +1,19 @@
+---
+import { ROUTE_LOCALES, esUrl } from "../i18n/routes";
+
+const site = "https://gta6porttracker.app";
+const pathname = Astro.url.pathname;
+const isEs = pathname === "/es" || pathname === "/es/" || pathname.startsWith("/es/");
+const enPath = isEs ? (pathname === "/es" || pathname === "/es/" ? "/" : pathname.replace(/^\/es/, "")) : pathname;
+const locales = ROUTE_LOCALES[enPath] ?? [];
+---
+
+{
+  locales.includes("es") && (
+    <>
+      <link rel="alternate" hreflang="en" href={`${site}${enPath}`} />
+      <link rel="alternate" hreflang="es" href={`${site}${esUrl(enPath)}`} />
+      <link rel="alternate" hreflang="x-default" href={`${site}${enPath}`} />
+    </>
+  )
+}
