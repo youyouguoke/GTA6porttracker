@@ -17,3 +17,15 @@ Phase 1 子代理报告汇总。修复时单独 commit，修 EN + 各语 overlay
 10. **Min–Max 列**：min/max 均 null 时渲染 "—–—"。
 11. **index.astro**：`EVIDENCE` import 未使用；"Nov 19, 2026" 主机发售日硬编码在标记里（应来自 releaseStatus 数据）。
 12. **源 ID 体系分裂**：stage_history 用 `source-portwatch-tracker`，项目级用 `src-portwatch-*`——两套命名并存。
+
+## From Phase 3 Waves A/B (subagent-reported, 2026-11-28)
+- sources.json entry 1 has both `notes` and `note` fields — `note` is dead data and contradicts `notes`
+- sources.json `published_at` mixes partial ("2025-11") and full ISO dates
+- typeLabel fallbacks (`?? s.type`) print raw English enums on unknown values (sources, updates category chips)
+- updates.astro per-entry chip uses raw `u.category.replace("_"," ")` vs proper filter labels — inconsistent
+- port-progress: hardcoded claims "1–20 FPS" / "30+ minute" in markup go stale; page orphaned from nav
+- pc-release-date: "November 19, 2026" / "Q1 2027" hand-typed ×3 instead of data-driven
+- privacy date long-form vs ISO elsewhere
+- remote-play: title uses "GTA 6" vs H1 "GTA VI"; title/H1 near-duplicate
+- safety/fake-downloads + several pages: hardcoded internal hrefs instead of localizedPath (breaks future locales)
+- corrections: no victory-fork retraction row despite plan; Belobug row references Methodology without link

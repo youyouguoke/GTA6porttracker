@@ -32,3 +32,6 @@ S0 No arranca / S1 Arrancable / S2 Salida visual / S3 Interactivo / S4 Movimient
 ## 文体
 - 用 tú 不用 usted（游戏社区语气）
 - 数字、FPS 值、日期格式与 EN 完全一致（2026-11-26 ISO 格式保留）
+
+## Data-key rule (learned Phase 3)
+Fields used for grouping/filtering (e.g. faq `category`, updates `category`) are KEYS, not display text — overlays must copy them verbatim from EN. Display labels live in the page template's label maps.
