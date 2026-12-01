@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { sources, fmtDateLong } from "../../lib/data";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("zh");
+
+const typeLabel: Record<string, string> = {
+  official: "官方",
+  github: "GitHub",
+  developer_blog: "开发者博客",
+  youtube: "YouTube",
+  reddit: "Reddit",
+  community: "社区",
+  media: "媒体",
+  other: "其他",
+};
+---
+
+<Base
+  title="来源 — 每个数据都有出处"
+  description="我们使用的所有数据来源、收集方式、限制条件以及最后核验时间。"
+  lang="zh"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "zh"), label: ui.nav.overview }, { label: ui.footer.sources }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">来源</h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      所有为本追踪器提供数据的来源、类型及其限制。我们引用原始证据，而非二手摘要——当依赖其他追踪器的核验结果时，我们也会明确标注。
+    </p>
+
+    <section class="mt-8">
+      <h2 class="text-[20px] font-semibold text-fg mb-3">来源类型与收集规则</h2>
+      <div class="card divide-y divide-border-soft text-[13px] text-fg-2">
+        <div class="px-4 py-3"><span class="text-fg font-medium">官方</span> — Rockstar 官方渠道及 Take-Two 提交给 SEC 的文件。直接引用，绝不通过转述夸大其词。</div>
+        <div class="px-4 py-3"><span class="text-fg font-medium">GitHub</span> — 公开仓库、issue 以及 github/dmca 通知仓库。Star 和 Fork 数量可自动更新；结论绝不自动更新。</div>
+        <div class="px-4 py-3"><span class="text-fg font-medium">Reddit / 社区</span> — 作为线索来源及公开测试片段。绝不批量复制原帖；仅提供链接和摘要。</div>
+        <div class="px-4 py-3"><span class="text-fg font-medium">媒体</span> — 可信媒体（IGN、Bloomberg、GamesBeat、PC Gamer）。传闻会明确标注为传闻，并说明其消息来源。</div>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[20px] font-semibold text-fg mb-3">来源登记</h2>
+      <div class="card divide-y divide-border-soft">
+        {sources.map((s) => (
+          <div class="px-4 sm:px-5 py-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="chip chip-neutral">{typeLabel[s.type] ?? s.type}</span>
+              <a href={s.url} target="_blank" rel="nofollow noopener" class="text-[14px] font-medium text-info hover:text-accent">
+                {s.name} ↗
+              </a>
+            </div>
+            <p class="text-xs text-fg-3 mt-1.5">
+              {s.publisher ?? "—"} · 发布于 {s.published_at ?? "—"} · 收录于 <span class="font-mono tnum">{fmtDateLong(s.collected_at, "zh-CN")}</span> · 状态 {s.source_status}
+            </p>
+            {s.notes && <p class="text-[13px] text-fg-2 mt-1.5 leading-relaxed">{s.notes}</p>}
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

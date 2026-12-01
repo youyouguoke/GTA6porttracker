@@ -1,0 +1,5 @@
+{
+  "question": "为什么各项目报告的画面和帧率差异这么大？",
+  "answer": "因为它们是处于不同开发阶段的不同代码库，且测试硬件各不相同。VIctory 的各个分支（ztrx、Belobug、victory-fork、DexNom、AvatarManz、VItoriaBr）在渲染调校上各不相同——这就是为什么 RX 9070 XT 在游戏世界内约为 8 FPS，而 RTX 3050 只有 1–3 FPS。数字只有在相同构建、相同场景和相同硬件下才具有可比性，这就是我们从不将它们合并成一张排行榜的原因。",
+  "category": "projects"
+}

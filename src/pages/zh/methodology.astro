@@ -1,0 +1,132 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("zh");
+const STAGE_ORDER = ["S0", "S1", "S2", "S3", "S4", "S5"] as const;
+const EVIDENCE_ORDER = ["E1", "E2", "E3", "E4", "E5"] as const;
+---
+
+<Base
+  title="方法论 — 我们如何核验 GTA 6 PC 移植"
+  description="我们的开发阶段定义（S0–S5）、证据等级（E1–E5）、GPU 测试记录规则、更新频率与人工审核流程。"
+  lang="zh"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "zh"), label: ui.nav.overview }, { label: ui.footer.methodology }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">方法论</h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      本站每个数字、每个状态是如何得出的——以及我们绝不做的事。
+    </p>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">开发阶段（S0–S5）</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed mb-4">
+        阶段衡量的是<em>已验证的能力</em>，而不是完成度。没有证据，项目就不会晋级；
+        「未验证」也绝不等于「失败」。
+      </p>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[520px]">
+          <thead><tr><th>阶段</th><th>名称</th><th>核验标准</th></tr></thead>
+          <tbody>
+            {STAGE_ORDER.map((code) => (
+              <tr>
+                <td><span class="chip chip-s">{code}</span></td>
+                <td class="text-fg">{ui.stages[code].name}</td>
+                <td class="text-fg-2 text-[13px]">{ui.stages[code].desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">证据等级（E1–E5）</h2>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[520px]">
+          <thead><tr><th>等级</th><th>名称</th><th>定义</th></tr></thead>
+          <tbody>
+            {EVIDENCE_ORDER.map((code) => (
+              <tr>
+                <td><span class={`chip chip-${code.toLowerCase()}`}>{code}</span></td>
+                <td class="text-fg">{ui.evidence[code].name}</td>
+                <td class="text-fg-2 text-[13px]">{ui.evidence[code].desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="card mt-4 p-5 border-l-2 border-l-ok">
+        <p class="text-[14px] text-fg font-medium mb-2">E1（已确认）的要求</p>
+        <ul class="text-[13px] text-fg-2 space-y-1.5 list-disc list-inside leading-relaxed">
+          <li>公开、原始的证据（未剪辑的录像或可核验的日志）</li>
+          <li>可识别的测试环境与项目版本</li>
+          <li>里程碑由独立的第三方复现</li>
+          <li>人工编辑审核，并记录审核日期</li>
+        </ul>
+        <p class="text-xs text-fg-3 mt-3">E1 意味着证据已被公开复现——它不是实验室认证，也永远不会由 AI 评定。</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+        <div class="card p-5">
+          <p class="text-[14px] text-fg font-medium mb-2">E1-A · 独立复现</p>
+          <p class="text-[13px] text-fg-2 leading-relaxed">
+            我们的团队（或独立实验室）亲自复现了该里程碑。这是最高的等级——
+            目前本站追踪的项目中没有任何一个持有 E1-A，因为我们尚未自行运行社区的
+            兼容运行时。
+          </p>
+        </div>
+        <div class="card p-5">
+          <p class="text-[14px] text-fg font-medium mb-2">E1-B · 独立证据审核</p>
+          <p class="text-[13px] text-fg-2 leading-relaxed">
+            一个可核验的第三方复现并公布了该里程碑，我们的编辑则独立审核了原始证据
+            （录像、环境、版本）。我们会在每个项目页面上明确说明：复现并非我们亲自完成。
+            每个持有 E1 的项目页面都附有完整的证据核验面板：类型、原始证据、审核人、日期、
+            里程碑与复现状态。
+          </p>
+        </div>
+      </div>
+      <p class="text-xs text-fg-3 mt-3">
+        E1-A / E1-B 的区分是核验类型的标签，而不是新的等级——它的存在是为了让「已确认」
+        永远不掩盖确认的达成方式。截至 2026-11-26 的证据审计，
+        <span class="text-fg-2">目前没有任何被追踪的项目持有 E1</span>：Belobug 和 ztrx
+        已被降至 E3，因为本站编辑对公开视频的审核并不构成独立复现。请查看更正记录。
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">GPU 测试记录</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>每条记录都转录自公开报告，并保留其环境信息（GPU、操作系统、场景，以及注明时的时长）。</li>
+        <li>缺失的字段保持空白——我们绝不插值或估算。</li>
+        <li>来自不同版本、场景或条件的结果，绝不合并进同一排名。</li>
+        <li>单次运行的结果会标记为样本量有限。</li>
+        <li>只有在存在至少一条有效且有来源的记录时，GPU 页面才会建立。</li>
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">更新频率与审核</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>在活跃开发期间，来源每日检查；每个页面都会显示其最后核验日期。</li>
+        <li>自动化采集（星标、fork、提交）可以更新统计数字，但永远不会更新结论。</li>
+        <li>阶段变更、证据等级变更、新项目、新 GPU 记录以及官方状态变更，都必须在发布前经过人工审核。</li>
+        <li>所有数据均纳入版本控制；每一次变更都可在仓库历史中追溯。</li>
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">我们绝不做的事</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>发布完成度百分比——它们无法被诚实地衡量。</li>
+        <li>把社区报告当作官方信息呈现。</li>
+        <li>把 AI 生成的推断当作事实呈现。</li>
+        <li>托管或链接游戏文件、破解补丁、泄露素材，或被下架仓库的镜像。</li>
+        <li>在没有公开通知的情况下，推断仓库消失的法律原因（如 DMCA）。</li>
+      </ul>
+    </section>
+  </div>
+</Base>

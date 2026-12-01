@@ -1,0 +1,5 @@
+{
+  "question": "americas-recomp 仓库消失能证明是 DMCA 下架吗？",
+  "answer": "不能。追踪器记录到该仓库返回 404，但已公布的 DMCA 通知（点名的是 Leonida 网络）并未提及 americas-recomp。404 可能意味着删除、改名或转为私有访问。在没有通知或开发者声明的情况下，我们将状态记录为“未知”，而不是猜测。",
+  "category": "projects"
+}

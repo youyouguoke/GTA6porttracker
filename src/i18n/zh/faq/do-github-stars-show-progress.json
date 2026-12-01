@@ -1,0 +1,5 @@
+{
+  "question": "GitHub 的 star 和 fork 数能说明项目进展到什么程度吗？",
+  "answer": "不能。star 衡量的是关注度，而不是工程进展。Leonida 在被下架时已有超过 32,000 个 star，却只处于 S1（可启动，黑屏）；ztrx 约有 1,500 个 star，却保持着目前最好的已验证游戏内结果。我们只把 star 数作为背景信息展示——阶段和证据等级才是真正的进展信号。",
+  "category": "methodology"
+}

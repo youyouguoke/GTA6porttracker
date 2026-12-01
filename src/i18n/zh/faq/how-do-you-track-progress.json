@@ -1,0 +1,5 @@
+{
+  "question": "本站的数据来自哪里？",
+  "answer": "主要来源：社区原始追踪器（portwatch-vi.xyz）及其公开数据集、GitHub 仓库和 github/dmca 通知仓库、开发者 README 与测试笔记、Reddit 测试视频片段，以及官方渠道（Rockstar、Take-Two 的 SEC 文件与采访）。每个项目、基准和更新都链接其来源。我们引用原始证据，而不是照搬其他网站的结论。",
+  "category": "sources"
+}

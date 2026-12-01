@@ -1,0 +1,96 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { sourceById, fmtDateLong } from "../../lib/data";
+import { localizedFaqs } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("zh");
+const faqs = localizedFaqs("zh");
+
+const categoryMeta: Record<string, { label: string; desc: string }> = {
+  release: { label: "发售状态", desc: "官方 PC 版本、发售日期以及 Rockstar 的立场" },
+  projects: { label: "社区项目", desc: "每个项目实际取得的成果" },
+  methodology: { label: "如何阅读数据", desc: "阶段划分、证据等级以及各项说法的含义" },
+  evidence: { label: "证据与基准测试", desc: "测试数据如何收集与核实" },
+  safety: { label: "安全与法律", desc: "诈骗、下载与法律环境" },
+  sources: { label: "来源与覆盖", desc: "我们的数据来自哪里" },
+};
+const categoryOrder = ["release", "projects", "methodology", "evidence", "safety", "sources"];
+const grouped = categoryOrder
+  .map((c) => ({ key: c, ...categoryMeta[c], items: faqs.filter((f) => f.category === c) }))
+  .filter((g) => g.items.length > 0);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+---
+
+<Base
+  title="GTA 6 PC 版常见问题 — 发售日期、移植项目、性能基准与安全"
+  lang="zh"
+  description="GTA 6 会登陆 PC 吗？Rockstar 公布发售日期了吗？Bootable 和 S0–S5 阶段是什么意思？直截了当的回答，附带来源。"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "zh"), label: ui.nav.overview }, { label: "常见问题" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      常见问题
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      {faqs.length} 条关于 GTA VI PC 版现状的回答，按主题分组。所有回答均经人工审核；关键论断均附来源链接。
+    </p>
+
+    <!-- Category nav -->
+    <nav class="mt-6 flex flex-wrap gap-1.5" aria-label="常见问题分类">
+      {grouped.map((g) => (
+        <a href={`#cat-${g.key}`} class="chip chip-neutral hover:chip-s no-underline hover:no-underline">
+          {g.label} ({g.items.length})
+        </a>
+      ))}
+    </nav>
+
+    {grouped.map((g) => (
+      <section class="mt-10" aria-labelledby={`cat-${g.key}`}>
+        <h2 id={`cat-${g.key}`} class="text-[20px] font-semibold text-fg">{g.label}</h2>
+        <p class="text-[13px] text-fg-3 mt-1 mb-4">{g.desc}</p>
+        <div class="card divide-y divide-border-soft">
+          {g.items.map((f) => (
+            <details class="group" id={f.id}>
+              <summary class="px-4 sm:px-6 py-4 cursor-pointer text-[15px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+                {f.question}
+                <span class="text-fg-3 group-open:rotate-45 transition-transform text-xl leading-none shrink-0">+</span>
+              </summary>
+              <div class="px-4 sm:px-6 pb-5">
+                <p class="text-[14px] text-fg-2 leading-relaxed">{f.answer}</p>
+                {f.source_ids && f.source_ids.length > 0 && (
+                  <p class="text-xs text-fg-3 mt-3">
+                    来源：{" "}
+                    {f.source_ids.map((sid, i) => {
+                      const s = sourceById.get(sid);
+                      return s ? (
+                        <span>
+                          {i > 0 && " · "}
+                          <a href={s.url} target="_blank" rel="nofollow noopener" class="text-info hover:text-accent">{s.name} ↗</a>
+                        </span>
+                      ) : null;
+                    })}
+                  </p>
+                )}
+                <p class="text-xs text-fg-3 mt-2 font-mono tnum">{ui.common.updated} {fmtDateLong(f.updated_at, "zh-CN")}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

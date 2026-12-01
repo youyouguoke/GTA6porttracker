@@ -1,0 +1,5 @@
+{
+  "question": "什么是 GTA 6 PC 移植项目？",
+  "answer": "这是社区在 PC 硬件上运行 GTA VI 主机版构建的尝试。目前的方案包括在 Windows 上转译 Xbox 系统调用的兼容层（VIctory、XCL）、对可执行文件进行静态重编译（Leonida、americas-recomp），以及在 Linux/Proton 下运行游戏（TuxBox）。这些都不是官方移植，也都不分发游戏文件——你需要使用自己主机版拷贝的数据。",
+  "category": "projects"
+}

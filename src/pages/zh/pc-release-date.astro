@@ -1,0 +1,145 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { sourceById, fmtDateLong } from "../../lib/data";
+import { localizedReleaseStatus } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("zh");
+const releaseStatus = localizedReleaseStatus("zh");
+
+const officialStatusLabel: Record<string, string> = {
+  not_announced: "尚未公布",
+  announced: "已正式公布",
+  released: "已发售",
+  unknown: "未知",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "GTA 6 PC 版发售日期 — 官方状态",
+  url: "https://gta6porttracker.app/zh/pc-release-date/",
+  dateModified: releaseStatus.last_checked_at,
+};
+---
+
+<Base
+  title="GTA 6 PC 版发售日期 — 官方状态"
+  ogImage="/images/vice-city-coastal-metropolis-panorama.jpg"
+  description="GTA 6 会登陆 PC 吗？Rockstar 尚未公布任何 PC 版本。官方来源、Take-Two 的声明、未经证实的 Q1 2027 报道，以及仍未知的种种。"
+  jsonLd={jsonLd}
+  lang="zh"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "zh"), label: ui.nav.overview }, { label: ui.footer.pcReleaseDate }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      GTA 6 PC 版发售日期
+    </h1>
+    <!-- Direct answer first — quotable by AI assistants and featured snippets -->
+    <p class="mt-3 text-[16px] text-fg leading-relaxed font-medium">
+      GTA 6 目前没有 PC 版发售日期。截至{" "}
+      {new Date(releaseStatus.last_checked_at).toLocaleString("zh-CN", { month: "long", year: "numeric", timeZone: "UTC" })}，
+      Rockstar Games 尚未公布 GTA VI 的 PC 版本；本作仅在 PS5 和 Xbox Series X|S 上发售。
+    </p>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      以下内容：Rockstar 和 Take-Two 真正说过什么、公开记录中有据可查的部分 —— 以及如何正确看待传闻。
+    </p>
+
+    <!-- Status banner -->
+    <div class="card mt-8">
+      <div class="card-header">当前官方状态</div>
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div>
+            <p class="label-caps mb-1">PC 版官方发售</p>
+            <p class="text-[30px] sm:text-[34px] font-semibold text-warn leading-tight">
+              {officialStatusLabel[releaseStatus.status]}
+            </p>
+          </div>
+          <div>
+            <p class="label-caps mb-1">已确认平台</p>
+            <p class="text-[15px] text-fg font-medium">PlayStation 5 · Xbox Series X|S</p>
+            <p class="text-xs text-fg-3 font-mono tnum mt-0.5">2026 年 11 月 19 日发售</p>
+          </div>
+          <div>
+            <p class="label-caps mb-1">最近核实</p>
+            <p class="text-[13px] text-fg-2 font-mono tnum">{fmtDateLong(releaseStatus.last_checked_at, "zh-CN")}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">Rockstar 已正式宣布的内容</h2>
+      <div class="space-y-4 text-[15px] text-fg-2 leading-relaxed">
+        <p>
+          Rockstar 唯一的平台公告只涵盖主机。其延期公告 —— 将游戏推迟至
+          <span class="text-fg font-medium"> 2026 年 11 月 19 日</span> —— 仅列出 PlayStation 5 和 Xbox Series X|S，
+          此后没有新增任何其他平台。
+        </p>
+        <p>
+          Take-Two 自己的文件也印证了这一点。其 Q2 FY2027 财报（于 2026 年 11 月 9 日提交给 SEC）
+          仅在 PS5 和 Xbox Series X|S 平台下列出 Grand Theft Auto VI。在同一份文件中，
+          Take-Two 的其他作品带有 PC 标签 —— GTA VI 没有。
+        </p>
+        <p>
+          2026 年 5 月，Bloomberg 就 PC 版提问时，Take-Two CEO Strauss Zelnick 表示 Rockstar
+          <em>「总是从主机起步」</em>，并认为优先服务核心主机玩家才是重点。
+          在 11 月的财报电话会议上，他把 PC 相关问题推给了 Rockstar：新版本的信息
+          <em>「总是来自我们的各发行品牌」</em>。
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">已确认信息</h2>
+      <div class="card divide-y divide-border-soft">
+        {[
+          ["GTA VI 于 2026 年 11 月 19 日在 PS5 和 Xbox Series X|S 上发售", "Rockstar / Take-Two"],
+          ["尚未公布任何 PC 版本", "Rockstar 官方渠道，核实于 " + fmtDateLong(releaseStatus.last_checked_at, "zh-CN")],
+          ["GTA VI 未出现在 Steam、Epic Games Store 或 Rockstar Games Launcher", "商店核查，2026 年 11 月"],
+          ["Take-Two 提交给 SEC 的文件仅列出主机平台", "SEC Q2 FY2027 财报"],
+        ].map(([fact, src]) => (
+          <div class="px-4 sm:px-5 py-3.5 flex items-start justify-between gap-4">
+            <p class="text-[14px] text-fg">{fact}</p>
+            <span class="text-xs text-fg-3 shrink-0 text-right">{src}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">仍未知晓的内容</h2>
+      <ul class="space-y-3 text-[15px] text-fg-2 leading-relaxed list-none">
+        <li class="flex gap-3"><span class="text-warn shrink-0">—</span>PC 版本是否正在开发中（按系列惯例几乎可以肯定，但尚未公布）。</li>
+        <li class="flex gap-3"><span class="text-warn shrink-0">—</span>PC 版发售窗口。<span class="text-warn font-medium">未经证实的报道：</span>{releaseStatus.rumor?.claim} —— 据{releaseStatus.rumor?.origin}；Rockstar 和 Take-Two 均未确认，我们将其标记为传闻。</li>
+        <li class="flex gap-3"><span class="text-warn shrink-0">—</span>PC 配置要求、上架商店、售价，以及 GTA VI Online 是否会同步推出（Bloomberg 的报道指向 2027 年底推出多人模式，同样未经确认）。</li>
+      </ul>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">官方来源</h2>
+      <div class="card divide-y divide-border-soft">
+        {releaseStatus.source_ids.map((id) => {
+          const s = sourceById.get(id);
+          if (!s) return null;
+          return (
+            <div class="px-4 sm:px-5 py-3.5">
+              <a href={s.url} target="_blank" rel="nofollow noopener" class="text-[14px] font-medium text-info hover:text-accent">
+                {s.name} ↗
+              </a>
+              <p class="text-xs text-fg-3 mt-0.5">{s.publisher} · 发布于 {s.published_at ?? "—"} · 核实于 {fmtDateLong(s.collected_at, "zh-CN")}</p>
+            </div>
+          );
+        })}
+      </div>
+      <p class="text-xs text-fg-3 mt-3">
+        本页每次数据更新都会对照官方渠道重新核实。最近核实时间
+        <span class="font-mono tnum"> {fmtDateLong(releaseStatus.last_checked_at, "zh-CN")}</span>。
+      </p>
+    </section>
+  </div>
+</Base>

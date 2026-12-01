@@ -1,0 +1,5 @@
+{
+  "question": "TuxBox 和 Linux/Proton 的尝试呢？",
+  "answer": "TuxBox 是一次 Linux/Proton 运行记录：它绘制出了 GTA VI 的首批画面，并记录到故事模式开头在 RTX 4070 Ti SUPER 上运行了 9 分 41 秒，随后崩溃。没有报告 FPS 数字，持续游戏过程也未经验证。它是我们目前唯一追踪的 Linux 侧尝试。",
+  "category": "projects"
+}
