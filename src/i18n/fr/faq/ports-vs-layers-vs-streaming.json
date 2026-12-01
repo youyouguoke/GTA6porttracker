@@ -1,0 +1,5 @@
+{
+  "question": "Quelle différence entre ports PC, couches de compatibilité et streaming ?",
+  "answer": "Un portage natif est un code officiel conçu pour PC (il n'existe pas pour GTA VI). Une couche de compatibilité exécute l'exécutable console sur PC en traduisant les appels système (VIctory, XCL). La recompilation statique traduit le code de l'exécutable en amont (Leonida). Le streaming consiste simplement à jouer à la version console à distance — sans aucun code PC impliqué. Chaque projet que nous suivons relève des deux catégories intermédiaires.",
+  "category": "projects"
+}

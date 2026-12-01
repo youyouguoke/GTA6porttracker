@@ -1,0 +1,5 @@
+{
+  "category": "methodology",
+  "question": "Que signifie « Bootable » sur ce tracker ?",
+  "answer": "S1 (Démarre) signifie que l'exécutable se lance et exécute du code sur PC — rien de plus. Cela n'implique ni sortie visuelle, ni menus, ni gameplay. L'échelle des stades va de S0 (ne démarre pas) à S5 (session prolongée de 30+ minutes) ; un projet peut rester à l'étape Démarre pendant des mois sans atteindre de sortie visuelle."
+}

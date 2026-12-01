@@ -1,0 +1,5 @@
+{
+  "category": "evidence",
+  "question": "Comment les chiffres de benchmark GPU sont-ils collectés ?",
+  "answer": "Chaque fiche est transcrite d'une source publique — le README d'un projet, les notes de test publiées d'un développeur ou l'observation vérifiée du tracker d'origine — et reliée sur la page GPU. Nous consignons le scénario (menus, cinématique d'intro, monde ouvert) car cela change la signification du chiffre. Nous n'estimons, n'interpolons ni n'inventons jamais de valeurs ; si aucun FPS n'a été rapporté (ex. TuxBox), la fiche le précise."
+}

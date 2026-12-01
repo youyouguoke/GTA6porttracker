@@ -1,0 +1,96 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { sourceById, fmtDateLong } from "../../lib/data";
+import { localizedFaqs } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("fr");
+const faqs = localizedFaqs("fr");
+
+const categoryMeta: Record<string, { label: string; desc: string }> = {
+  release: { label: "Statut de la sortie", desc: "Version PC officielle, dates et position de Rockstar" },
+  projects: { label: "Projets communautaires", desc: "Ce que chaque projet a réellement accompli" },
+  methodology: { label: "Comment lire les données", desc: "Stades, niveaux de preuve et ce que signifient les affirmations" },
+  evidence: { label: "Preuves et benchmarks", desc: "Comment les chiffres des tests sont collectés et vérifiés" },
+  safety: { label: "Sécurité et aspects légaux", desc: "Arnaques, téléchargements et cadre juridique" },
+  sources: { label: "Sources et couverture", desc: "D’où viennent nos données" },
+};
+const categoryOrder = ["release", "projects", "methodology", "evidence", "safety", "sources"];
+const grouped = categoryOrder
+  .map((c) => ({ key: c, ...categoryMeta[c], items: faqs.filter((f) => f.category === c) }))
+  .filter((g) => g.items.length > 0);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+---
+
+<Base
+  title="FAQ GTA 6 PC — Date de sortie, projets de portage, benchmarks et sécurité"
+  lang="fr"
+  description="GTA 6 est-il sur PC ? Rockstar a-t-elle annoncé une date ? Que signifient Bootable et les stades S0–S5 ? Des réponses claires, avec sources."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "fr"), label: ui.nav.overview }, { label: "FAQ" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      Foire aux questions
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      {faqs.length} réponses sur la situation de GTA VI sur PC, regroupées par thème. Chaque réponse est relue par des humains ; les affirmations clés renvoient vers des sources.
+    </p>
+
+    <!-- Category nav -->
+    <nav class="mt-6 flex flex-wrap gap-1.5" aria-label="Catégories de la FAQ">
+      {grouped.map((g) => (
+        <a href={`#cat-${g.key}`} class="chip chip-neutral hover:chip-s no-underline hover:no-underline">
+          {g.label} ({g.items.length})
+        </a>
+      ))}
+    </nav>
+
+    {grouped.map((g) => (
+      <section class="mt-10" aria-labelledby={`cat-${g.key}`}>
+        <h2 id={`cat-${g.key}`} class="text-[20px] font-semibold text-fg">{g.label}</h2>
+        <p class="text-[13px] text-fg-3 mt-1 mb-4">{g.desc}</p>
+        <div class="card divide-y divide-border-soft">
+          {g.items.map((f) => (
+            <details class="group" id={f.id}>
+              <summary class="px-4 sm:px-6 py-4 cursor-pointer text-[15px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+                {f.question}
+                <span class="text-fg-3 group-open:rotate-45 transition-transform text-xl leading-none shrink-0">+</span>
+              </summary>
+              <div class="px-4 sm:px-6 pb-5">
+                <p class="text-[14px] text-fg-2 leading-relaxed">{f.answer}</p>
+                {f.source_ids && f.source_ids.length > 0 && (
+                  <p class="text-xs text-fg-3 mt-3">
+                    Sources :{" "}
+                    {f.source_ids.map((sid, i) => {
+                      const s = sourceById.get(sid);
+                      return s ? (
+                        <span>
+                          {i > 0 && " · "}
+                          <a href={s.url} target="_blank" rel="nofollow noopener" class="text-info hover:text-accent">{s.name} ↗</a>
+                        </span>
+                      ) : null;
+                    })}
+                  </p>
+                )}
+                <p class="text-xs text-fg-3 mt-2 font-mono tnum">{ui.common.updated} {fmtDateLong(f.updated_at, "fr-FR")}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

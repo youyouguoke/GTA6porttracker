@@ -1,0 +1,5 @@
+{
+  "category": "methodology",
+  "question": "Pourquoi atteindre le menu est-il différent d'atteindre le gameplay ?",
+  "answer": "Un menu réactif sollicite certains chemins de rendu et d'entrée. Le gameplay exige en plus un monde fonctionnel, des contrôles utilisables, un rendu soutenu et une stabilité suffisante pour jouer au-delà d'une courte démo. C'est pourquoi l'écran de langue à 30 FPS de XCL (S3 Interactif) et le jeu en mission de ztrx (S4 Mouvement en jeu) correspondent à des stades différents — et pourquoi aucun des deux ne représente « le jeu qui tourne sur PC » au sens courant."
+}

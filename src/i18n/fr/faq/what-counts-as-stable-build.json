@@ -1,0 +1,5 @@
+{
+  "category": "methodology",
+  "question": "Qu'est-ce qui compterait comme une build communautaire stable ?",
+  "answer": "Des testeurs indépendants identifiant la même build, jouant en continu, indiquant leur matériel et documentant les défauts de rendu et les plantages. Des séquences en jeu ne représentent qu'une partie de ces preuves. Aucun projet actuel n'atteint ce niveau — la session vérifiée la plus longue à ce jour est le run sans plantage de 90+ minutes de ztrx, sur une seule machine, par le développeur."
+}

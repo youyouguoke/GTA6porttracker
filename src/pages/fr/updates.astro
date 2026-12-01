@@ -1,0 +1,117 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Chips from "../../components/Chips.astro";
+import { projectById, sourceById, fmtDateLong } from "../../lib/data";
+import { localizedUpdates } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("fr");
+const updates = localizedUpdates("fr");
+
+const categories = [
+  { value: "all", label: "Tout" },
+  { value: "project", label: "Projets" },
+  { value: "gpu_benchmark", label: "Tests GPU" },
+  { value: "official_news", label: "News officielles" },
+  { value: "technical", label: "Technique" },
+];
+
+// French display labels for the per-entry category chip (data-category keys stay in EN for the filter script).
+const categoryLabels: Record<string, string> = {
+  project: "Projet",
+  gpu_benchmark: "Test GPU",
+  official_news: "News officielles",
+  technical: "Technique",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Dernières actualités du port PC de GTA 6",
+  url: "https://gta6porttracker.app/fr/updates/",
+};
+---
+
+<Base
+  title="Actualités du port PC de GTA 6 — Journal d’évidences daté et sourcé"
+  description="Actualités des ports PC de GTA 6, datées : jalons des projets, records DMCA de Take-Two, news officielles des plateformes et rapports de tests GPU — chaque entrée renvoie à sa source d’origine."
+  jsonLd={jsonLd}
+  lang="fr"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "fr"), label: ui.nav.overview }, { label: ui.nav.updates }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      Dernières actualités du port PC de GTA 6
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      Un journal d’évidences daté. Chaque entrée porte son niveau d’évidence et ses sources d’origine.
+    </p>
+
+    <div class="mt-6 flex flex-wrap gap-1.5" role="group" aria-label="Filtrer par catégorie">
+      {categories.map((c) => (
+        <button class="chip chip-neutral filter-btn" data-value={c.value}>{c.label}</button>
+      ))}
+    </div>
+
+    <div class="mt-6 space-y-4" id="updates-list">
+      {updates.map((u) => {
+        const relatedProjects = (u.related_project_ids ?? []).map((id) => projectById.get(id)).filter(Boolean);
+        return (
+          <article class="card p-4 sm:p-5" data-category={u.category}>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="text-xs text-fg-3 font-mono tnum">{fmtDateLong(u.published_at, "fr-FR")}</span>
+              <Chips evidence={u.evidence_level} withName={false} lang="fr" />
+              <span class="chip chip-neutral">{categoryLabels[u.category] ?? u.category.replace("_", " ")}</span>
+            </div>
+            <h2 class="text-[16px] font-semibold text-fg leading-snug">{u.title}</h2>
+            <p class="text-[13px] text-fg-2 mt-2 leading-relaxed">{u.summary}</p>
+            <div class="mt-3 pt-3 border-t border-border-soft flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              {relatedProjects.map((p) => (
+                <a href={localizedPath(`/projects/${p!.slug}/`, "fr")} class="text-xs text-info hover:text-accent no-underline hover:no-underline">
+                  {p!.name} →
+                </a>
+              ))}
+              {(u.source_ids ?? []).map((id) => {
+                const s = sourceById.get(id);
+                return s ? (
+                  <a href={s.url} target="_blank" rel="nofollow noopener" class="text-xs text-fg-3 hover:text-fg-2">
+                    Source : {s.publisher ?? s.name} ↗
+                  </a>
+                ) : null;
+              })}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p id="no-results" class="hidden text-sm text-fg-3 mt-6">Pas encore d’actualités dans cette catégorie.</p>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    function apply(value: string) {
+      let visible = 0;
+      document.querySelectorAll("#updates-list > article").forEach((a) => {
+        const el = a as HTMLElement;
+        const ok = value === "all" || el.dataset.category === value;
+        el.style.display = ok ? "" : "none";
+        if (ok) visible++;
+      });
+      document.getElementById("no-results")?.classList.toggle("hidden", visible > 0);
+      buttons.forEach((b) => {
+        const el = b as HTMLElement;
+        const on = el.dataset.value === value;
+        el.classList.toggle("chip-s", on);
+        el.classList.toggle("chip-neutral", !on);
+      });
+      const p = new URLSearchParams(location.search);
+      if (value === "all") p.delete("category"); else p.set("category", value);
+      history.replaceState(null, "", location.pathname + (p.size ? "?" + p : ""));
+    }
+    buttons.forEach((b) => b.addEventListener("click", () => apply((b as HTMLElement).dataset.value!)));
+    apply(new URLSearchParams(location.search).get("category") ?? "all");
+  </script>
+</Base>

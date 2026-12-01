@@ -1,0 +1,5 @@
+{
+  "category": "methodology",
+  "question": "Que prouvent une compilation réussie, une première image et la génération d'images ?",
+  "answer": "Chacun prouve une chose étroite : une compilation signifie qu'un outil a passé sa propre vérification ; une première image signifie que quelque chose est apparu à l'écran ; la génération d'images signifie que des images supplémentaires ont été synthétisées. Aucun d'eux ne démontre la jouabilité. Une affirmation de jouabilité exige des preuves d'entrées, de rendu et de stabilité soutenus sur une session significative."
+}

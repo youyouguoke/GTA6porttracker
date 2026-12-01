@@ -1,0 +1,5 @@
+{
+  "category": "sources",
+  "question": "Pourquoi certains projets ne sont-ils pas suivis, ou marqués comme exclus ?",
+  "answer": "Les analyses de découverte font remonter des dizaines de dépôts — beaucoup sont des doublons, des renommages, des forks vides ou des projets sans rapport. Une exclusion ou un marquage est une piste de filtrage, pas une accusation : nous ne faisons passer un projet au statut suivi que lorsqu'il existe des preuves spécifiques à GTA VI dignes d'être enregistrées. Être exclu ne signifie pas qu'un projet est malveillant."
+}

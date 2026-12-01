@@ -1,0 +1,5 @@
+{
+  "category": "sources",
+  "question": "D'où viennent les données de ce site ?",
+  "answer": "Sources primaires : le tracker communautaire d'origine (portwatch-vi.xyz) et son jeu de données public, les dépôts GitHub et le dépôt d'avis github/dmca, les README et notes de test des développeurs, les clips de tests sur Reddit, ainsi que les canaux officiels (Rockstar, dépôts SEC et interviews de Take-Two). Chaque projet, benchmark et mise à jour renvoie à ses sources. Nous citons les preuves sous-jacentes plutôt que de copier les conclusions d'un autre site."
+}

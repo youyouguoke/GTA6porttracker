@@ -1,0 +1,5 @@
+{
+  "question": "Qu'est-ce qu'un projet de portage de GTA 6 sur PC ?",
+  "answer": "Un effort communautaire visant à faire tourner la version console de GTA VI sur du matériel PC. Les approches actuelles incluent des couches de compatibilité qui traduisent les appels système Xbox sous Windows (VIctory, XCL), la recompilation statique de l'exécutable (Leonida, americas-recomp), et l'exécution du jeu sous Linux/Proton (TuxBox). Aucun n'est un portage officiel, et aucun ne distribue de fichiers du jeu — vous devez disposer des données de votre propre exemplaire console.",
+  "category": "projects"
+}

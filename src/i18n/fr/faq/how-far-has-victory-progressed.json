@@ -1,0 +1,5 @@
+{
+  "question": "Jusqu'où VIctory a-t-il progressé ?",
+  "answer": "VIctory (la couche de compatibilité en Rust de Marvis) affiche les menus à ~30 FPS et son développeur rapporte l'affichage de la cinématique d'introduction de la première mission, avec rues, véhicules et personnages — à 1–2 secondes par image, avec des surfaces non éclairées et des défauts de géométrie. Le propriétaire rapporte qu'un gameplay contrôlé est atteignable mais instable. Les démos publiques n'établissent pas encore un gameplay soutenu sur du matériel indépendant.",
+  "category": "projects"
+}

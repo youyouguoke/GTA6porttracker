@@ -1,0 +1,67 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { sources, fmtDateLong } from "../../lib/data";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("fr");
+
+const typeLabel: Record<string, string> = {
+  official: "Officiel",
+  github: "GitHub",
+  developer_blog: "Blog développeur",
+  youtube: "YouTube",
+  reddit: "Reddit",
+  community: "Communauté",
+  media: "Médias",
+  other: "Autre",
+};
+---
+
+<Base
+  title="Sources — Chaque chiffre a une origine"
+  description="Toutes les sources de données que nous utilisons, comment nous y collectons les informations, leurs limites et la date de leur dernière vérification."
+  lang="fr"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "fr"), label: ui.nav.overview }, { label: ui.footer.sources }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">Sources</h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      Toutes les sources qui alimentent ce tracker, leur type et leurs limites. Nous citons les
+      preuves originales, pas des résumés de seconde main — et lorsque nous nous appuyons sur la
+      vérification d’un autre tracker, nous le précisons par écrit.
+    </p>
+
+    <section class="mt-8">
+      <h2 class="text-[20px] font-semibold text-fg mb-3">Types de sources et règles de collecte</h2>
+      <div class="card divide-y divide-border-soft text-[13px] text-fg-2">
+        <div class="px-4 py-3"><span class="text-fg font-medium">Officiel</span> — Canaux de Rockstar et dépôts SEC de Take-Two. Cités directement ; jamais reformulés en affirmations plus fortes.</div>
+        <div class="px-4 py-3"><span class="text-fg font-medium">GitHub</span> — Dépôts publics, issues et le dépôt github/dmca des demandes de retrait. Les étoiles et les forks peuvent être mis à jour automatiquement ; jamais les conclusions.</div>
+        <div class="px-4 py-3"><span class="text-fg font-medium">Reddit / Communauté</span> — Utilisés comme pistes et pour des clips de tests publics. Les publications originales ne sont jamais copiées en masse ; nous les relions et les résumons.</div>
+        <div class="px-4 py-3"><span class="text-fg font-medium">Médias</span> — Médias réputés (IGN, Bloomberg, GamesBeat, PC Gamer). Les rumeurs sont signalées comme telles, avec l’indication de leur source.</div>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[20px] font-semibold text-fg mb-3">Registre des sources</h2>
+      <div class="card divide-y divide-border-soft">
+        {sources.map((s) => (
+          <div class="px-4 sm:px-5 py-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="chip chip-neutral">{typeLabel[s.type] ?? s.type}</span>
+              <a href={s.url} target="_blank" rel="nofollow noopener" class="text-[14px] font-medium text-info hover:text-accent">
+                {s.name} ↗
+              </a>
+            </div>
+            <p class="text-xs text-fg-3 mt-1.5">
+              {s.publisher ?? "—"} · publié {s.published_at ?? "—"} · collecté <span class="font-mono tnum">{fmtDateLong(s.collected_at, "fr-FR")}</span> · Statut {s.source_status}
+            </p>
+            {s.notes && <p class="text-[13px] text-fg-2 mt-1.5 leading-relaxed">{s.notes}</p>}
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

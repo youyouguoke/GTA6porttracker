@@ -1,0 +1,5 @@
+{
+  "category": "methodology",
+  "question": "Les étoiles et les forks GitHub indiquent-ils la progression d'un projet ?",
+  "answer": "Non. Les étoiles mesurent l'attention, pas le progrès technique. Leonida comptait plus de 32 000 étoiles lors de sa fermeture à S1 (Démarre, écrans noirs) ; ztrx en a environ 1 500 et détient le meilleur résultat vérifié en jeu. Nous affichons le nombre d'étoiles à titre indicatif — les stades et les notes de preuve sont le véritable signal de progression."
+}

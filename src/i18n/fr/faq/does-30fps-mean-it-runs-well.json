@@ -1,0 +1,5 @@
+{
+  "category": "methodology",
+  "question": "Un rapport de 30 FPS signifie-t-il que le jeu tourne bien ?",
+  "answer": "Vérifiez d'où vient le chiffre. Un écran de menu à 30 FPS et un gameplay dans le monde à 30 FPS mesurent des choses entièrement différentes — chaque valeur de 30 FPS que nous suivons actuellement correspond à un menu ou à un écran de chargement. Un rapport significatif doit aussi préciser la build, le matériel et la durée du test, c'est pourquoi nos fiches de benchmark incluent toujours le scénario de test."
+}

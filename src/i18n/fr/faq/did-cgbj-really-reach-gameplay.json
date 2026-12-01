@@ -1,0 +1,5 @@
+{
+  "question": "CGBJ a-t-il vraiment atteint le monde du jeu ?",
+  "answer": "Le tracker d'origine rapporte des déplacements du joueur et des interactions avec des PNJ dans une build privée basée sur VIctory/XCL à environ 4 FPS, avec des limitations visuelles majeures (séquences non éclairées). Comme la build est privée, des testeurs extérieurs n'ont pas pu la reproduire, et le clip public ne nommait pas le projet. Nous l'évaluons en S4 avec une preuve E2 (Rapporté par le développeur) — non confirmé de manière indépendante.",
+  "category": "projects"
+}

@@ -1,0 +1,92 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("fr");
+---
+
+<Base
+  title="Corrections — Journal public des modifications de données"
+  description="Comment signaler une erreur, comment les corrections sont examinées et le journal public des corrections."
+  lang="fr"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "fr"), label: ui.nav.overview }, { label: ui.footer.corrections }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">Corrections</h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      La précision est le produit. Quand nous nous trompons, la correction est publique et permanente.
+    </p>
+
+    <section class="mt-8">
+      <h2 class="text-[20px] font-semibold text-fg mb-3">Comment signaler une erreur</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        Écrivez à <a href="mailto:editor@gta6porttracker.app" class="text-info hover:text-accent">editor@gta6porttracker.app</a>
+        en indiquant l’URL de la page, l’affirmation que vous jugez fausse et — surtout — un lien vers des preuves
+        plus solides. Les signalements accompagnés de preuves vérifiables sont prioritaires.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[20px] font-semibold text-fg mb-3">Processus d’examen</h2>
+      <ol class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-decimal list-inside">
+        <li>Le signalement est accusé de réception et l’affirmation contestée est marquée en interne.</li>
+        <li>Un rédacteur vérifie les sources d’origine et toutes les nouvelles preuves fournies.</li>
+        <li>Si l’affirmation est fausse, la page est corrigée et la modification est consignée ci-dessous avec avant/après.</li>
+        <li>Si l’affirmation tient, le signalement et la justification sont également consignés.</li>
+      </ol>
+      <p class="text-[13px] text-fg-3 mt-3">Les entrées de correction ne sont jamais supprimées ni modifiées discrètement après publication.</p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[20px] font-semibold text-fg mb-3">Journal des corrections</h2>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[560px]">
+          <thead>
+            <tr><th>Date</th><th>Page</th><th>Modification</th><th>Raison</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono tnum text-fg-3">2026-11-26</td>
+              <td class="text-fg-2 text-[13px]">Page du projet Belobug</td>
+              <td class="text-fg-2 text-[13px]">Niveau de preuve E1 → E3. Type de vérification renommé « Community Reported ».</td>
+              <td class="text-fg-2 text-[13px]">Audit des données : le run a été vérifié à partir d’une vidéo publique par un tracker, mais aucune reproduction indépendante par un tiers n’existe — E1 exige une reproduction selon notre méthodologie.</td>
+            </tr>
+            <tr>
+              <td class="font-mono tnum text-fg-3">2026-11-26</td>
+              <td class="text-fg-2 text-[13px]">Page du projet ztrx</td>
+              <td class="text-fg-2 text-[13px]">Niveau de preuve E1 → E3. La session de stabilité de 90 minutes isolée dans un enregistrement séparé, rapporté par le développeur (E2) ; S5 explicitement non attribué.</td>
+              <td class="text-fg-2 text-[13px]">Audit des données : la vidéo du premier kill a été vérifiée par un tracker, mais la reproduction indépendante reste en attente ; l’affirmation des 90 minutes ne doit pas être fusionnée avec la conclusion de la vidéo.</td>
+            </tr>
+            <tr>
+              <td class="font-mono tnum text-fg-3">2026-11-26</td>
+              <td class="text-fg-2 text-[13px]">Page GPU RX 7900 XTX (VIctory-7900XTX)</td>
+              <td class="text-fg-2 text-[13px]">Un enregistrement fusionné (moyenne 14, plage 6–17) scindé en deux enregistrements de scénarios : à pied à l’extérieur 11–17, poursuites dans des rues animées 6–10. La « moyenne » de 14 FPS supprimée.</td>
+              <td class="text-fg-2 text-[13px]">14 était le point médian de 11–17, pas une moyenne mesurée ; fusionner deux scènes violait la règle de non-fusion des scénarios.</td>
+            </tr>
+            <tr>
+              <td class="font-mono tnum text-fg-3">2026-11-26</td>
+              <td class="text-fg-2 text-[13px]">Tous les tableaux FPS (ensemble du site)</td>
+              <td class="text-fg-2 text-[13px]">Colonne renommée « Avg FPS » → « Reported FPS ». Le nouveau champ fps_reported distingue les valeurs ponctuelles rapportées par la source des moyennes mesurées ; les valeurs FPS relevées uniquement dans les menus (RX 6700 XT, RTX 3060) renommées en conséquence.</td>
+              <td class="text-fg-2 text-[13px]">Seule une moyenne réellement mesurée peut être étiquetée « moyenne » ; le contexte du scénario (menus, écran de sélection de langue) doit toujours accompagner le chiffre.</td>
+            </tr>
+            <tr>
+              <td class="font-mono tnum text-fg-3">2026-11-26</td>
+              <td class="text-fg-2 text-[13px]">Tableaux de compatibilité des projets</td>
+              <td class="text-fg-2 text-[13px]">Étiquettes « Verified » remplacées par un statut tenant compte de la preuve : Confirmed (E1) / Developer Reported (E2) / Community Reported (E3) / Unverified (E4). « Not Verified » → « Not Reached ».</td>
+              <td class="text-fg-2 text-[13px]">« Verified » sur des projets E2/E3 impliquait une vérification indépendante qui n’a jamais eu lieu — l’incohérence la plus dommageable pour la crédibilité relevée dans l’audit.</td>
+            </tr>
+            <tr>
+              <td class="font-mono tnum text-fg-3">2026-11-26</td>
+              <td class="text-fg-2 text-[13px]">Lancement du site</td>
+              <td class="text-fg-2 text-[13px]">Premier jeu de données public.</td>
+              <td class="text-fg-2 text-[13px]">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</Base>

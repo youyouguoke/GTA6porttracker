@@ -1,0 +1,5 @@
+{
+  "question": "Le dépôt americas-recomp manquant prouve-t-il un retrait DMCA ?",
+  "answer": "Non. Le tracker a enregistré un 404 pour le dépôt, mais l'avis DMCA publié (qui nomme le réseau Leonida) ne mentionne pas americas-recomp. Un 404 peut signifier une suppression, un renommage ou un passage en accès privé. Sans avis ni déclaration du développeur, nous enregistrons le statut comme « inconnu » plutôt que de spéculer.",
+  "category": "projects"
+}

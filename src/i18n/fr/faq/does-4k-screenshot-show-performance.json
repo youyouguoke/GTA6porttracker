@@ -1,0 +1,5 @@
+{
+  "category": "evidence",
+  "question": "Une capture 4K ou 60 FPS indique-t-elle comment le jeu se comporte ?",
+  "answer": "Non. Une capture d'écran ou une vidéo peut être extraite d'une seule image rendue, d'un menu ou d'une cinématique. Cela ne dit rien sur la latence des entrées, la fréquence d'images soutenue, les plantages ou les défauts visuels en mouvement. Jugez les projets sur des sessions de test documentées, pas sur des captures."
+}

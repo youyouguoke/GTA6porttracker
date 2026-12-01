@@ -1,0 +1,135 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("fr");
+const STAGE_ORDER = ["S0", "S1", "S2", "S3", "S4", "S5"] as const;
+const EVIDENCE_ORDER = ["E1", "E2", "E3", "E4", "E5"] as const;
+---
+
+<Base
+  title="Méthodologie — Comment nous vérifions les ports PC de GTA 6"
+  description="Nos définitions des phases de développement (S0–S5), des niveaux de preuve (E1–E5), des règles d’enregistrement des tests GPU, de la fréquence de mise à jour et du processus de révision humaine."
+  lang="fr"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "fr"), label: ui.nav.overview }, { label: ui.footer.methodology }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">Méthodologie</h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      Comment chaque chiffre et chaque statut de ce site est produit — et ce que nous refusons de faire.
+    </p>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Phases de développement (S0–S5)</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed mb-4">
+        Les phases mesurent la <em>capacité vérifiée</em>, et non l’avancement. Un projet ne progresse
+        jamais sans preuve, et « non vérifié » ne signifie jamais « échoué ».
+      </p>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[520px]">
+          <thead><tr><th>Phase</th><th>Nom</th><th>Standard de vérification</th></tr></thead>
+          <tbody>
+            {STAGE_ORDER.map((code) => (
+              <tr>
+                <td><span class="chip chip-s">{code}</span></td>
+                <td class="text-fg">{ui.stages[code].name}</td>
+                <td class="text-fg-2 text-[13px]">{ui.stages[code].desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Niveaux de preuve (E1–E5)</h2>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[520px]">
+          <thead><tr><th>Niveau</th><th>Nom</th><th>Définition</th></tr></thead>
+          <tbody>
+            {EVIDENCE_ORDER.map((code) => (
+              <tr>
+                <td><span class={`chip chip-${code.toLowerCase()}`}>{code}</span></td>
+                <td class="text-fg">{ui.evidence[code].name}</td>
+                <td class="text-fg-2 text-[13px]">{ui.evidence[code].desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="card mt-4 p-5 border-l-2 border-l-ok">
+        <p class="text-[14px] text-fg font-medium mb-2">Exigences pour E1 (Confirmé)</p>
+        <ul class="text-[13px] text-fg-2 space-y-1.5 list-disc list-inside leading-relaxed">
+          <li>Preuve publique et originale (enregistrement non coupé ou journal vérifiable)</li>
+          <li>Environnement de test et version du projet identifiables</li>
+          <li>Reproduction indépendante du jalon par une tierce partie</li>
+          <li>Révision éditoriale humaine, avec la date de révision consignée</li>
+        </ul>
+        <p class="text-xs text-fg-3 mt-3">E1 signifie une preuve reproduite publiquement — ce n’est pas une certification de laboratoire, et elle n’est jamais attribuée par une IA.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+        <div class="card p-5">
+          <p class="text-[14px] text-fg font-medium mb-2">E1-A · Reproduction indépendante</p>
+          <p class="text-[13px] text-fg-2 leading-relaxed">
+            Notre équipe (ou un laboratoire indépendant) a reproduit le jalon elle-même. C’est la note
+            la plus forte — actuellement, aucun projet de ce tracker ne détient E1-A, car nous
+            n’exécutons pas encore nous-mêmes les runtimes de compatibilité communautaires.
+          </p>
+        </div>
+        <div class="card p-5">
+          <p class="text-[14px] text-fg font-medium mb-2">E1-B · Révision indépendante des preuves</p>
+          <p class="text-[13px] text-fg-2 leading-relaxed">
+            Une tierce partie vérifiable a reproduit et publié le jalon, et nos rédacteurs ont examiné
+            indépendamment la preuve originale (enregistrement, environnement, version). Nous indiquons
+            clairement sur chaque page de projet que nous ne l’avons pas reproduit nous-mêmes. Chaque
+            page de projet E1 comporte un panneau complet de vérification des preuves : type, preuve
+            originale, réviseur, date, jalon et statut de reproduction.
+          </p>
+        </div>
+      </div>
+      <p class="text-xs text-fg-3 mt-3">
+        La distinction E1-A / E1-B est une étiquette de type de vérification, pas un nouveau niveau —
+        elle existe pour que « confirmé » ne cache jamais la manière dont la confirmation a eu lieu. À
+        la date de l’audit des preuves du 26 novembre 2026,
+        <span class="text-fg-2">aucun projet suivi ne détient actuellement E1</span> : Belobug et ztrx ont
+        été rétrogradés à E3, car l’examen par le tracker d’une vidéo publique ne constitue pas une
+        reproduction indépendante. Consultez le journal des corrections.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Enregistrements de tests GPU</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>Chaque enregistrement est transcrit d’un rapport public avec son environnement conservé (GPU, OS, scénario, durée lorsqu’indiquée).</li>
+        <li>Les champs manquants restent vides — nous n’interpolons ni n’estimons jamais.</li>
+        <li>Les résultats issus de builds, de scénarios ou de conditions différents ne sont jamais fusionnés en un seul classement.</li>
+        <li>Les résultats d’une seule exécution sont signalés comme un échantillon limité.</li>
+        <li>Une page GPU n’existe que si au moins un enregistrement valide et sourcé existe.</li>
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Fréquence de mise à jour &amp; révision</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>Les sources sont vérifiées quotidiennement pendant les périodes de développement actif ; chaque page affiche sa date de dernière vérification.</li>
+        <li>La collecte automatisée (stars, forks, commits) peut mettre à jour les statistiques, mais jamais les conclusions.</li>
+        <li>Les changements de phase, de niveau de preuve, les nouveaux projets, les nouveaux enregistrements GPU et les changements de statut officiel exigent tous une révision humaine avant publication.</li>
+        <li>Toutes les données sont sous gestion de versions ; chaque modification est traçable dans l’historique du dépôt.</li>
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Ce que nous ne faisons jamais</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>Publier des pourcentages d’avancement — ils ne peuvent pas être mesurés honnêtement.</li>
+        <li>Présenter des rapports communautaires comme des informations officielles.</li>
+        <li>Présenter des inférences générées par IA comme des faits.</li>
+        <li>Héberger ou lier des fichiers du jeu, des cracks, des contenus divulgués ou des miroirs de dépôts supprimés.</li>
+        <li>Déduire des raisons juridiques (p. ex. DMCA) de la disparition d’un dépôt sans avis publié.</li>
+      </ul>
+    </section>
+  </div>
+</Base>

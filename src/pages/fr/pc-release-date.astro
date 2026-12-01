@@ -1,0 +1,146 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { sourceById, fmtDateLong } from "../../lib/data";
+import { localizedReleaseStatus } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("fr");
+const releaseStatus = localizedReleaseStatus("fr");
+
+const officialStatusLabel: Record<string, string> = {
+  not_announced: "Non annoncé",
+  announced: "Officiellement annoncé",
+  released: "Publié",
+  unknown: "Inconnu",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Date de sortie de GTA 6 sur PC — statut officiel",
+  url: "https://gta6porttracker.app/fr/pc-release-date/",
+  dateModified: releaseStatus.last_checked_at,
+};
+---
+
+<Base
+  title="Date de sortie de GTA 6 sur PC — statut officiel"
+  ogImage="/images/vice-city-coastal-metropolis-panorama.jpg"
+  description="GTA 6 sortira-t-il sur PC ? Rockstar n’a annoncé aucune version PC. Sources officielles, déclarations de Take-Two, le rapport non confirmé du T1 2027 et ce qui reste inconnu."
+  jsonLd={jsonLd}
+  lang="fr"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "fr"), label: ui.nav.overview }, { label: ui.footer.pcReleaseDate }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      Date de sortie de GTA 6 sur PC
+    </h1>
+    <!-- Direct answer first — quotable by AI assistants and featured snippets -->
+    <p class="mt-3 text-[16px] text-fg leading-relaxed font-medium">
+      Il n’existe aucune date de sortie de GTA 6 sur PC. À ce jour,{" "}
+      {new Date(releaseStatus.last_checked_at).toLocaleString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" })},
+      Rockstar Games n’a annoncé aucune version PC de GTA VI ; le jeu n’est disponible que sur PS5 et
+      Xbox Series X|S.
+    </p>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      Vous trouverez ci-dessous ce que Rockstar et Take-Two ont réellement déclaré, noir sur blanc — et comment interpréter les rumeurs.
+    </p>
+
+    <!-- Status banner -->
+    <div class="card mt-8">
+      <div class="card-header">Statut officiel actuel</div>
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div>
+            <p class="label-caps mb-1">Sortie PC officielle</p>
+            <p class="text-[30px] sm:text-[34px] font-semibold text-warn leading-tight">
+              {officialStatusLabel[releaseStatus.status]}
+            </p>
+          </div>
+          <div>
+            <p class="label-caps mb-1">Plateformes confirmées</p>
+            <p class="text-[15px] text-fg font-medium">PlayStation 5 · Xbox Series X|S</p>
+            <p class="text-xs text-fg-3 font-mono tnum mt-0.5">Publié le 19 novembre 2026</p>
+          </div>
+          <div>
+            <p class="label-caps mb-1">Dernière vérification</p>
+            <p class="text-[13px] text-fg-2 font-mono tnum">{fmtDateLong(releaseStatus.last_checked_at, "fr-FR")}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">Ce que Rockstar a officiellement annoncé</h2>
+      <div class="space-y-4 text-[15px] text-fg-2 leading-relaxed">
+        <p>
+          La seule annonce de plateforme de Rockstar concerne les consoles. Son avis de report — qui a déplacé
+          le jeu au<span class="text-fg font-medium"> 19 novembre 2026</span> — mentionne PlayStation 5 et Xbox Series X|S,
+          et aucune autre plateforme n’a été ajoutée depuis.
+        </p>
+        <p>
+          Les documents de Take-Two confirment cela. Le rapport trimestriel du T2 de l’exercice 2027 (déposé auprès
+          de la SEC le 9 novembre 2026) mentionne Grand Theft Auto VI uniquement pour PS5 et Xbox Series X|S.
+          Dans la même publication, d’autres titres de Take-Two portent une mention PC — pas GTA VI.
+        </p>
+        <p>
+          Interrogé par Bloomberg en mai 2026 au sujet du PC, le PDG de Take-Two, Strauss Zelnick, a déclaré
+          que Rockstar <em> « commence toujours par les consoles »</em> et que servir le public cœur des consoles
+          passe en premier. Lors de la conférence sur les résultats de novembre, il a renvoyé les questions PC
+          à Rockstar : les informations sur les nouvelles versions <em> « viennent toujours de nos labels »</em>.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">Informations confirmées</h2>
+      <div class="card divide-y divide-border-soft">
+        {[
+          ["GTA VI est sorti le 19 novembre 2026 sur PS5 et Xbox Series X|S", "Rockstar / Take-Two"],
+          ["Aucune version PC n’a été annoncée", "Canaux de Rockstar, vérifié le " + fmtDateLong(releaseStatus.last_checked_at, "fr-FR")],
+          ["GTA VI n’est répertorié ni sur Steam, ni sur l’Epic Games Store, ni sur le Rockstar Games Launcher", "Vérifications des boutiques, nov. 2026"],
+          ["Le dossier SEC de Take-Two ne mentionne que les plateformes consoles", "Rapport trimestriel SEC T2 FY2027"],
+        ].map(([fact, src]) => (
+          <div class="px-4 sm:px-5 py-3.5 flex items-start justify-between gap-4">
+            <p class="text-[14px] text-fg">{fact}</p>
+            <span class="text-xs text-fg-3 shrink-0 text-right">{src}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">Ce qui reste inconnu</h2>
+      <ul class="space-y-3 text-[15px] text-fg-2 leading-relaxed list-none">
+        <li class="flex gap-3"><span class="text-warn shrink-0">—</span>L’existence d’une version PC en développement (quasi certaine au vu de la tradition de la série, mais non annoncée).</li>
+        <li class="flex gap-3"><span class="text-warn shrink-0">—</span>La fenêtre de sortie PC. <span class="text-warn font-medium">Rapport non confirmé :</span> {releaseStatus.rumor?.claim} — selon {releaseStatus.rumor?.origin} ; ni Rockstar ni Take-Two ne l’ont confirmé, et nous le qualifions de rumeur.</li>
+        <li class="flex gap-3"><span class="text-warn shrink-0">—</span>La configuration PC requise, la boutique, le prix et si GTA VI Online sortira en même temps (les informations de Bloomberg pointent vers fin 2027 pour le multijoueur, également non confirmées).</li>
+      </ul>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">Sources officielles</h2>
+      <div class="card divide-y divide-border-soft">
+        {releaseStatus.source_ids.map((id) => {
+          const s = sourceById.get(id);
+          if (!s) return null;
+          return (
+            <div class="px-4 sm:px-5 py-3.5">
+              <a href={s.url} target="_blank" rel="nofollow noopener" class="text-[14px] font-medium text-info hover:text-accent">
+                {s.name} ↗
+              </a>
+              <p class="text-xs text-fg-3 mt-0.5">{s.publisher} · publié le {s.published_at ?? "—"} · vérifié le {fmtDateLong(s.collected_at, "fr-FR")}</p>
+            </div>
+          );
+        })}
+      </div>
+      <p class="text-xs text-fg-3 mt-3">
+        Cette page est re-vérifiée auprès des canaux officiels à chaque mise à jour des données. Dernière
+        vérification le<span class="font-mono tnum"> {fmtDateLong(releaseStatus.last_checked_at, "fr-FR")}</span>.
+      </p>
+    </section>
+  </div>
+</Base>
