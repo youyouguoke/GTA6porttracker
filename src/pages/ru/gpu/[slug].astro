@@ -1,0 +1,159 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import Chips from "../../../components/Chips.astro";
+import { benchmarksForGpu, projectById, sourceById, fmtDateLong } from "../../../lib/data";
+import { localizedGpus } from "../../../lib/i18n";
+import { getUi } from "../../../i18n";
+import { localizedPath } from "../../../i18n/routes";
+import type { Gpu } from "../../../lib/types";
+
+export function getStaticPaths() {
+  return localizedGpus("ru").map((g) => ({ params: { slug: g.slug }, props: { gpu: g } }));
+}
+
+const { gpu } = Astro.props as { gpu: Gpu };
+const ui = getUi("ru");
+const benches = benchmarksForGpu(gpu.id).sort((a, b) => (b.tested_at ?? "").localeCompare(a.tested_at ?? ""));
+const limited = benches.length <= 1;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: gpu.seo.title,
+  description: gpu.seo.description,
+  dateModified: gpu.updated_at,
+};
+---
+
+<Base title={gpu.seo.title} description={gpu.seo.description} jsonLd={jsonLd} noindex={benches.length < 2} ogImage="/images/gpu-hero.jpg" lang="ru">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "ru"), label: ui.nav.overview }, { href: localizedPath("/gpu/", "ru"), label: ui.nav.gpu }, { label: gpu.name }]} />
+
+    <h1 class="text-[28px] sm:text-[32px] font-semibold leading-[1.2] tracking-tight text-fg">{gpu.name}</h1>
+    <p class="mt-2 text-[15px] text-fg-2">
+      {gpu.manufacturer}{gpu.architecture ? ` · ${gpu.architecture}` : ""}{gpu.memory_gb ? ` · ${gpu.memory_gb} ГБ видеопамяти` : ""}
+    </p>
+
+    <!-- Hardware spec visualization -->
+    <div class="card mt-6 p-5">
+      <p class="label-caps mb-4">Профиль оборудования</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4">
+        <div>
+          <p class="label-caps">Производитель</p>
+          <p class="text-fg mt-1 font-medium">{gpu.manufacturer}</p>
+        </div>
+        <div>
+          <p class="label-caps">Архитектура</p>
+          <p class="text-fg mt-1 font-medium">{gpu.architecture ?? "—"}</p>
+        </div>
+        <div>
+          <p class="label-caps">Видеопамять</p>
+          <p class="text-fg mt-1 font-medium font-mono tnum">{gpu.memory_gb ? `${gpu.memory_gb} ГБ` : "—"}</p>
+        </div>
+        <div>
+          <p class="label-caps">Записи тестов</p>
+          <p class="text-fg mt-1 font-medium font-mono tnum">{benches.length}</p>
+        </div>
+      </div>
+      {gpu.memory_gb != null && (
+        <div class="mt-5">
+          <div class="flex items-baseline justify-between mb-1.5">
+            <span class="text-xs text-fg-3">Объём VRAM относительно самой мощной протестированной карты (24 ГБ)</span>
+            <span class="font-mono tnum text-xs text-fg-2">{Math.round((gpu.memory_gb / 24) * 100)}%</span>
+          </div>
+          <div class="h-2 rounded-full bg-elevated overflow-hidden">
+            <div class="h-full rounded-full bg-info" style={`width:${Math.min(100, (gpu.memory_gb / 24) * 100)}%`}></div>
+          </div>
+        </div>
+      )}
+    </div>
+
+    {limited && (
+      <div class="card mt-6 p-4 border-l-2 border-l-warn">
+        <p class="text-[13px] text-warn font-medium">Ограниченная выборка</p>
+        <p class="text-[13px] text-fg-2 mt-1 leading-relaxed">
+          Для этой GPU зарегистрировано тестов: {benches.length}. Результаты не следует
+          рассматривать как окончательный бенчмарк производительности.
+        </p>
+      </div>
+    )}
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Доступные результаты тестов</h2>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[860px]">
+          <thead>
+            <tr>
+              <th>Проект</th><th>Сценарий теста</th><th>ОС</th><th>CPU</th><th class="num">RAM</th>
+              <th class="num">Сообщённый FPS</th><th class="num">Мин–Макс</th><th class="num">Длительность</th>
+              <th>Доказательства</th><th class="num">Дата теста</th>
+            </tr>
+          </thead>
+          <tbody>
+            {benches.map((b) => {
+              const p = projectById.get(b.project_id);
+              return (
+                <tr>
+                  <td>
+                    <a href={localizedPath(`/projects/${p?.slug}/`, "ru")} class="text-fg hover:text-accent no-underline hover:no-underline">{p?.name}</a>
+                  </td>
+                  <td class="text-fg-2 text-xs">{b.test_scenario}</td>
+                  <td class="text-fg-2 text-xs">{b.operating_system ?? "—"}</td>
+                  <td class="text-fg-2 text-xs">{b.cpu ?? "—"}</td>
+                  <td class="num text-fg-2">{b.ram_gb ? `${b.ram_gb} ГБ` : "—"}</td>
+                  <td class="num text-accent font-medium">
+                    {b.average_fps ?? b.fps_reported ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : "—")}
+                  </td>
+                  <td class="num text-fg-2">{b.minimum_fps ?? "—"}–{b.maximum_fps ?? "—"}</td>
+                  <td class="num text-fg-2">{b.test_duration_minutes ? `${b.test_duration_minutes} мин` : "—"}</td>
+                  <td><Chips evidence={b.evidence_level} withName={false} lang="ru" /></td>
+                  <td class="num text-fg-3">{fmtDateLong(b.tested_at, "ru-RU")}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Заметки к тестам</h2>
+      <div class="space-y-3">
+        {benches.map((b) => {
+          const p = projectById.get(b.project_id);
+          return (
+            <div class="card p-4">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-[13px] font-medium text-fg">{p?.name}</span>
+                <Chips evidence={b.evidence_level} withName={false} lang="ru" />
+                <span class="text-xs text-fg-3 font-mono tnum">{fmtDateLong(b.tested_at, "ru-RU")}</span>
+              </div>
+              <p class="text-[13px] text-fg-2 leading-relaxed">{b.notes}</p>
+              <div class="flex flex-wrap gap-3 mt-2">
+                {b.source_ids.map((id) => {
+                  const s = sourceById.get(id);
+                  return s ? (
+                    <a href={s.url} target="_blank" rel="nofollow noopener" class="text-xs text-info hover:text-accent">
+                      {s.name} ↗
+                    </a>
+                  ) : null;
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Методология</h2>
+      <p class="text-[13px] text-fg-2 leading-relaxed max-w-3xl">
+        Записи транскрибируются из публичных отчётов о тестировании с сохранением исходного окружения.
+        Мы не повторяем тесты, не объединяем результаты из разных сценариев и не интерполируем
+        отсутствующие значения: пустая ячейка означает, что в исходном отчёте этого поля не было.
+        <a href={localizedPath("/methodology/", "ru")} class="text-info hover:text-accent"> Полная методология →</a>
+      </p>
+    </section>
+  </div>
+</Base>

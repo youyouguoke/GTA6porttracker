@@ -1,0 +1,123 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Chips from "../../components/Chips.astro";
+import { benchmarks, fmtDateLong } from "../../lib/data";
+import { localizedProjects, localizedGpus } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("ru");
+
+const projectByIdRu = new Map(localizedProjects("ru").map((p) => [p.id, p]));
+const gpuByIdRu = new Map(localizedGpus("ru").map((g) => [g.id, g]));
+
+const envRows = benchmarks
+  .filter((b) => b.cpu || b.ram_gb || b.operating_system)
+  .sort((a, b) => (b.tested_at ?? "").localeCompare(a.tested_at ?? ""));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Системные требования GTA 6 для ПК",
+  url: "https://gta6porttracker.app/ru/system-requirements/",
+};
+---
+
+<Base
+  title="Системные требования GTA 6 для ПК — Официальный статус и тестовые конфигурации сообщества"
+  description="Системные требования GTA 6 для ПК: Rockstar их не публиковала. Что существует сегодня: официальный статус и реальные аппаратные конфигурации, на которых тестировали проекты сообщества по порту игры."
+  jsonLd={jsonLd}
+  ogImage="/images/gpu-workbench.jpg"
+  lang="ru"
+>
+  <div class="max-w-[900px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "ru"), label: ui.nav.overview }, { label: ui.footer.systemRequirements }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      Системные требования GTA 6 для ПК
+    </h1>
+
+    <div class="card mt-6 p-5 border-l-2 border-l-info">
+      <p class="label-caps mb-2">Официальный статус</p>
+      <p class="text-[15px] text-fg leading-relaxed">
+        <span class="font-semibold">Неизвестно.</span> Rockstar Games не анонсировала версию GTA VI
+        для ПК, и официальных системных требований для ПК не существует. Любой сайт, публикующий сегодня
+        «системные требования GTA 6 для ПК», занимается спекуляциями — включая цифры по минимальной GPU, CPU или RAM.
+      </p>
+      <p class="text-[13px] text-fg-3 mt-3">
+        Источник: в официальных каналах Rockstar указаны только PS5 и Xbox Series X|S. См. нашу
+        <a href={localizedPath("/pc-release-date/", "ru")} class="text-info hover:text-accent">страницу статуса выхода на ПК</a> с
+        подборкой подтверждений.
+      </p>
+    </div>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Что мы можем измерить вместо этого</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        Проекты сообщества по портированию запускают консольную сборку через слои совместимости
+        на реальных ПК. Их тестовые конфигурации — единственные существующие реальные данные об оборудовании.
+        Это <em>не</em> системные требования — они показывают, какое железо использовали исследователи,
+        а не то, что нужно игре.
+      </p>
+
+      <div class="card overflow-x-auto mt-4">
+        <table class="ttable min-w-[760px]">
+          <thead>
+            <tr>
+              <th>Проект</th><th>GPU</th><th>CPU</th><th class="num">RAM</th><th>ОС</th><th>Доказательства</th><th class="num">Протестировано</th>
+            </tr>
+          </thead>
+          <tbody>
+            {envRows.map((b) => {
+              const g = gpuByIdRu.get(b.gpu_id);
+              const p = projectByIdRu.get(b.project_id);
+              return (
+                <tr>
+                  <td>
+                    <a href={localizedPath(`/projects/${p?.slug}/`, "ru")} class="text-fg hover:text-accent no-underline hover:no-underline">{p?.name}</a>
+                  </td>
+                  <td>
+                    <a href={localizedPath(`/gpu/${g?.slug}/`, "ru")} class="text-fg-2 hover:text-accent no-underline hover:no-underline">{g?.name}</a>
+                  </td>
+                  <td class="text-fg-2 text-xs">{b.cpu ?? "—"}</td>
+                  <td class="num text-fg-2">{b.ram_gb ? `${b.ram_gb} GB` : "—"}</td>
+                  <td class="text-fg-2 text-xs">{b.operating_system ?? "—"}</td>
+                  <td><Chips evidence={b.evidence_level} withName={false} lang="ru" /></td>
+                  <td class="num text-fg-3">{fmtDateLong(b.tested_at, "ru-RU")}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-fg-3 mt-2">
+        Тестовые конфигурации указаны по данным каждого источника. Мощный тестовый ПК не означает, что игра
+        его требует.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Чего ожидать (помеченная спекуляция)</h2>
+      <div class="card p-5">
+        <p class="text-[13px] text-warn font-medium mb-2">Выводы сообщества — не официально, не проверено</p>
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          Консольная версия рассчитана на железо PS5 и Xbox Series X|S. Исторически ПК-порты Rockstar
+          (GTA V, Red Dead Redemption 2) выходили через 1–2 года после релиза на консолях с масштабируемыми
+          требованиями. Ничто из этого не является требованием, датой или обещанием — относитесь к любой
+          конкретной цифре, которую вы видите на других сайтах, как к догадке, пока Rockstar не опубликует
+          официальные спецификации.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">По теме</h2>
+      <ul class="space-y-2 text-[14px]">
+        <li><a href={localizedPath("/fps/", "ru")} class="text-info hover:text-accent">Рекорды FPS GTA 6 по видеокартам</a> <span class="text-fg-3">— реальные замеренные цифры из исследований портов</span></li>
+        <li><a href={localizedPath("/pc-release-date/", "ru")} class="text-info hover:text-accent">Статус даты выхода GTA 6 на ПК</a> <span class="text-fg-3">— что подтверждено, а что слухи</span></li>
+        <li><a href={localizedPath("/safety/fake-downloads/", "ru")} class="text-info hover:text-accent">Мошенничество с фейковыми загрузками «GTA 6 для ПК»</a> <span class="text-fg-3">— все нынешние предложения скачать игру являются мошенничеством</span></li>
+      </ul>
+    </section>
+  </div>
+</Base>
