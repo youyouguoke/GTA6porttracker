@@ -1,0 +1,102 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Chips from "../../components/Chips.astro";
+import { fmtDateLong } from "../../lib/data";
+import { localizedProjects } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("ru");
+const projects = localizedProjects("ru");
+
+const stageOrder = ["S5", "S4", "S3", "S2", "S1", "S0"];
+const byStage = stageOrder
+  .map((s) => ({ stage: s, items: projects.filter((p) => p.current_stage === s) }))
+  .filter((g) => g.items.length > 0);
+
+// Russian plural: 1 проект, 2–4 проекта, 5+ проектов
+function projectsLabel(n: number): string {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${n} проект`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} проекта`;
+  return `${n} проектов`;
+}
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Прогресс порта GTA VI на ПК",
+  url: "https://gta6porttracker.app/ru/port-progress/",
+};
+
+---
+
+<Base
+  title="Прогресс порта GTA VI на ПК — как далеко продвинулись проекты сообщества"
+  description="Текущий прогресс порта GTA VI на ПК по заявленным этапам: какие проекты достигли движения в игре, какие застряли на запуске и что показывают доказательства по каждому из них."
+  jsonLd={jsonLd}
+  lang="ru"
+>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "ru"), label: ui.nav.overview }, { label: "Прогресс порта" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      Прогресс порта GTA VI на ПК
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
+      Реальное положение дел в комьюнити-проектах по портированию на ПК — сгруппировано по заявленным
+      этапам, а не по выдуманным процентам готовности. Каждая запись ведёт на полную запись доказательств.
+    </p>
+
+    <!-- Stage scale legend -->
+    <div class="card mt-6 p-4 sm:p-5">
+      <p class="label-caps mb-3">Шкала этапов</p>
+      <div class="flex flex-wrap gap-1.5">
+        {Object.entries(ui.stages).map(([code, s]) => (
+          <span class="chip chip-neutral" title={s.desc}>{code} {s.name}</span>
+        ))}
+      </div>
+      <p class="text-xs text-fg-3 mt-3">Пока ни один проект не достиг S5 (публичной сессии длительностью более 30 минут). Максимальные подтверждённые результаты — S4: движение в игре при 1–20 FPS с визуальными дефектами.</p>
+    </div>
+
+    <!-- Progress by stage -->
+    <div class="mt-8 space-y-8">
+      {byStage.map((group) => (
+        <section>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="chip chip-s">{group.stage}</span>
+            <h2 class="text-[20px] font-semibold text-fg">{ui.stages[group.stage].name}</h2>
+            <span class="text-xs text-fg-3 font-mono tnum">{projectsLabel(group.items.length)}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {group.items.map((p) => (
+              <article class="card p-4 hover:border-[#384b60] transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <a href={localizedPath(`/projects/${p.slug}/`, "ru")} class="text-[15px] font-semibold text-fg hover:text-accent no-underline hover:no-underline">
+                    {p.name}
+                  </a>
+                  <Chips evidence={p.evidence_level} withName={false} lang="ru" />
+                </div>
+                <p class="text-[13px] text-fg-2 leading-relaxed">{p.short_description}</p>
+                <p class="text-xs text-fg-3 mt-3 font-mono tnum">Данные проверены {fmtDateLong(p.verified_at, "ru-RU")}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="card mt-10 p-5">
+      <p class="label-caps mb-2">Что означает «прогресс» здесь</p>
+      <p class="text-[13px] text-fg-2 leading-relaxed">
+        Каждый этап на этой странице подтверждён публичным отчётом с датой и ссылкой. Этап может
+        двигаться и назад — если репозиторий уходит офлайн или заявление оспаривается, мы это
+        фиксируем. Полная хронология событий — в разделе
+        <a href={localizedPath("/updates/", "ru")}>Новости</a>; как проверяются этапы — в разделе
+        <a href={localizedPath("/methodology/", "ru")}>Методология</a>.
+      </p>
+    </div>
+  </div>
+</Base>
