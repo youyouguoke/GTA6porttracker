@@ -1,0 +1,158 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import Chips from "../../../components/Chips.astro";
+import { benchmarksForGpu, projectById, sourceById, fmtDateLong } from "../../../lib/data";
+import { localizedGpus } from "../../../lib/i18n";
+import { getUi } from "../../../i18n";
+import { localizedPath } from "../../../i18n/routes";
+import type { Gpu } from "../../../lib/types";
+
+export function getStaticPaths() {
+  return localizedGpus("zh").map((g) => ({ params: { slug: g.slug }, props: { gpu: g } }));
+}
+
+const { gpu } = Astro.props as { gpu: Gpu };
+const ui = getUi("zh");
+const benches = benchmarksForGpu(gpu.id).sort((a, b) => (b.tested_at ?? "").localeCompare(a.tested_at ?? ""));
+const limited = benches.length <= 1;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: gpu.seo.title,
+  description: gpu.seo.description,
+  dateModified: gpu.updated_at,
+};
+---
+
+<Base title={gpu.seo.title} description={gpu.seo.description} jsonLd={jsonLd} noindex={benches.length < 2} ogImage="/images/gpu-hero.jpg" lang="zh">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "zh"), label: ui.nav.overview }, { href: localizedPath("/gpu/", "zh"), label: ui.nav.gpu }, { label: gpu.name }]} />
+
+    <h1 class="text-[28px] sm:text-[32px] font-semibold leading-[1.2] tracking-tight text-fg">{gpu.name}</h1>
+    <p class="mt-2 text-[15px] text-fg-2">
+      {gpu.manufacturer}{gpu.architecture ? ` · ${gpu.architecture}` : ""}{gpu.memory_gb ? ` · ${gpu.memory_gb} GB 显存` : ""}
+    </p>
+
+    <!-- Hardware spec visualization -->
+    <div class="card mt-6 p-5">
+      <p class="label-caps mb-4">硬件概况</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4">
+        <div>
+          <p class="label-caps">制造商</p>
+          <p class="text-fg mt-1 font-medium">{gpu.manufacturer}</p>
+        </div>
+        <div>
+          <p class="label-caps">架构</p>
+          <p class="text-fg mt-1 font-medium">{gpu.architecture ?? "—"}</p>
+        </div>
+        <div>
+          <p class="label-caps">显存</p>
+          <p class="text-fg mt-1 font-medium font-mono tnum">{gpu.memory_gb ? `${gpu.memory_gb} GB` : "—"}</p>
+        </div>
+        <div>
+          <p class="label-caps">测试记录</p>
+          <p class="text-fg mt-1 font-medium font-mono tnum">{benches.length}</p>
+        </div>
+      </div>
+      {gpu.memory_gb != null && (
+        <div class="mt-5">
+          <div class="flex items-baseline justify-between mb-1.5">
+            <span class="text-xs text-fg-3">VRAM 相对于已测试的最大显存显卡（24 GB）的比例</span>
+            <span class="font-mono tnum text-xs text-fg-2">{Math.round((gpu.memory_gb / 24) * 100)}%</span>
+          </div>
+          <div class="h-2 rounded-full bg-elevated overflow-hidden">
+            <div class="h-full rounded-full bg-info" style={`width:${Math.min(100, (gpu.memory_gb / 24) * 100)}%`}></div>
+          </div>
+        </div>
+      )}
+    </div>
+
+    {limited && (
+      <div class="card mt-6 p-4 border-l-2 border-l-warn">
+        <p class="text-[13px] text-warn font-medium">样本有限</p>
+        <p class="text-[13px] text-fg-2 mt-1 leading-relaxed">
+          该 GPU 目前只有 {benches.length} 条测试记录。这些结果不应被视为
+          决定性的性能基准。
+        </p>
+      </div>
+    )}
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">可用测试结果</h2>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[860px]">
+          <thead>
+            <tr>
+              <th>项目</th><th>测试场景</th><th>操作系统</th><th>CPU</th><th class="num">RAM</th>
+              <th class="num">报告 FPS</th><th class="num">最低–最高</th><th class="num">时长</th>
+              <th>证据</th><th class="num">测试日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            {benches.map((b) => {
+              const p = projectById.get(b.project_id);
+              return (
+                <tr>
+                  <td>
+                    <a href={localizedPath(`/projects/${p?.slug}/`, "zh")} class="text-fg hover:text-accent no-underline hover:no-underline">{p?.name}</a>
+                  </td>
+                  <td class="text-fg-2 text-xs">{b.test_scenario}</td>
+                  <td class="text-fg-2 text-xs">{b.operating_system ?? "—"}</td>
+                  <td class="text-fg-2 text-xs">{b.cpu ?? "—"}</td>
+                  <td class="num text-fg-2">{b.ram_gb ? `${b.ram_gb} GB` : "—"}</td>
+                  <td class="num text-accent font-medium">
+                    {b.average_fps ?? b.fps_reported ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : "—")}
+                  </td>
+                  <td class="num text-fg-2">{b.minimum_fps ?? "—"}–{b.maximum_fps ?? "—"}</td>
+                  <td class="num text-fg-2">{b.test_duration_minutes ? `${b.test_duration_minutes} 分钟` : "—"}</td>
+                  <td><Chips evidence={b.evidence_level} withName={false} lang="zh" /></td>
+                  <td class="num text-fg-3">{fmtDateLong(b.tested_at, "zh-CN")}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">测试备注</h2>
+      <div class="space-y-3">
+        {benches.map((b) => {
+          const p = projectById.get(b.project_id);
+          return (
+            <div class="card p-4">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-[13px] font-medium text-fg">{p?.name}</span>
+                <Chips evidence={b.evidence_level} withName={false} lang="zh" />
+                <span class="text-xs text-fg-3 font-mono tnum">{fmtDateLong(b.tested_at, "zh-CN")}</span>
+              </div>
+              <p class="text-[13px] text-fg-2 leading-relaxed">{b.notes}</p>
+              <div class="flex flex-wrap gap-3 mt-2">
+                {b.source_ids.map((id) => {
+                  const s = sourceById.get(id);
+                  return s ? (
+                    <a href={s.url} target="_blank" rel="nofollow noopener" class="text-xs text-info hover:text-accent">
+                      {s.name} ↗
+                    </a>
+                  ) : null;
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">方法论</h2>
+      <p class="text-[13px] text-fg-2 leading-relaxed max-w-3xl">
+        所有记录均转录自公开测试报告，并保留其原始测试环境。我们不重新运行测试，
+        不合并不同场景的结果，也不插值缺失值——空白单元格表示原始报告未包含该字段。
+        <a href={localizedPath("/methodology/", "zh")} class="text-info hover:text-accent"> 完整方法论 →</a>
+      </p>
+    </section>
+  </div>
+</Base>

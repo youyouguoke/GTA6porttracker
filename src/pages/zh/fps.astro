@@ -1,0 +1,140 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Chips from "../../components/Chips.astro";
+import RangeBars from "../../components/RangeBars.astro";
+import { benchmarks, gpuById, projectById, gpuFpsRows, fmtDateLong } from "../../lib/data";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("zh");
+
+const sorted = benchmarks.slice().sort((a, b) => (b.tested_at ?? "").localeCompare(a.tested_at ?? ""));
+const gameplayRows = gpuFpsRows().map((r) => ({
+  ...r,
+  href: r.href ? localizedPath(r.href, "zh") : undefined,
+}));
+const menuRecords = benchmarks.filter((b) => b.menu_only);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "GTA 6 PC FPS 数据",
+  url: "https://gta6porttracker.app/zh/fps/",
+};
+---
+
+<Base
+  title="GTA 6 PC FPS 数据 — 每条有据可查的基准记录"
+  lang="zh"
+  description="所有有据可查的 GTA VI 兼容性 FPS 记录，按 GPU 和场景整理。仅呈现报告值——不做估算，不合并场景，不做跨项目排名。"
+  jsonLd={jsonLd}
+  ogImage="/images/gpu-hero.jpg"
+>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "zh"), label: ui.nav.overview }, { label: "FPS 数据" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      GTA 6 PC FPS 数据 — 有据可查的记录
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
+      我们发布的每一条 FPS 数据都与其 GPU、项目、场景和证据等级一一对应。
+      这些是社区移植项目的兼容性研究结果——并非零售版游戏的基准测试。
+    </p>
+
+    <div class="card mt-6 p-4 border-l-2 border-l-warn">
+      <p class="text-[13px] text-warn font-medium">这些数字之间无法相互排名</p>
+      <p class="text-[13px] text-fg-2 mt-1 leading-relaxed">
+        每条记录都来自不同的项目、构建、场景和机器。30 FPS 的菜单与 8 FPS 的开放世界衡量的是
+        完全不同的东西。我们将它们并列展示是为了透明，绝不作为性能排名。
+      </p>
+    </div>
+
+    <!-- Gameplay chart -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">游戏内与世界场景记录</h2>
+      <div class="card p-4 sm:p-5">
+        <RangeBars rows={gameplayRows} />
+        <p class="text-[11px] text-fg-3 mt-4 pt-3 border-t border-border-soft leading-relaxed">
+          条形为报告的范围；标记为实测平均值（仅在来源公布时显示）。
+          仅菜单/画面的记录已从本图中排除——见下文。
+        </p>
+      </div>
+    </section>
+
+    <!-- Full table -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">全部记录</h2>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[900px]">
+          <thead>
+            <tr>
+              <th>GPU</th><th>项目</th><th>场景</th>
+              <th class="num">报告的 FPS</th><th class="num">最小–最大</th>
+              <th>证据</th><th class="num">测试日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((b) => {
+              const g = gpuById.get(b.gpu_id);
+              const p = projectById.get(b.project_id);
+              return (
+                <tr>
+                  <td>
+                    <a href={g ? localizedPath(`/gpu/${g.slug}/`, "zh") : undefined} class="text-fg hover:text-accent no-underline hover:no-underline">{g?.name}</a>
+                  </td>
+                  <td>
+                    <a href={p ? localizedPath(`/projects/${p.slug}/`, "zh") : undefined} class="text-fg-2 hover:text-accent no-underline hover:no-underline">{p?.name}</a>
+                  </td>
+                  <td class="text-fg-2 text-xs">
+                    {b.test_scenario}
+                    {b.menu_only && <span class="chip chip-neutral ml-2">仅菜单/画面</span>}
+                  </td>
+                  <td class="num text-accent font-medium">
+                    {b.average_fps ?? b.fps_reported ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : "—")}
+                  </td>
+                  <td class="num text-fg-2">{b.minimum_fps ?? "—"}–{b.maximum_fps ?? "—"}</td>
+                  <td><Chips evidence={b.evidence_level} withName={false} lang="zh" /></td>
+                  <td class="num text-fg-3">{fmtDateLong(b.tested_at, "zh-CN")}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Menu-only explanation -->
+    {menuRecords.length > 0 && (
+      <section class="mt-8">
+        <h2 class="text-[22px] font-semibold text-fg mb-3">为什么菜单 FPS 不是游戏 FPS</h2>
+        <div class="card p-5">
+          <p class="text-[14px] text-fg-2 leading-relaxed">
+            {menuRecords.map((b) => {
+              const g = gpuById.get(b.gpu_id);
+              const p = projectById.get(b.project_id);
+              return (
+                <span class="block mb-2">
+                  <span class="text-fg font-medium">{g?.name}</span>（{p?.name}）：{b.test_scenario}——报告约
+                  ~{b.fps_reported ?? b.average_fps} FPS。渲染静态菜单或选择画面几乎不会触及游戏世界；
+                  同一台机器在世界加载后可能会慢上几个数量级。这些记录为完整起见保留在表中，
+                  但从图表中排除。
+                </span>
+              );
+            })}
+          </p>
+        </div>
+      </section>
+    )}
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">阅读规则</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>「报告的 FPS」是来源给出的数字。「平均值」仅在来源实测后才会出现。</li>
+        <li>缺失的值保持空白——我们从不估算或插值 FPS。</li>
+        <li>来自不同场景的记录绝不会合并为一个数字。</li>
+        <li>每条记录都链接到其 GPU 页面，完整的运行环境（CPU、内存、操作系统）在那里保留。</li>
+      </ul>
+    </section>
+  </div>
+</Base>

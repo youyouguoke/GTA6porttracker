@@ -1,0 +1,119 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Chips from "../../components/Chips.astro";
+import { benchmarks, fmtDateLong } from "../../lib/data";
+import { localizedProjects, localizedGpus } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("zh");
+
+const projectByIdZh = new Map(localizedProjects("zh").map((p) => [p.id, p]));
+const gpuByIdZh = new Map(localizedGpus("zh").map((g) => [g.id, g]));
+
+const envRows = benchmarks
+  .filter((b) => b.cpu || b.ram_gb || b.operating_system)
+  .sort((a, b) => (b.tested_at ?? "").localeCompare(a.tested_at ?? ""));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "GTA 6 PC 配置要求",
+  url: "https://gta6porttracker.app/zh/system-requirements/",
+};
+---
+
+<Base
+  title="GTA 6 配置要求（PC）— 官方状态与社区测试环境"
+  description="Rockstar 尚未公布 GTA 6 PC 配置要求。目前已有的信息：官方状态，以及社区移植项目实测过的真实硬件环境。"
+  jsonLd={jsonLd}
+  ogImage="/images/gpu-workbench.jpg"
+  lang="zh"
+>
+  <div class="max-w-[900px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "zh"), label: ui.nav.overview }, { label: ui.footer.systemRequirements }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      GTA 6 PC 配置要求
+    </h1>
+
+    <div class="card mt-6 p-5 border-l-2 border-l-info">
+      <p class="label-caps mb-2">官方状态</p>
+      <p class="text-[15px] text-fg leading-relaxed">
+        <span class="font-semibold">未知。</span>Rockstar Games 尚未公布 GTA VI 的 PC 版本，
+        目前不存在任何官方 PC 配置要求。今天任何发布「GTA 6 PC 配置要求」的网站都在猜测——
+        包括最低 GPU、CPU 或内存的具体数字。
+      </p>
+      <p class="text-[13px] text-fg-3 mt-3">
+        来源：Rockstar 官方渠道只列出了 PS5 和 Xbox Series X|S。详见我们的
+        <a href={localizedPath("/pc-release-date/", "zh")} class="text-info hover:text-accent">PC 版发售状态页面</a>，
+        了解完整的证据链。
+      </p>
+    </div>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">我们能测量什么</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        社区移植项目通过兼容层在真实的 PC 上运行主机版游戏。它们的测试环境是目前唯一存在的真实硬件数据点。
+        这些<em>不是</em>配置要求——它们展示的是研究者使用的硬件，而不是游戏所需的硬件。
+      </p>
+
+      <div class="card overflow-x-auto mt-4">
+        <table class="ttable min-w-[760px]">
+          <thead>
+            <tr>
+              <th>项目</th><th>GPU</th><th>CPU</th><th class="num">内存</th><th>操作系统</th><th>证据</th><th class="num">测试日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            {envRows.map((b) => {
+              const g = gpuByIdZh.get(b.gpu_id);
+              const p = projectByIdZh.get(b.project_id);
+              return (
+                <tr>
+                  <td>
+                    <a href={localizedPath(`/projects/${p?.slug}/`, "zh")} class="text-fg hover:text-accent no-underline hover:no-underline">{p?.name}</a>
+                  </td>
+                  <td>
+                    <a href={localizedPath(`/gpu/${g?.slug}/`, "zh")} class="text-fg-2 hover:text-accent no-underline hover:no-underline">{g?.name}</a>
+                  </td>
+                  <td class="text-fg-2 text-xs">{b.cpu ?? "—"}</td>
+                  <td class="num text-fg-2">{b.ram_gb ? `${b.ram_gb} GB` : "—"}</td>
+                  <td class="text-fg-2 text-xs">{b.operating_system ?? "—"}</td>
+                  <td><Chips evidence={b.evidence_level} withName={false} lang="zh" /></td>
+                  <td class="num text-fg-3">{fmtDateLong(b.tested_at, "zh-CN")}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-fg-3 mt-2">
+        测试环境按各来源的报告记录。测试用的 PC 性能强劲，并不意味着游戏需要这样的配置。
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">预期（标注为推测）</h2>
+      <div class="card p-5">
+        <p class="text-[13px] text-warn font-medium mb-2">社区推断——非官方，未经核实</p>
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          主机版面向 PS5 和 Xbox Series X|S 硬件。历史上，Rockstar 的 PC 移植作品
+          （GTA V、Red Dead Redemption 2）都在主机发售 1–2 年后才登陆 PC，且配置要求可伸缩。
+          这一切不构成任何配置要求、日期或承诺——在 Rockstar 公布官方规格之前，请把你在其他网站上
+          看到的任何具体数字都当作猜测。
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">相关页面</h2>
+      <ul class="space-y-2 text-[14px]">
+        <li><a href={localizedPath("/fps/", "zh")} class="text-info hover:text-accent">GTA 6 各 GPU 帧率记录</a> <span class="text-fg-3">——来自移植研究的实测数据</span></li>
+        <li><a href={localizedPath("/pc-release-date/", "zh")} class="text-info hover:text-accent">GTA 6 PC 版发售日期状态</a> <span class="text-fg-3">——哪些是已确认的，哪些只是传闻</span></li>
+        <li><a href={localizedPath("/safety/fake-downloads/", "zh")} class="text-info hover:text-accent">假冒「GTA 6 PC 下载」骗局</a> <span class="text-fg-3">——目前所有下载声称都是诈骗</span></li>
+      </ul>
+    </section>
+  </div>
+</Base>
