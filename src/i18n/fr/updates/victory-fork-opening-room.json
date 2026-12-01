@@ -1,0 +1,9 @@
+{
+  "title": "victory-fork corrige son benchmark de la salle d'ouverture à 7–8 FPS",
+  "summary": "hyphennn a retiré un chiffre antérieur d'environ 2–5 FPS pour la salle d'ouverture. Les notes de test corrigées rapportent environ 7–8 FPS sur un PC Windows 11 avec une RTX 4070, avec des murs, des personnages et des lampes affichés. La stabilité au-delà de la zone d'ouverture reste non testée. Nous consignons le chiffre corrigé, pas celui qui a été retiré.",
+  "category": "project",
+  "seo": {
+    "title": "Salle d'ouverture de victory-fork à 2–5 FPS — Mise à jour GTA VI PC",
+    "description": "Salle d'ouverture affichée sur RTX 4070 à 2–5 FPS ; prologue avec éclairage en ray tracing à ~3 FPS en stream."
+  }
+}

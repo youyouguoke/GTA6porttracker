@@ -1,0 +1,8 @@
+{
+  "short_description": "Fork VIctory de hyphennn avec rendu personnalisé ; pièces d’ouverture aux ~7–8 FPS corrigés sur RTX 4070.",
+  "description": "victory-fork est le fork de VIctory par hyphennn (anciennement connu sous le nom de victory-gta6), portant ses propres correctifs de rendu et de vitesse. Dans ses streams Rumble, le prologue se joue avec éclairage ray-tracé, textures détaillées et cheveux à environ 3 FPS. Un rapport du 25 novembre décrivait la pièce d’ouverture rendue à environ 2–5 FPS sur un PC Windows 11 avec une RTX 4070, avec murs, personnages et lampes visibles. Le README mesure 8–10 FPS dans les premières pièces avec des options facultatives, mais n’a pas rattrapé les streams — il indique encore que les ombres sont noires et que l’éclairage ray tracing est désactivé.",
+  "seo": {
+    "title": "victory-fork (hyphennn) — prologue de GTA VI avec ray tracing à 3 FPS",
+    "description": "victory-fork de hyphennn : le prologue de GTA VI se rend avec éclairage ray-tracé à ~3 FPS, données de test RTX 4070 et statut de développement."
+  }
+}

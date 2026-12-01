@@ -1,0 +1,9 @@
+{
+  "title": "TuxBox atteint l'intro de l'histoire sous Linux, puis plante",
+  "summary": "Un test Proton sur une RTX 4070 Ti SUPER a consigné l'intro de l'histoire de GTA VI à 9 minutes 41 secondes avant que l'exécution ne plante. La qualité d'affichage, le contrôle du joueur et la cadence des images restent non vérifiés.",
+  "category": "project",
+  "seo": {
+    "title": "Test Proton de TuxBox : intro de l'histoire à 9m41s — Mise à jour GTA VI PC",
+    "description": "Intro de l'histoire de GTA VI consignée sous Proton sur RTX 4070 Ti SUPER, puis un crash. Portée du test et preuves."
+  }
+}

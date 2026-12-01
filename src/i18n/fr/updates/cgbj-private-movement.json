@@ -1,0 +1,9 @@
+{
+  "title": "Le build privé de CGBJ atteint le déplacement du personnage — non reproductible",
+  "summary": "Le tracker d'origine a rapporté, à partir d'une session privée : le build de CGBJ, basé sur VIctory/XCL, a déplacé un personnage, interagi avec des PNJ et ouvert le menu du jeu, à une moyenne d'environ 20 FPS. L'exécution du déplacement avait un écran noir ; le clip public provient d'une exécution distincte, et le code privé ne peut pas être testé de manière indépendante.",
+  "category": "project",
+  "seo": {
+    "title": "Build privé de CGBJ : déplacement du personnage rapporté — Mise à jour GTA VI PC",
+    "description": "Le build privé de CGBJ aurait déplacé un personnage à ~20 FPS ; limites des preuves expliquées."
+  }
+}

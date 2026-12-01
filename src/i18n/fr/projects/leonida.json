@@ -1,0 +1,8 @@
+{
+  "short_description": "Projet de recompilation statique conçu spécifiquement pour GTA VI par l’auteur de Hookshot. Mis hors ligne après un avis DMCA de Take-Two.",
+  "description": "Leonida était un projet de recompilation statique créé spécifiquement pour GTA VI par l’auteur de Hookshot. Le 23 novembre 2026, le projet est passé hors ligne : son serveur Discord a disparu, le dépôt GitHub a été supprimé, et le créateur a déclaré qu’il abandonnait. Son dernier état rapporté était que l’exécutable du jeu tournait mais que chaque image présentée restait noire. Le 24 novembre, GitHub a publié un avis DMCA de Take-Two couvrant le dépôt Leonida et son réseau de forks — 3,007 dépôts ont été désactivés. Des copies et un miroir figé restent en ligne, mais nous ne les relions pas. Leonida était le projet PC de GTA VI le plus étoilé au moment de sa mise hors ligne.",
+  "seo": {
+    "title": "Leonida — projet de recompilation de GTA VI et dossier DMCA Take-Two",
+    "description": "Leonida, projet de recompilation statique : statut final, avis DMCA de Take-Two du 24 novembre couvrant 3,007 forks, dernier état vérifié et sources."
+  }
+}

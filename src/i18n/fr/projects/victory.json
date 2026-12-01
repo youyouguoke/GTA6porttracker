@@ -1,0 +1,8 @@
+{
+  "short_description": "Couche de compatibilité en Rust de Marvis qui exécute nativement la build Xbox Series de GTA VI sous Windows.",
+  "description": "VIctory est une couche de compatibilité écrite en Rust par le développeur Marvis, conçue pour exécuter nativement l’exécutable Xbox Series de GTA VI sur PC. Le 23 novembre, le développeur a diffusé en direct le jeu atteignant ses menus à environ 15 FPS. Un statut développeur du 24 novembre rapportait le rendu de l’intro de la première mission sur un PC Windows 11 avec une AMD RX 6700 XT : les menus tournaient à 30 FPS, la cinématique d’ouverture dessinait rues, véhicules et personnages à raison d’environ une à deux secondes par image, et le chargement du monde prenait environ 50 secondes, avec des surfaces non éclairées et une géométrie manquante ou déformée. Le développeur rapporte qu’un gameplay contrôlé est désormais atteignable, bien que la build reste instable et que le README affirme toujours qu’elle n’est pas jouable, avec environ 1 FPS dans le monde. Testé sur une seule machine ; pas encore reproduit par des testeurs indépendants.",
+  "seo": {
+    "title": "VIctory — statut et preuves du projet de portage PC de GTA VI",
+    "description": "VIctory (Marvisak), couche de compatibilité : étape actuelle, niveau de preuve, résultats de test sur RX 6700 XT, historique de développement et sources. Suivi indépendant."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "short_description": "Tentative Linux/Proton qui a dessiné les premiers écrans de GTA VI et journalisé l’intro de l’histoire avant de planter.",
+  "description": "TuxBox aborde GTA VI via Proton sous Linux plutôt que par une couche de compatibilité maison. Le 24 novembre, il a dessiné le premier écran de GTA VI — une invite de sélection de joueur visible sous Proton. Un test Proton du 25 novembre sur une RTX 4070 Ti SUPER a journalisé l’intro de l’histoire à 9 minutes 41 secondes, puis a planté. Le test laisse la qualité de sortie visible, le contrôle du joueur et le rythme des images non vérifiés. Il reste un point de donnée précoce mais notable pour la compatibilité Linux.",
+  "seo": {
+    "title": "TuxBox — GTA VI sous Linux via Proton : premiers écrans et journal de l’intro",
+    "description": "Tentative Proton de TuxBox : intro de l’histoire de GTA VI journalisée à 9 min 41 s sur RTX 4070 Ti SUPER avant un plantage. Niveau de preuve et détails du test."
+  }
+}

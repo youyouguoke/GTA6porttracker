@@ -1,0 +1,8 @@
+{
+  "short_description": "Build de ZETTROX axée NVIDIA combinant VIctory et victory-fork ; première élimination en mission vérifiée sur PC.",
+  "description": "ztrx est la build de ZETTROX combinant VIctory et le victory-fork de hyphennn, optimisée pour les cartes NVIDIA. Les notes de test du développeur consignent une session unique de plus de 90 minutes sans plantage sur un PC Windows 11 avec une RTX 3050, jouant depuis le prologue de Lucia jusqu’à la première mission de Jason, « Gone Fishing ». Le tracker d’origine a vérifié la première élimination à l’arme à feu dans GTA VI sur PC à partir d’un clip attribué à cette build. La performance dans le monde est de 1–3 FPS et le rendu reste médiocre : tout ce qui est dans l’ombre est noir et les scènes lumineuses sont surexposées. Le code a été publié le 25 novembre ; la reproduction indépendante sur d’autres configurations est encore en attente.",
+  "seo": {
+    "title": "ztrx — première élimination en mission vérifiée de GTA VI sur PC et données de test",
+    "description": "Build ztrx (ZETTROX) : première élimination en mission vérifiée dans GTA VI sur PC, session de 90 minutes sans plantage sur RTX 3050, 1–3 FPS dans le monde. Preuves et sources."
+  }
+}
