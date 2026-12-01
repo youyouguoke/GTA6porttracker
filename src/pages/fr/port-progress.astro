@@ -1,0 +1,94 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Chips from "../../components/Chips.astro";
+import { fmtDateLong } from "../../lib/data";
+import { localizedProjects } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("fr");
+const projects = localizedProjects("fr");
+
+const stageOrder = ["S5", "S4", "S3", "S2", "S1", "S0"];
+const byStage = stageOrder
+  .map((s) => ({ stage: s, items: projects.filter((p) => p.current_stage === s) }))
+  .filter((g) => g.items.length > 0);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Progression des ports PC de GTA 6",
+  url: "https://gta6porttracker.app/fr/port-progress/",
+};
+
+---
+
+<Base
+  title="Progression des ports PC de GTA 6 en 2026 — Où en est chaque projet"
+  description="Progression actuelle des ports PC de GTA 6 par stade rapporté : quels projets atteignent le mouvement en jeu, lesquels restent bloqués au démarrage, et ce que montrent les preuves pour chacun d’entre eux."
+  jsonLd={jsonLd}
+  lang="fr"
+>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "fr"), label: ui.nav.overview }, { label: "Progression des ports" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      Progression des ports PC de GTA 6
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
+      Où en sont réellement les projets communautaires de portage sur PC — regroupés par stade
+      rapporté, jamais par pourcentages de complétion estimés. Chaque entrée renvoie à son dossier
+      de preuves complet.
+    </p>
+
+    <!-- Stage scale legend -->
+    <div class="card mt-6 p-4 sm:p-5">
+      <p class="label-caps mb-3">Comment nous classons la progression</p>
+      <div class="flex flex-wrap gap-1.5">
+        {Object.entries(ui.stages).map(([code, s]) => (
+          <span class="chip chip-neutral" title={s.desc}>{code} {s.name}</span>
+        ))}
+      </div>
+      <p class="text-xs text-fg-3 mt-3">Aucun projet n’a encore atteint S5 (une session publique de plus de 30 minutes). Les résultats vérifiés les plus avancés sont S4 — mouvement en jeu à 1–20 FPS avec des défauts visuels.</p>
+    </div>
+
+    <!-- Progress by stage -->
+    <div class="mt-8 space-y-8">
+      {byStage.map((group) => (
+        <section>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="chip chip-s">{group.stage}</span>
+            <h2 class="text-[20px] font-semibold text-fg">{ui.stages[group.stage].name}</h2>
+            <span class="text-xs text-fg-3 font-mono tnum">{group.items.length} projet{group.items.length === 1 ? "" : "s"}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {group.items.map((p) => (
+              <article class="card p-4 hover:border-[#384b60] transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <a href={localizedPath(`/projects/${p.slug}/`, "fr")} class="text-[15px] font-semibold text-fg hover:text-accent no-underline hover:no-underline">
+                    {p.name}
+                  </a>
+                  <Chips evidence={p.evidence_level} withName={false} lang="fr" />
+                </div>
+                <p class="text-[13px] text-fg-2 leading-relaxed">{p.short_description}</p>
+                <p class="text-xs text-fg-3 mt-3 font-mono tnum">Données vérifiées le {fmtDateLong(p.verified_at, "fr-FR")}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="card mt-10 p-5">
+      <p class="label-caps mb-2">Ce que signifie « progression » ici</p>
+      <p class="text-[13px] text-fg-2 leading-relaxed">
+        Chaque stade de cette page est étayé par un rapport public daté et lié. Un stade peut aussi
+        reculer — si un dépôt devient inaccessible ou qu’une affirmation est contestée, nous le
+        consignons. Pour la chronologie complète des événements, consultez les
+        <a href={localizedPath("/updates/", "fr")}>Actualités</a> ; pour savoir comment les stades
+        sont vérifiés, voir la <a href={localizedPath("/methodology/", "fr")}>Méthodologie</a>.
+      </p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,63 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("fr");
+---
+
+<Base
+  title="Confidentialité — GTA VI PC Port Tracker"
+  description="Politique de confidentialité : collecte minimale de données, aucun compte, aucune vente de données. Pratiques d'analyse et de cookies expliquées."
+  lang="fr"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "fr"), label: ui.nav.overview }, { label: "Confidentialité" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">Confidentialité</h1>
+    <p class="mt-2 text-xs text-fg-3 font-mono tnum">Dernière mise à jour : 26 novembre 2026</p>
+
+    <div class="mt-8 space-y-8 text-[15px] text-fg-2 leading-relaxed">
+      <section>
+        <h2 class="text-[20px] font-semibold text-fg mb-3">Données que nous collectons</h2>
+        <p>
+          Ce site ne comporte ni comptes, ni systèmes de commentaires, ni formulaires de contact stockant des
+          données sur nos serveurs. Nous ne collectons que le minimum nécessaire au fonctionnement : des
+          journaux de serveur standards (adresse IP, agent utilisateur, URL demandée), conservés par notre
+          hébergeur Cloudflare conformément à sa propre politique de confidentialité.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-[20px] font-semibold text-fg mb-3">Mesure d’audience</h2>
+        <p>
+          Lorsque la mesure d’audience est activée, nous utilisons une mesure respectueuse de la vie privée,
+          fondée uniquement sur des données agrégées. Là où la loi applicable l’exige (notamment le RGPD et
+          les règles ePrivacy), le suivi non essentiel reste désactivé jusqu’à votre consentement. Nous
+          n’utilisons aucun traceur publicitaire et nous ne vendons ni ne partageons de données personnelles.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-[20px] font-semibold text-fg mb-3">Cookies</h2>
+        <p>
+          Nous n’utilisons aucun cookie publicitaire tiers. Les éventuels cookies fonctionnels (par exemple
+          pour mémoriser une préférence de filtre) restent sur votre appareil et ne nous sont pas transmis.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-[20px] font-semibold text-fg mb-3">Vos droits</h2>
+        <p>
+          Selon votre juridiction, vous pouvez disposer de droits d’accès, de rectification ou d’effacement
+          de vos données personnelles. Comme nous ne détenons essentiellement aucune donnée personnelle au-delà
+          des journaux de serveur temporaires, la plupart des demandes peuvent recevoir une réponse immédiate.
+          Contact :
+          <a href="mailto:editor@gta6porttracker.app" class="text-info hover:text-accent"> editor@gta6porttracker.app</a>.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-[20px] font-semibold text-fg mb-3">Modifications</h2>
+        <p>Les modifications substantielles de cette politique sont signalées sur cette page avec une date mise à jour.</p>
+      </section>
+    </div>
+  </div>
+</Base>

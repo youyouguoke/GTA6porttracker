@@ -46,11 +46,11 @@ export const ROUTE_LOCALES: Record<string, Locale[]> = {
   "/sources/": ["es", "ru", "zh", "de", "fr"],
   "/corrections/": ["es", "ru", "zh", "de", "fr"],
   "/updates/": ["es", "ru", "zh", "de", "fr"],
-  "/port-progress/": ["es", "ru", "zh", "de"],
-  "/remote-play/": ["es", "ru", "zh", "de"],
-  "/safety/fake-downloads/": ["es", "ru", "zh", "de"],
-  "/about/": ["es", "ru", "zh", "de"],
-  "/privacy/": ["es", "ru", "zh", "de"],
+  "/port-progress/": ["es", "ru", "zh", "de", "fr"],
+  "/remote-play/": ["es", "ru", "zh", "de", "fr"],
+  "/safety/fake-downloads/": ["es", "ru", "zh", "de", "fr"],
+  "/about/": ["es", "ru", "zh", "de", "fr"],
+  "/privacy/": ["es", "ru", "zh", "de", "fr"],
 };
 
 export function localeUrl(enPath: string, locale: Locale): string {
