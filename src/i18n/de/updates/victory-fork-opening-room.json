@@ -1,0 +1,8 @@
+{
+  "title": "victory-fork korrigiert sein Opening-Room-Benchmark auf 7–8 FPS",
+  "summary": "hyphennn zog eine frühere Angabe von etwa 2–5 FPS für den Opening Room zurück. Die korrigierten Testnotizen melden rund 7–8 FPS auf einem Windows-11-PC mit einer RTX 4070, mit gerenderten Wänden, Charakteren und Lampen. Die Stabilität jenseits des Anfangsbereichs ist weiterhin ungetestet. Wir erfassen die korrigierte Zahl, nicht die zurückgezogene.",
+  "seo": {
+    "title": "victory-fork Opening Room mit 2–5 FPS — GTA VI PC Update",
+    "description": "Opening-Room-Rendering auf RTX 4070 mit 2–5 FPS; Prolog mit Raytracing-Beleuchtung bei ~3 FPS in Streams."
+  }
+}

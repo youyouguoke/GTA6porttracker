@@ -1,0 +1,8 @@
+{
+  "title": "Belobugs AMD-Build zeigt Fast-Konsolen-Grafik mit ~8 FPS",
+  "summary": "Der ursprüngliche Tracker hat Belobugs Fork VIctory-Belobug-AMD auf einer RX 9070 XT untersucht: eine offene Welt, die dem Retail-Spiel sehr nahekommt — beleuchtet, texturiert, mit Menschen, Fahrzeugen, Vegetation, Wasser und Himmel — bei etwa 8 FPS. Der Besitzer meldet, dass Raytracing nun auf AMD funktioniert. Das Prüfen einer Aufzeichnung ist keine unabhängige Reproduktion: Kein Dritter hat diesen Build erneut ausgeführt, daher wird das Projekt als E3 (Community Reported) eingestuft.",
+  "seo": {
+    "title": "Belobug AMD-Build mit ~8 FPS verifiziert — GTA VI PC Update",
+    "description": "Tracker-verifizierter Belobug-VIctory-Fork auf RX 9070 XT: Fast-Konsolen-Open-World mit ~8 FPS, Raytracing-Behauptungen und Grenzen."
+  }
+}

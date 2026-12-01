@@ -1,0 +1,8 @@
+{
+  "short_description": "Marvis' Rust-Kompatibilitätsschicht, die die Xbox-Series-Build von GTA VI nativ unter Windows ausführt.",
+  "description": "VIctory ist eine in Rust geschriebene Kompatibilitätsschicht von Entwickler Marvis, die darauf ausgelegt ist, die Xbox-Series-ausführbare Datei von GTA VI nativ auf dem PC auszuführen. Am 23. November streamte der Entwickler live, wie das Spiel seine Menüs mit etwa 15 FPS erreichte. Ein Entwicklerstatus vom 24. November berichtete, dass das Intro der ersten Mission auf einem Windows-11-PC mit einer AMD RX 6700 XT gerendert wurde: Menüs liefen mit 30 FPS, das Eröffnungs-Cinematic zeichnete Straßen, Fahrzeuge und Charaktere mit ungefähr ein bis zwei Sekunden pro Frame, und das Laden der Welt dauerte etwa 50 Sekunden, mit unbeleuchteten Oberflächen sowie fehlender oder verzerrter Geometrie. Der Entwickler meldet, dass steuerbares Gameplay inzwischen erreichbar ist, obwohl die Build instabil bleibt und die README weiterhin feststellt, dass sie nicht spielbar ist, mit etwa 1 FPS in der Welt. Auf einem einzigen Rechner getestet; noch nicht von unabhängigen Testern reproduziert.",
+  "seo": {
+    "title": "VIctory — GTA VI PC-Port: Projektstatus & Belege",
+    "description": "VIctory (Marvisak), Kompatibilitätsschicht: aktuelle Stage, Belegniveau, Testergebnisse auf einer RX 6700 XT, Entwicklungsverlauf und Quellen. Unabhängig getrackt."
+  }
+}

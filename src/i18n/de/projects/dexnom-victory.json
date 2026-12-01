@@ -1,0 +1,8 @@
+{
+  "short_description": "DexNoms VIctory-Fork, der In-World-Gameplay mit etwa 3 FPS erreicht.",
+  "description": "DexNoms VIctory-Fork ist einer der Community-Versuche mit einer Kompatibilitätsschicht, die die ausführbare Datei von GTA VI ingame zum Laufen bringt. Der ursprüngliche Tracker verzeichnet, dass er Menüs, die Welt und grundlegende spielbare Bewegung mit etwa 3 FPS erreicht, mit begrenztem Story-Fortschritt. Die öffentliche Verifizierung ist im Vergleich zu den führenden Builds dünn; der gemeldete Stand gilt als von der Community gemeldet, bis unabhängige Tester ihn reproduzieren.",
+  "seo": {
+    "title": "DexNom/VIctory — Status des Forks für GTA VI bei ~3 FPS",
+    "description": "DexNoms VIctory-Fork: In-World-Gameplay mit ~3 FPS gemeldet. Stage, Belegniveau und Quellen."
+  }
+}

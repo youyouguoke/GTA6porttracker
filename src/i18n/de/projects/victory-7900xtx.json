@@ -1,0 +1,8 @@
+{
+  "short_description": "AvatarManzs geschwindigkeitsoptimierter VIctory-Fork: 11–17 FPS zu Fuß im Freien auf einer RX 7900 XTX.",
+  "description": "AvatarManzs VIctory-7900XTX-Fork konsolidiert Arbeit aus victory-fork, DexNom und Belobug auf VIctory und fügt eigene Geschwindigkeitsoptimierungen hinzu – die Draw Calls des Spiels werden über acht Threads übersetzt. Auf einer AMD Radeon RX 7900 XTX läuft er im Freien zu Fuß mit etwa 11–17 FPS, während hektische Verfolgungsjagden auf der Straße auf 6–10 FPS mit gelegentlichen langen Frames einbrechen. Ein Reddit-Clip mit dem Titel „Actually playable“ dokumentiert die Build. Verbleibende Probleme sind flackernde Bäume, Pflanzen und entfernte Gebäude im Freien sowie dunkle Innenräume.",
+  "seo": {
+    "title": "VIctory-7900XTX (AvatarManz) — GTA VI mit 11–17 FPS auf RX 7900 XTX",
+    "description": "AvatarManzs geschwindigkeitsoptimierter VIctory-Fork auf einer RX 7900 XTX: 11–17 FPS zu Fuß, 6–10 bei Verfolgungsjagden. Testumgebung und Belege."
+  }
+}

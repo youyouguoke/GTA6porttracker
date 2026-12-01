@@ -1,0 +1,8 @@
+{
+  "short_description": "Wine-artige Kompatibilitätsschicht, die Xbox-Spielcode nativ ausführt; GTA VI erreicht auf dem Main-Branch seine Menüs.",
+  "description": "XCL ist eine Wine-artige Kompatibilitätsschicht, die Spielcode nativ ausführt, statt ihn zu rekompilieren. Auf ihrem Main-Branch kommt GTA VI bei mehreren Testern über seine Menüs in die Welt, aber der Bildschirm bleibt bei einem Lade-Spinner stehen, und ein GPU-Watchdog beendet jeden Lauf nach 3 bis 14 Minuten, sowohl auf AMD- als auch auf NVIDIA-Hardware. Ein Testerbericht vom 24. November (Issue #646) beschreibt einen Windows-10-Lauf auf einer RTX 3060, der die Sprachauswahl mit rund 30 FPS erreichte, bevor das Laden der Welt steckenblieb und abstürzte. Ein nicht gemergter NVIDIA-Branch erreicht angeblich die Welt mit etwa 5 FPS, wobei Teile des Bildes fehlen. Das Projekt bleibt für durchgehendes Gameplay unverifiziert.",
+  "seo": {
+    "title": "XCL — GTA VI PC-Port: Fortschritt, Testerberichte & Status",
+    "description": "XCL-Kompatibilitätsschicht: Menü-Meilenstein von GTA VI mit ~30 FPS, Watchdog-Abstürze beim Laden der Welt, Testerberichte und Belegquellen."
+  }
+}

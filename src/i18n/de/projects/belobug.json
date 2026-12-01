@@ -1,0 +1,8 @@
+{
+  "short_description": "Für AMD optimierter VIctory-Fork, der eine fast wie die Konsolenversion aussehende offene Welt mit etwa 8 FPS auf einer RX 9070 XT rendert.",
+  "description": "Belobugs VIctory-Fork zielt auf AMD Radeon ab und ist laut dem Review des ursprünglichen Trackers vom 25. November visuell am weitesten fortgeschritten: Die offene Welt sieht fast wie im Retail-Spiel aus – beleuchtet, mit Texturen, Menschen, Fahrzeugen, Vegetation, Wasser und Himmel. Der Tracker beobachtete eine fast konsolennahe offene Welt und Missions-Gameplay mit etwa 8 FPS auf einer AMD Radeon RX 9070 XT mit 16 GB, Ryzen 7 9800X3D, 64 GB RAM, Windows 11. Der Besitzer meldet inzwischen Raytracing, das auf AMD funktioniert, obwohl die README den Raytracing-Pfad noch als fehlgeschlagen beschreibt. Die README meldet 5–7 FPS (weniger beim Fahren) und nennt die Build „not playable yet“. Die Build benötigt etwa 22 GB RAM und mehr als 16 GB VRAM; auf NVIDIA- oder Intel-Hardware wurde noch nichts getestet.",
+  "seo": {
+    "title": "Belobug VIctory-Belobug-AMD — GTA VI auf RX 9070 XT mit 8 FPS",
+    "description": "Belobugs AMD-VIctory-Fork: fast konsolennahe offene Welt mit ~8 FPS auf einer RX 9070 XT, Raytracing-Angaben, Hardwareanforderungen und Belege."
+  }
+}

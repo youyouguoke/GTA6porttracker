@@ -1,0 +1,8 @@
+{
+  "short_description": "hyphennns VIctory-Fork mit eigenem Rendering; eröffnende Räume mit korrigierten ~7–8 FPS auf einer RTX 4070.",
+  "description": "victory-fork ist hyphennns Fork von VIctory (früher bekannt als victory-gta6), der seine eigenen Rendering- und Geschwindigkeitsfixes enthält. In seinen Rumble-Streams läuft das Prolog-Intro mit Raytracing-Beleuchtung, detaillierten Texturen und Haaren mit etwa 3 FPS. Ein Bericht vom 25. November beschrieb, dass der eröffnende Raum mit etwa 2–5 FPS auf einem Windows-11-PC mit einer RTX 4070 gerendert wird, mit sichtbaren Wänden, Charakteren und Lampen. Die README misst 8–10 FPS in den ersten Räumen mit optionalen Schaltern, hat aber mit den Streams nicht Schritt gehalten – dort steht noch, dass Schatten schwarz sind und Raytracing-Beleuchtung deaktiviert ist.",
+  "seo": {
+    "title": "victory-fork (hyphennn) — GTA VI Prolog mit Raytracing bei 3 FPS",
+    "description": "hyphennns victory-fork: Der Prolog von GTA VI rendert mit Raytracing-Beleuchtung bei ~3 FPS, RTX-4070-Testdaten und Entwicklungsstatus."
+  }
+}

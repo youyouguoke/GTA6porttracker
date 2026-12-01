@@ -1,0 +1,8 @@
+{
+  "short_description": "Private VIctory/XCL-basierte Build: Charakterbewegung und NPC-Interaktion von der Community gemeldet, aber öffentlich nicht reproduzierbar.",
+  "description": "CGBJ ist eine private Build, die Arbeit aus VIctory und XCL kombiniert. Am 24. November berichtete der ursprüngliche Tracker aus einer privaten Testsitzung: Ein Charakter konnte sich bewegen, mit NPCs interagieren und das Ingame-Menü aufrufen. Der Besitzer bewertet den Story-Fortschritt mit 80 %, das Rendering mit 0.85 und die Stabilität mit 0.85 und meldet im Schnitt 20 FPS auf einer NVIDIA-Karte mit 10 GB RAM und 16 GB VRAM. Ein öffentlicher Clip zeigt eine unbeleuchtete Szene aus einem separaten Lauf. Da der Code privat ist, kann niemand außerhalb der Gruppe ihn testen oder reproduzieren – der Bewegungslauf hatte einen schwarzen Bildschirm, und der öffentliche Clip benennt seine Build nicht. Das Gameplay hält keine 30 FPS durchgehend.",
+  "seo": {
+    "title": "CGBJ — Private Build für GTA VI mit gemeldeter Charakterbewegung",
+    "description": "CGBJ, private VIctory/XCL-Build: gemeldete Charakterbewegung und NPC-Interaktion mit ~20 FPS, Beweisgrenzen und was weiterhin unverifiziert bleibt."
+  }
+}

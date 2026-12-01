@@ -1,0 +1,239 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import ProjectCard from "../../../components/ProjectCard.astro";
+import Donut from "../../../components/Donut.astro";
+import AreaChart from "../../../components/AreaChart.astro";
+import { projects, updates, STAGES, EVIDENCE, stageDistribution, evidenceDistribution } from "../../../lib/data";
+import { localizedProjects } from "../../../lib/i18n";
+import { getUi } from "../../../i18n";
+import { localizedPath } from "../../../i18n/routes";
+
+const ui = getUi("de");
+const projectsDe = localizedProjects("de");
+
+const stageDist = stageDistribution().map((s) => {
+  const code = s.label.split(" ")[0];
+  return { ...s, label: `${code} ${ui.stages[code]?.name ?? s.label}` };
+});
+const evidenceDist = evidenceDistribution().map((e) => {
+  const code = e.label.split(" ")[0];
+  return { ...e, label: `${code} ${ui.evidence[code]?.name ?? e.label}` };
+});
+
+// Development activity: split by event type, pre-rendered per time range.
+// Sources: updates (public test reports) + stage_history (verified stage changes).
+// Repository commits are intentionally excluded — they are not verified progress.
+const activityRanges = (() => {
+  const events = [
+    ...updates.map((u) => ({ date: u.published_at, type: "report" as const })),
+    ...projects.flatMap((p) => p.stage_history.map((h) => ({ date: h.date, type: "stage" as const }))),
+  ];
+  const last = Math.max(...events.map((e) => new Date(e.date + "T00:00:00Z").getTime()));
+  return [7, 30, 90].map((span) => {
+    const buckets = span <= 7 ? 7 : span <= 30 ? 15 : 15;
+    const stepMs = (span * 86400000) / buckets;
+    const start = last - span * 86400000;
+    const mk = (type: "report" | "stage") => {
+      const counts = new Array(buckets).fill(0);
+      events.filter((e) => e.type === type).forEach((e) => {
+        const t = new Date(e.date + "T00:00:00Z").getTime();
+        if (t >= start) {
+          const idx = Math.min(buckets - 1, Math.floor((t - start) / stepMs));
+          counts[idx] += 1;
+        }
+      });
+      return counts.map((value, i) => {
+        const bd = new Date(start + i * stepMs);
+        return { label: `${bd.toLocaleString("de-DE", { month: "short", timeZone: "UTC" })} ${bd.getUTCDate()}`, value };
+      });
+    };
+    return { span, reports: mk("report"), stages: mk("stage") };
+  });
+})();
+
+/** Card art per project slug — one image per project, never cycled.
+ *  Projects without an entry render no banner until artwork is provided. */
+const cardArt: Record<string, string> = {
+  "americas-recomp": "/images/project-card-1.jpg",
+  belobug: "/images/memory-virtualization-pipeline.jpg",
+  cgbj: "/images/syscall-interception-matrix.jpg",
+  "dexnom-victory": "/images/bvh-ray-tracing-structure.jpg",
+  leonida: "/images/leonida-runtime-engine-wireframe-mesh.jpg",
+  tuxbox: "/images/project-vice-layer-microkernel-emblem.jpg",
+  victory: "/images/project-card-victory.jpg",
+  "victory-7900xtx": "/images/project-card-victory-7900xtx.jpg",
+  "victory-fork": "/images/project-card-victory-fork.jpg",
+  vitoriabr: "/images/project-card-vitoriabr.jpg",
+  xcl: "/images/project-card-xcl.jpg",
+  ztrx: "/images/project-card-ztrx.jpg",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "GTA-VI-PC-Port-Projekte",
+  url: "https://gta6porttracker.app/de/projects/",
+};
+---
+
+<Base
+  title="GTA-VI-PC-Port-Projekte — Alle erfassten Kompatibilitätsbemühungen"
+  description="Alle erfassten GTA-VI-PC-Port-Projekte: VIctory, XCL, ztrx, Belobug, Leonida und mehr. Phase, Belegstufe und Aktualisierungsverlauf für jedes Projekt, mit Quellen."
+  jsonLd={jsonLd}
+  lang="de"
+>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "de"), label: ui.nav.overview }, { label: ui.nav.projects }]} />
+
+    <!-- Banner -->
+    <div class="relative rounded-xl overflow-hidden border border-border mb-8">
+      <img
+        src="/images/projects-hero.jpg"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover opacity-45"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/75 to-canvas/40"></div>
+      <div class="relative px-5 sm:px-8 py-8 sm:py-10">
+        <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+          GTA-VI-PC-Port-Projekte
+        </h1>
+        <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
+          Community-Projekte, die an der Kompatibilität mit GTA VI arbeiten. Phasen sind verifizierte Fähigkeiten (S0–S5),
+          keine Fertigstellungsprozente. Belegstufen (E1–E5) zeigen, wie sehr du jeder Aussage vertrauen kannst.
+        </p>
+      </div>
+    </div>
+
+    <!-- Charts: real derived data -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
+      <div class="card lg:col-span-2 p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <p class="label-caps">Entwicklungsaktivität</p>
+          <div class="flex gap-1" role="group" aria-label="Zeitbereich des Diagramms">
+            {activityRanges.map((r, i) => (
+              <button
+                data-range-btn={r.span}
+                class:list={["range-btn px-2.5 py-1 rounded text-[11px] font-mono border transition-colors", i === 1 ? "border-accent text-accent" : "border-border text-fg-3 hover:text-fg-2"]}
+              >
+                {r.span}T
+              </button>
+            ))}
+          </div>
+        </div>
+        {activityRanges.map((r, i) => (
+          <div data-range-panel={r.span} class:list={[i === 1 ? "" : "hidden"]}>
+            <AreaChart points={r.reports} pointsB={r.stages} color="#56A8F5" colorB="#E5A93D" legendA="Öffentliche Testberichte" legendB="Erfasste Phasenänderungen" height={190} />
+          </div>
+        ))}
+        <p class="text-[11px] text-fg-3 mt-3 leading-relaxed">
+          Nur quellenbasierte Tracker-Ereignisse — öffentliche Testberichte und erfasste Phasenänderungen.
+          Repository-Commits sind ausgeschlossen: Commits stellen keinen verifizierten technischen Fortschritt dar.
+        </p>
+      </div>
+      <div class="card p-4 sm:p-5 flex flex-col justify-between gap-5">
+        <div>
+          <p class="label-caps mb-3">Verteilung der Belegstufen</p>
+          <Donut segments={evidenceDist} size={120} thickness={15} centerValue={String(projectsDe.length)} centerLabel="PROJEKTE" />
+        </div>
+        <div>
+          <p class="label-caps mb-3">Verteilung der Phasen</p>
+          <Donut segments={stageDist} size={120} thickness={15} centerValue={String(projectsDe.length)} centerLabel="EINGESTUFT" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="mt-6 flex flex-wrap items-center gap-2" id="filters">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Phasenfilter">
+        <button class="chip chip-neutral filter-btn" data-kind="stage" data-value="all">Alle Phasen</button>
+        {Object.entries(STAGES).map(([code, s]) => (
+          <button class="chip chip-neutral filter-btn" data-kind="stage" data-value={code}>{code} {ui.stages[code]?.name ?? s.name}</button>
+        ))}
+      </div>
+      <div class="flex flex-wrap gap-1.5 mt-2 w-full" role="group" aria-label="Belegstufenfilter">
+        <button class="chip chip-neutral filter-btn" data-kind="evidence" data-value="all">Alle Belegstufen</button>
+        {Object.entries(EVIDENCE).map(([code, e]) => (
+          <button class="chip chip-neutral filter-btn" data-kind="evidence" data-value={code}>{code} {ui.evidence[code]?.name ?? e.name}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="project-grid">
+      {projectsDe.map((p) => (
+        <div data-stage={p.current_stage} data-evidence={p.evidence_level}>
+          <ProjectCard project={p} image={cardArt[p.slug]} lang="de" />
+        </div>
+      ))}
+    </div>
+    <p id="no-results" class="hidden text-sm text-fg-3 mt-6">Kein Projekt entspricht den gewählten Filtern.</p>
+
+    <div class="card mt-10 p-5">
+      <p class="label-caps mb-2">So liest du dieses Verzeichnis</p>
+      <p class="text-[13px] text-fg-2 leading-relaxed">
+        Die Phase eines Projekts spiegelt seine beste <em>verifizierte</em> Fähigkeit mit verlinkter Quelle wider. Ein privates
+        Build, das sich nicht reproduzieren lässt, wird niedriger eingestuft als ein öffentliches — auch wenn seine
+        Behauptungen größer sind. Wir veröffentlichen keine Fertigstellungsprozente: Niemand kann sie derzeit ehrlich messen.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Range toggle for the development activity chart
+    document.querySelectorAll("[data-range-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const span = btn.getAttribute("data-range-btn");
+        document.querySelectorAll("[data-range-panel]").forEach((p) => {
+          p.classList.toggle("hidden", p.getAttribute("data-range-panel") !== span);
+        });
+        document.querySelectorAll("[data-range-btn]").forEach((b) => {
+          const on = b.getAttribute("data-range-btn") === span;
+          b.classList.toggle("border-accent", on);
+          b.classList.toggle("text-accent", on);
+          b.classList.toggle("border-border", !on);
+          b.classList.toggle("text-fg-3", !on);
+        });
+      });
+    });
+
+    const state: Record<string, string> = { stage: "all", evidence: "all" };
+    const params = new URLSearchParams(location.search);
+    if (params.get("stage")) state.stage = params.get("stage")!;
+    if (params.get("evidence")) state.evidence = params.get("evidence")!;
+
+    function apply() {
+      const cards = document.querySelectorAll("#project-grid > div");
+      let visible = 0;
+      cards.forEach((c) => {
+        const el = c as HTMLElement;
+        const ok =
+          (state.stage === "all" || el.dataset.stage === state.stage) &&
+          (state.evidence === "all" || el.dataset.evidence === state.evidence);
+        el.style.display = ok ? "" : "none";
+        if (ok) visible++;
+      });
+      document.getElementById("no-results")?.classList.toggle("hidden", visible > 0);
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        const el = b as HTMLElement;
+        const on = state[el.dataset.kind!] === el.dataset.value;
+        el.classList.toggle("chip-s", on);
+        el.classList.toggle("chip-neutral", !on);
+      });
+      const p = new URLSearchParams();
+      if (state.stage !== "all") p.set("stage", state.stage);
+      if (state.evidence !== "all") p.set("evidence", state.evidence);
+      history.replaceState(null, "", location.pathname + (p.size ? "?" + p : ""));
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        const el = b as HTMLElement;
+        state[el.dataset.kind!] = el.dataset.value!;
+        apply();
+      }),
+    );
+    apply();
+  </script>
+</Base>

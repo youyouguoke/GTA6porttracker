@@ -1,0 +1,8 @@
+{
+  "title": "XCL-Tester erreichen den Sprachbildschirm mit ~30 FPS; Welt-Load stürzt ab",
+  "summary": "Ein Windows-10-Tester mit einer RTX 3060 erreichte unter XCL den Sprachauswahlbildschirm von GTA VI mit rund 30 FPS (Issue #646). Das Laden der Welt blieb hängen und der Prozess stürzte ab. Ein GPU-Watchdog beendet Läufe nach 3–14 Minuten auf AMD und NVIDIA.",
+  "seo": {
+    "title": "XCL Sprachbildschirm mit ~30 FPS — GTA VI PC Update",
+    "description": "XCL-Tester erreichen GTA VIs Sprachbildschirm mit ~30 FPS auf RTX 3060; Welt-Load stürzt ab. Issue #646."
+  }
+}

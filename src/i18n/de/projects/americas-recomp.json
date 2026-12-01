@@ -1,0 +1,8 @@
+{
+  "short_description": "Auf AnyPS5 basierender Fork, der die PS5-Shader-Rekompilierung auf der Xbox-Build testete. Repository seit dem 23. November offline; kein Frame wurde gerendert.",
+  "description": "americas-recomp war ein Fork von AnyPS5, der testete, ob der RDNA2-Shader-Recompiler des PS5-Portierungs-Tools die Xbox-Build von GTA VI bewältigen kann. Es folgte einem anderen technischen Weg als die Kompatibilitätsschicht-Projekte: Relinker plus Shader-Rekompilierung. Das Repository ging am 23. November offline – es antwortet mit einem 404, während der Account des Besitzers weiterhin aktiv ist, und es wurde kein DMCA-Hinweis veröffentlicht, der es nennt. Es wurde nie ein Frame gerendert; Vertex-Layout, Blend- und Deskriptor-Zustände wurden aus der ausführbaren Datei abgeleitet. Wir leiten keinen rechtlichen Grund für das Verschwinden des Repositorys ab.",
+  "seo": {
+    "title": "americas-recomp — Rekompilierungsversuch für GTA VI auf Basis von AnyPS5",
+    "description": "americas-recomp: PS5-Shader-Recompiler-Ansatz für GTA VI auf dem PC. Repository offline, kein Frame gerendert, Status unbekannt."
+  }
+}

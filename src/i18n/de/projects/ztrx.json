@@ -1,0 +1,8 @@
+{
+  "short_description": "ZETTROXs NVIDIA-fokussierter Build aus VIctory und victory-fork; erster verifizierter In-Mission-Kill auf dem PC.",
+  "description": "ztrx ist ZETTROXs Build, der VIctory und hyphennns victory-fork kombiniert und für NVIDIA-Karten optimiert ist. Die Testnotizen des Entwicklers verzeichnen eine einzige Sitzung von mehr als 90 Minuten ohne Absturz auf einem Windows-11-PC mit einer RTX 3050, vom Prolog mit Lucia bis zu Jasons erster Mission „Gone Fishing“. Der ursprüngliche Tracker verifizierte den ersten Kill mit einer Waffe in GTA VI auf dem PC anhand eines Clips, der dieser Build zugeschrieben wird. Die In-World-Performance liegt bei 1–3 FPS, und das Rendering ist noch schwach: Alles im Schatten ist schwarz, und helle Szenen sind überbelichtet. Der Code wurde am 25. November veröffentlicht; die unabhängige Reproduktion auf anderen Setups steht noch aus.",
+  "seo": {
+    "title": "ztrx — GTA VI: Erster verifizierter Missions-Kill auf dem PC & Testdaten",
+    "description": "ztrx (ZETTROX), Build: erster verifizierter In-Mission-Kill in GTA VI auf dem PC, 90-minütige absturzfreie Sitzung auf einer RTX 3050, 1–3 FPS In-World. Belege und Quellen."
+  }
+}
