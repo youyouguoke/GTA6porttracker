@@ -53,3 +53,13 @@ Fields used for grouping/filtering (e.g. faq `category`, updates `category`) are
 - Dates: fmtDateLong(x, "zh-CN") → 2026年11月26日; partial dates stay as-is.
 - No plural inflection: "N 条记录/个项目" — no helper needed.
 - Grouping keys (faq category etc.) stay EN verbatim.
+
+## German (de) additions
+- Register: du (lowercase), gaming-tech tone — not Sie.
+- Never translate: project names, GPU/CPU models, GTA VI/GTA 6, Rockstar Games, Take-Two, GitHub, DMCA, Proton, Steam Deck, PS5, Xbox.
+- E-grade names: E1 Bestätigt, E2 Vom Entwickler gemeldet, E3 Von der Community gemeldet, E4 Nicht verifiziert, E5 Umstritten — never upgrade.
+- Stage names: S0 Startet nicht, S1 Startfähig, S2 Bildausgabe, S3 Interaktiv, S4 Bewegung im Spiel, S5 Dauersession.
+- Dates: fmtDateLong(x, "de-DE") → 26. November 2026.
+- Quotes: German „…" allowed in prose; inside JS/TS double-quoted strings make sure the closing quote is the typographic “ not ASCII " (breaks the string — build error at line end).
+- Plurals: two-way (1 Eintrag / N Einträge) — simple ternary fine.
+- Grouping keys (faq category etc.) stay EN verbatim.

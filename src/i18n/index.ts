@@ -4,8 +4,9 @@ import { en } from "./en";
 import { es } from "./es";
 import { ru } from "./ru";
 import { zh } from "./zh";
+import { de } from "./de";
 
-const DICTS: Record<Locale, UiDict> = { en, es, ru, zh };
+const DICTS: Record<Locale, UiDict> = { en, es, ru, zh, de };
 
 export function getUi(locale: Locale): UiDict {
   return DICTS[locale] ?? en;
