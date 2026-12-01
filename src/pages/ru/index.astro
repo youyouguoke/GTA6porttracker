@@ -1,0 +1,439 @@
+---
+import Base from "../../layouts/Base.astro";
+import Chips from "../../components/Chips.astro";
+import Donut from "../../components/Donut.astro";
+import AreaChart from "../../components/AreaChart.astro";
+import RangeBars from "../../components/RangeBars.astro";
+import {
+  benchmarks,
+  trackerStats, projectById, gpuById, fmtDateLong,
+  stageDistribution, evidenceDistribution, activityTimeline, gpuFpsRows,
+} from "../../lib/data";
+import { localizedProjects, localizedGpus, localizedUpdates, localizedFaqs, localizedReleaseStatus } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const releaseStatus = localizedReleaseStatus("ru");
+
+const ui = getUi("ru");
+const stats = trackerStats();
+const officialStatusLabel: Record<string, string> = {
+  not_announced: "Не анонсировано",
+  announced: "Официально анонсировано",
+  released: "Вышло",
+  unknown: "Неизвестно",
+};
+
+const projects = localizedProjects("ru");
+const gpus = localizedGpus("ru");
+const updates = localizedUpdates("ru");
+const faqs = localizedFaqs("ru");
+
+const recentProjects = [...projects]
+  .sort((a, b) => (b.updated_at ?? "").localeCompare(a.updated_at ?? ""))
+  .slice(0, 6);
+const recentUpdates = updates.slice(0, 5);
+const previewBenchmarks = benchmarks
+  .filter((b) => b.reviewed && b.average_fps !== null)
+  .slice(0, 5);
+const previewFaqs = faqs.slice(0, 4);
+
+// Chart helpers return EN labels from the data layer; swap in localized stage/evidence names, keep values/colors.
+const stageDist = stageDistribution().map((s) => {
+  const code = s.label.split(" ")[0];
+  return { ...s, label: `${code} ${ui.stages[code]?.name ?? s.label}` };
+});
+const evidenceDist = evidenceDistribution().map((s) => {
+  const code = s.label.split(" ")[0];
+  return { ...s, label: `${code} ${ui.evidence[code]?.name ?? s.label}` };
+});
+const activity = activityTimeline();
+const fpsRows = gpuFpsRows().map((r) => ({
+  ...r,
+  href: r.href ? localizedPath(r.href, "ru") : undefined,
+}));
+
+const featured = ["victory", "ztrx", "belobug"]
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter(Boolean) as typeof projects;
+const featuredArt: Record<string, string> = {
+  victory: "/images/vulkan-shader-pipeline-translation.jpg",
+  ztrx: "/images/bvh-ray-tracing-structure.jpg",
+  belobug: "/images/syscall-interception-matrix.jpg",
+};
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "GTA VI PC Port Tracker",
+    url: "https://gta6porttracker.app/",
+    description:
+      "Независимая база данных, отслеживающая проекты порта GTA VI на ПК, прогресс разработки и производительность на оборудовании.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "GTA VI PC Port Tracker",
+    url: "https://gta6porttracker.app/",
+    description:
+      "Независимая база данных с подтверждёнными источниками: комьюнити-проекты порта GTA VI на ПК, этапы совместимости и записи производительности по GPU.",
+    knowsAbout: [
+      "Проекты порта GTA VI на ПК",
+      "Слои совместимости GTA VI",
+      "Производительность GPU в GTA VI",
+      "Статус выхода GTA VI на ПК",
+    ],
+  },
+];
+---
+
+<Base
+  title="GTA 6 на ПК? Трекер портов, статус и FPS по GPU"
+  lang="ru"
+  ogImage="/images/gta-vi-coastal-city-skyline-backdrop.jpg"
+  description="Отслеживайте комьюнити-проекты порта GTA VI на ПК, прогресс совместимости и производительность GPU. Независимые данные с источником для каждого утверждения. Без загрузок, без утечек."
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="relative border-b border-border overflow-hidden">
+    <img
+      src="/images/gta-vi-coastal-city-skyline-backdrop.jpg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover opacity-40"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-canvas/70 via-canvas/80 to-canvas"></div>
+    <div class="relative max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <p class="label-caps mb-3">Независимое отслеживание · {ui.common.updated} {fmtDateLong(releaseStatus.last_checked_at, "ru-RU")}</p>
+      <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+        GTA 6 PC Port Tracker
+      </h1>
+      <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
+        Отслеживайте комьюнити-проекты порта на ПК, прогресс совместимости и производительность GPU.
+        Каждое утверждение классифицировано по уровню достоверности и привязано к источнику.
+      </p>
+      <!-- Direct answer — written to be quotable by AI assistants and featured snippets -->
+      <div class="mt-5 max-w-2xl card p-4 border-l-2 border-l-accent">
+        <p class="text-[15px] text-fg leading-relaxed">
+          <span class="font-semibold">GTA 6 на ПК? Нет.</span> По состоянию на{" "}
+          {new Date(releaseStatus.last_checked_at).toLocaleString("ru", { month: "long", year: "numeric", timeZone: "UTC" })},
+          GTA VI работает только на PS5 и Xbox Series X|S. Rockstar не анонсировала версию для ПК и
+          не назвала дату выхода. Комьюнити-проекты могут запускать консольную сборку на ПК со скоростью
+          1–17 FPS: это прогресс, а не играбельная игра.
+        </p>
+      </div>
+      <div class="mt-6 max-w-xl">
+        <input
+          id="site-search"
+          type="search"
+          class="input-dark"
+          placeholder="Поиск проектов, GPU или новостей..."
+          autocomplete="off"
+          aria-label="Поиск проектов, GPU или новостей"
+        />
+        <div id="search-results" class="hidden card mt-2 overflow-hidden" role="listbox"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-10">
+    <!-- Official Release Status -->
+    <section aria-labelledby="official-status">
+      <div class="card">
+        <div class="card-header">Официальный статус выхода на ПК</div>
+        <div class="p-4 sm:p-6">
+          <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <div>
+              <p class="label-caps mb-1">Официальный выход на ПК</p>
+              <p class="text-[26px] sm:text-[30px] font-semibold text-warn leading-tight">
+                {officialStatusLabel[releaseStatus.status]}
+              </p>
+            </div>
+            <div>
+              <p class="label-caps mb-1">Платформы запуска (подтверждено)</p>
+              <p class="text-[15px] text-fg font-medium">PS5 · Xbox Series X|S — 19 ноября 2026 г.</p>
+            </div>
+            <div>
+              <p class="label-caps mb-1">Последняя проверка</p>
+              <p class="text-[13px] text-fg-2 font-mono tnum">{fmtDateLong(releaseStatus.last_checked_at, "ru-RU")}</p>
+            </div>
+          </div>
+          <p class="mt-4 text-[13px] text-fg-2 leading-relaxed max-w-3xl">{releaseStatus.summary}</p>
+          {releaseStatus.rumor && (
+            <p class="mt-3 text-[13px] text-fg-3 leading-relaxed max-w-3xl border-l-2 border-warn pl-3">
+              <span class="text-warn font-medium">Неподтверждённое сообщение:</span> {releaseStatus.rumor.claim} — {releaseStatus.rumor.origin}. Относитесь к этому как к слуху, пока Rockstar не подтвердит.
+            </p>
+          )}
+          <div class="mt-4">
+            <a href={localizedPath("/pc-release-date/", "ru")} class="btn-secondary text-xs">Полный статус выхода и источники →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracker Overview -->
+    <section aria-labelledby="overview">
+      <h2 id="overview" class="label-caps mb-3">Сводка трекера</h2>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card p-4 sm:p-5">
+          <p class="label-caps">Проектов отслеживается</p>
+          <p class="font-mono text-[28px] sm:text-[32px] font-medium text-fg tnum mt-1">{stats.tracked}</p>
+          <p class="text-xs text-fg-3 mt-1">{stats.active} активных · {stats.tracked - stats.active} офлайн/в архиве</p>
+        </div>
+        <div class="card p-4 sm:p-5">
+          <p class="label-caps">Загружаемых проектов</p>
+          <p class="font-mono text-[28px] sm:text-[32px] font-medium text-fg tnum mt-1">{stats.bootable}</p>
+          <p class="text-xs text-fg-3 mt-1">S1 или выше, с привязанными источниками</p>
+        </div>
+        <div class="card p-4 sm:p-5">
+          <p class="label-caps">Движение в игре</p>
+          <p class="font-mono text-[28px] sm:text-[32px] font-medium text-fg tnum mt-1">{stats.inGame}</p>
+          <p class="text-xs text-fg-3 mt-1">S4 — достигнуто движение персонажа</p>
+        </div>
+        <div class="card p-4 sm:p-5">
+          <p class="label-caps">GPU отслеживается</p>
+          <p class="font-mono text-[28px] sm:text-[32px] font-medium text-fg tnum mt-1">{stats.gpuTested}</p>
+          <p class="text-xs text-fg-3 mt-1">{stats.benchCount} записей с источниками · {stats.benchWithFps} с FPS · {stats.benchCount - stats.benchWithFps} без FPS</p>
+        </div>
+      </div>
+
+      <!-- Charts row: real derived data only -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mt-4">
+        <div class="card lg:col-span-2 p-4 sm:p-5">
+          <p class="label-caps mb-1">Активность публичных отчётов</p>
+          <p class="text-[11px] text-fg-3 mb-3">События с источниками по дням (новости + зафиксированные смены этапа)</p>
+          <AreaChart points={activity} color="#56A8F5" height={170} yLabel="СОБЫТИЯ" />
+        </div>
+        <div class="card p-4 sm:p-5">
+          <p class="label-caps mb-3">Распределение по этапам</p>
+          <Donut segments={stageDist} size={130} thickness={16} centerValue={String(stats.tracked)} centerLabel="ПРОЕКТЫ" />
+        </div>
+        <div class="card p-4 sm:p-5">
+          <p class="label-caps mb-3">Распределение по достоверности</p>
+          <Donut segments={evidenceDist} size={130} thickness={16} centerValue={String(stats.tracked)} centerLabel="КЛАССИФИЦИРОВАНО" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section aria-labelledby="featured">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="featured" class="label-caps">Избранные проекты</h2>
+        <a href={localizedPath("/projects/", "ru")} class="text-xs text-info hover:text-accent no-underline hover:no-underline">Все проекты →</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {featured.map((p) => (
+          <a href={localizedPath(`/projects/${p.slug}/`, "ru")} class="card overflow-hidden hover:border-[#384b60] transition-colors no-underline group">
+            <div class="h-32 overflow-hidden border-b border-border-soft">
+              <img
+                src={featuredArt[p.slug]}
+                alt={`Иллюстративный арт для ${p.name} (не скриншот игры)`}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[15px] font-semibold text-fg group-hover:text-accent">{p.name}</span>
+                <Chips stage={p.current_stage} withName={false} lang="ru" />
+              </div>
+              <p class="text-[13px] text-fg-2 leading-relaxed line-clamp-2">{p.short_description}</p>
+              <p class="text-[11px] text-fg-3 mt-2.5 font-mono">Иллюстративный арт · не скриншот игры</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Latest Project Activity -->
+    <section aria-labelledby="activity">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="activity" class="label-caps">Недавняя активность проектов</h2>
+        <a href={localizedPath("/projects/", "ru")} class="text-xs text-info hover:text-accent no-underline hover:no-underline">Все проекты →</a>
+      </div>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[640px]">
+          <thead>
+            <tr>
+              <th>Проект</th>
+              <th>Этап</th>
+              <th>Достоверность</th>
+              <th class="num">Статус</th>
+              <th class="num">{ui.common.updated}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {recentProjects.map((p) => (
+              <tr>
+                <td>
+                  <a href={localizedPath(`/projects/${p.slug}/`, "ru")} class="text-fg font-medium hover:text-accent no-underline hover:no-underline">
+                    {p.name}
+                  </a>
+                </td>
+                <td><Chips stage={p.current_stage} withName={false} lang="ru" /></td>
+                <td><Chips evidence={p.evidence_level} withName={false} lang="ru" /></td>
+                <td class="num text-fg-2">{ui.status[p.status] ?? p.status}</td>
+                <td class="num text-fg-3">{fmtDateLong(p.updated_at, "ru-RU")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GPU Performance Preview -->
+    <section aria-labelledby="gpu-preview">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="gpu-preview" class="label-caps">Производительность GPU — записи с источниками</h2>
+        <a href={localizedPath("/gpu/", "ru")} class="text-xs text-info hover:text-accent no-underline hover:no-underline">База данных GPU →</a>
+      </div>
+      <div class="card p-4 sm:p-5 mb-4">
+        <p class="label-caps mb-1">Сообщаемый FPS по GPU</p>
+        <p class="text-[11px] text-fg-3 mb-4">Отдельные записи с источниками: разные сборки и сценарии, это не сравнимый рейтинг. Полоса — заявленный диапазон; маркер — заявленное/среднее значение.</p>
+        <RangeBars rows={fpsRows} />
+      </div>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[720px]">
+          <thead>
+            <tr>
+              <th>GPU</th>
+              <th>Проект</th>
+              <th>Сценарий теста</th>
+              <th class="num">Сообщаемый FPS</th>
+              <th>Достоверность</th>
+            </tr>
+          </thead>
+          <tbody>
+            {previewBenchmarks.map((b) => {
+              const g = gpuById.get(b.gpu_id);
+              const p = projectById.get(b.project_id);
+              return (
+                <tr>
+                  <td>
+                    <a href={g ? localizedPath(`/gpu/${g.slug}/`, "ru") : undefined} class="text-fg font-medium hover:text-accent no-underline hover:no-underline">
+                      {g?.name}
+                    </a>
+                  </td>
+                  <td>
+                    <a href={p ? localizedPath(`/projects/${p.slug}/`, "ru") : undefined} class="text-fg-2 hover:text-accent no-underline hover:no-underline">
+                      {p?.name}
+                    </a>
+                  </td>
+                  <td class="text-fg-2 text-xs">{b.test_scenario}</td>
+                  <td class="num text-accent font-medium">
+                    {b.average_fps ?? b.fps_reported ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : "—")}
+                  </td>
+                  <td><Chips evidence={b.evidence_level} withName={false} lang="ru" /></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-fg-3 mt-2 leading-relaxed">
+        Результаты получены на разных проектах, сборках и сценариях: это отдельные записи с источниками, а не сравнимый рейтинг. Полные конфигурации смотрите на страницах каждой GPU.
+      </p>
+    </section>
+
+    <!-- Latest Updates -->
+    <section aria-labelledby="latest-updates">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="latest-updates" class="label-caps">Последние новости</h2>
+        <a href={localizedPath("/updates/", "ru")} class="text-xs text-info hover:text-accent no-underline hover:no-underline">Все новости →</a>
+      </div>
+      <div class="space-y-3">
+        {recentUpdates.map((u) => (
+          <article class="card p-4 sm:p-5">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="text-xs text-fg-3 font-mono tnum">{fmtDateLong(u.published_at, "ru-RU")}</span>
+              <Chips evidence={u.evidence_level} withName={false} lang="ru" />
+            </div>
+            <h3 class="text-[15px] font-semibold text-fg leading-snug">{u.title}</h3>
+            <p class="text-[13px] text-fg-2 mt-1.5 leading-relaxed">{u.summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ Preview -->
+    <section aria-labelledby="faq-preview">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="faq-preview" class="label-caps">Частые вопросы</h2>
+        <a href={localizedPath("/faq/", "ru")} class="text-xs text-info hover:text-accent no-underline hover:no-underline">Все вопросы →</a>
+      </div>
+      <div class="card divide-y divide-border-soft">
+        {previewFaqs.map((f) => (
+          <details class="group">
+            <summary class="px-4 sm:px-5 py-4 cursor-pointer text-[14px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+              {f.question}
+              <span class="text-fg-3 group-open:rotate-45 transition-transform text-lg leading-none shrink-0">+</span>
+            </summary>
+            <p class="px-4 sm:px-5 pb-4 text-[13px] text-fg-2 leading-relaxed">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="search-index" set:html={JSON.stringify([
+    ...projects.map((p) => ({ type: "Проект", title: p.name, desc: p.short_description, href: localizedPath(`/projects/${p.slug}/`, "ru") })),
+    ...gpus.map((g) => ({ type: "GPU", title: g.name, desc: `${g.manufacturer} — записи тестов GPU`, href: localizedPath(`/gpu/${g.slug}/`, "ru") })),
+    ...updates.map((u) => ({ type: "Новость", title: u.title, desc: u.summary.slice(0, 90), href: localizedPath("/updates/", "ru") })),
+    ...faqs.map((f) => ({ type: "FAQ", title: f.question, desc: f.answer.slice(0, 90), href: localizedPath("/faq/", "ru") })),
+  ])} />
+  <script>
+    const input = document.getElementById("site-search") as HTMLInputElement;
+    const box = document.getElementById("search-results");
+    const index = JSON.parse(document.getElementById("search-index")?.textContent ?? "[]");
+    let active = -1;
+
+    function render(items: any[]) {
+      if (!box) return;
+      if (!items.length) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      box.classList.remove("hidden");
+      box.innerHTML = items
+        .map(
+          (r, i) => `
+        <a href="${r.href}" role="option" data-i="${i}" class="flex items-center gap-3 px-4 py-3 no-underline hover:no-underline border-b border-border-soft last:border-0 ${i === active ? "bg-elevated" : "hover:bg-elevated"}">
+          <span class="chip chip-neutral shrink-0">${r.type}</span>
+          <span class="min-w-0">
+            <span class="block text-[13px] font-medium text-fg truncate">${r.title}</span>
+            <span class="block text-xs text-fg-3 truncate">${r.desc}</span>
+          </span>
+        </a>`,
+        )
+        .join("");
+    }
+
+    function query() {
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 2) return render([]);
+      render(
+        index
+          .filter((r: any) => (r.title + " " + r.desc).toLowerCase().includes(q))
+          .slice(0, 8),
+      );
+      active = -1;
+    }
+
+    input?.addEventListener("input", query);
+    input?.addEventListener("keydown", (e) => {
+      const opts = box?.querySelectorAll("[role=option]") ?? [];
+      if (e.key === "ArrowDown") { e.preventDefault(); active = Math.min(active + 1, opts.length - 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); active = Math.max(active - 1, -1); }
+      else if (e.key === "Enter" && active >= 0) { (opts[active] as HTMLAnchorElement)?.click(); return; }
+      else if (e.key === "Escape") { render([]); return; }
+      else return;
+      opts.forEach((o, i) => o.classList.toggle("bg-elevated", i === active));
+    });
+    document.addEventListener("click", (e) => {
+      if (!box?.contains(e.target as Node) && e.target !== input) render([]);
+    });
+  </script>
+</Base>
