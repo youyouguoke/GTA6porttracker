@@ -1,0 +1,123 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Chips from "../../components/Chips.astro";
+import { benchmarks, fmtDateLong } from "../../lib/data";
+import { localizedProjects, localizedGpus } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("de");
+
+const projectByIdDe = new Map(localizedProjects("de").map((p) => [p.id, p]));
+const gpuByIdDe = new Map(localizedGpus("de").map((g) => [g.id, g]));
+
+const envRows = benchmarks
+  .filter((b) => b.cpu || b.ram_gb || b.operating_system)
+  .sort((a, b) => (b.tested_at ?? "").localeCompare(a.tested_at ?? ""));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "GTA 6 Systemanforderungen für PC",
+  url: "https://gta6porttracker.app/de/system-requirements/",
+};
+---
+
+<Base
+  title="GTA 6 Systemanforderungen (PC) — Offizieller Status & Testumgebungen der Community"
+  description="GTA 6 Systemanforderungen für PC: Rockstar hat keine veröffentlicht. Was es heute gibt: der offizielle Status und die echten Hardware-Umgebungen, in denen Community-Port-Projekte getestet haben."
+  jsonLd={jsonLd}
+  ogImage="/images/gpu-workbench.jpg"
+  lang="de"
+>
+  <div class="max-w-[900px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "de"), label: ui.nav.overview }, { label: ui.footer.systemRequirements }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      GTA 6 Systemanforderungen (PC)
+    </h1>
+
+    <div class="card mt-6 p-5 border-l-2 border-l-info">
+      <p class="label-caps mb-2">Offizieller Status</p>
+      <p class="text-[15px] text-fg leading-relaxed">
+        <span class="font-semibold">Unbekannt.</span> Rockstar Games hat keine PC-Version von GTA VI
+        angekündigt, und offizielle PC-Systemanforderungen existieren nicht. Jede Seite, die heute
+        „GTA 6 PC-Anforderungen“ veröffentlicht, spekuliert — einschließlich Mindestwerten für GPU, CPU oder RAM.
+      </p>
+      <p class="text-[13px] text-fg-3 mt-3">
+        Quelle: Die offiziellen Kanäle von Rockstar listen nur PS5 und Xbox Series X|S. Sieh dir unsere
+        <a href={localizedPath("/pc-release-date/", "de")} class="text-info hover:text-accent">PC-Release-Statusseite</a> für die
+        Beweislage an.
+      </p>
+    </div>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Was wir stattdessen messen können</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        Community-Port-Projekte lassen den Konsolen-Build über Kompatibilitätsschichten auf echten PCs
+        laufen. Ihre Testumgebungen sind die einzigen realen Hardware-Datenpunkte, die es gibt. Sie sind
+        <em>keine</em> Systemanforderungen — sie zeigen, welche Hardware die Forschenden genutzt haben,
+        nicht, was das Spiel braucht.
+      </p>
+
+      <div class="card overflow-x-auto mt-4">
+        <table class="ttable min-w-[760px]">
+          <thead>
+            <tr>
+              <th>Projekt</th><th>GPU</th><th>CPU</th><th class="num">RAM</th><th>OS</th><th>Beleg</th><th class="num">Getestet</th>
+            </tr>
+          </thead>
+          <tbody>
+            {envRows.map((b) => {
+              const g = gpuByIdDe.get(b.gpu_id);
+              const p = projectByIdDe.get(b.project_id);
+              return (
+                <tr>
+                  <td>
+                    <a href={localizedPath(`/projects/${p?.slug}/`, "de")} class="text-fg hover:text-accent no-underline hover:no-underline">{p?.name}</a>
+                  </td>
+                  <td>
+                    <a href={localizedPath(`/gpu/${g?.slug}/`, "de")} class="text-fg-2 hover:text-accent no-underline hover:no-underline">{g?.name}</a>
+                  </td>
+                  <td class="text-fg-2 text-xs">{b.cpu ?? "—"}</td>
+                  <td class="num text-fg-2">{b.ram_gb ? `${b.ram_gb} GB` : "—"}</td>
+                  <td class="text-fg-2 text-xs">{b.operating_system ?? "—"}</td>
+                  <td><Chips evidence={b.evidence_level} withName={false} lang="de" /></td>
+                  <td class="num text-fg-3">{fmtDateLong(b.tested_at, "de-DE")}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-fg-3 mt-2">
+        Testumgebungen laut Angaben der jeweiligen Quelle. Ein leistungsstarker Test-PC bedeutet nicht,
+        dass das Spiel einen benötigt.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Was du erwarten kannst (als Spekulation gekennzeichnet)</h2>
+      <div class="card p-5">
+        <p class="text-[13px] text-warn font-medium mb-2">Rückschluss aus der Community — nicht offiziell, nicht verifiziert</p>
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          Die Konsolenversion zielt auf die Hardware von PS5 und Xbox Series X|S ab. Historisch kamen
+          Rockstars PC-Ports (GTA V, Red Dead Redemption 2) 1–2 Jahre nach dem Konsolen-Release mit
+          skalierbaren Anforderungen. Nichts davon ist eine Anforderung, ein Datum oder ein Versprechen —
+          behandle jede konkrete Zahl, die du anderswo siehst, als Vermutung, bis Rockstar offizielle
+          Spezifikationen veröffentlicht.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Verwandt</h2>
+      <ul class="space-y-2 text-[14px]">
+        <li><a href={localizedPath("/fps/", "de")} class="text-info hover:text-accent">GTA 6 FPS-Rekorde nach GPU</a> <span class="text-fg-3">— reale Messwerte aus der Port-Forschung</span></li>
+        <li><a href={localizedPath("/pc-release-date/", "de")} class="text-info hover:text-accent">Status des GTA 6 PC-Release-Datums</a> <span class="text-fg-3">— was bestätigt ist und was Gerücht</span></li>
+        <li><a href={localizedPath("/safety/fake-downloads/", "de")} class="text-info hover:text-accent">Fake-„GTA 6 PC Download“-Betrug</a> <span class="text-fg-3">— jede aktuelle Download-Behauptung ist betrügerisch</span></li>
+      </ul>
+    </section>
+  </div>
+</Base>

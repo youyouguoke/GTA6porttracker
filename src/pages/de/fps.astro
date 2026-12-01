@@ -1,0 +1,143 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Chips from "../../components/Chips.astro";
+import RangeBars from "../../components/RangeBars.astro";
+import { benchmarks, gpuById, projectById, gpuFpsRows, fmtDateLong } from "../../lib/data";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("de");
+
+const sorted = benchmarks.slice().sort((a, b) => (b.tested_at ?? "").localeCompare(a.tested_at ?? ""));
+const gameplayRows = gpuFpsRows().map((r) => ({
+  ...r,
+  href: r.href ? localizedPath(r.href, "de") : undefined,
+}));
+const menuRecords = benchmarks.filter((b) => b.menu_only);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "GTA-6-GPU-FPS-Daten",
+  url: "https://gta6porttracker.app/de/fps/",
+};
+---
+
+<Base
+  title="GTA 6 PC FPS-Daten — Alle belegten Benchmark-Einträge"
+  lang="de"
+  description="Alle belegten FPS-Einträge zu GTA VI nach GPU und Szenario. Nur gemeldete Werte — keine Schätzungen, keine verschmolzenen Szenen, keine projektübergreifenden Rankings."
+  jsonLd={jsonLd}
+  ogImage="/images/gpu-hero.jpg"
+>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "de"), label: ui.nav.overview }, { label: "FPS-Daten" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      GTA 6 GPU-FPS — Belegte Einträge
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
+      Jede FPS-Zahl, die wir veröffentlichen, ist an ihre GPU, ihr Projekt, ihr Szenario und ihre
+      Evidenzstufe gebunden. Das sind Ergebnisse aus der Kompatibilitätsforschung von
+      Community-Port-Projekten — keine Benchmarks des Retail-Spiels.
+    </p>
+
+    <div class="card mt-6 p-4 border-l-2 border-l-warn">
+      <p class="text-[13px] text-warn font-medium">Diese Zahlen lassen sich nicht gegeneinander einordnen</p>
+      <p class="text-[13px] text-fg-2 mt-1 leading-relaxed">
+        Jeder Eintrag stammt aus einem anderen Projekt, Build, Szenario und Rechner. Ein Menü mit
+        30 FPS und eine offene Welt mit 8 FPS messen völlig unterschiedliche Dinge. Wir veröffentlichen
+        sie Seite an Seite aus Transparenzgründen — niemals als Leistungsranking.
+      </p>
+    </div>
+
+    <!-- Gameplay chart -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">In-Game- und Welt-Einträge</h2>
+      <div class="card p-4 sm:p-5">
+        <RangeBars rows={gameplayRows} />
+        <p class="text-[11px] text-fg-3 mt-4 pt-3 border-t border-border-soft leading-relaxed">
+          Der Balken ist der gemeldete Bereich; die Markierung der gemessene Durchschnitt (nur wenn die
+          Quelle einen nennt). Einträge aus Menü/Bildschirm sind in dieser Grafik ausgeschlossen — siehe unten.
+        </p>
+      </div>
+    </section>
+
+    <!-- Full table -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Alle Einträge</h2>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[900px]">
+          <thead>
+            <tr>
+              <th>GPU</th><th>Projekt</th><th>Szenario</th>
+              <th class="num">Gemeldete FPS</th><th class="num">Min–Max</th>
+              <th>Evidenz</th><th class="num">Getestet</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((b) => {
+              const g = gpuById.get(b.gpu_id);
+              const p = projectById.get(b.project_id);
+              return (
+                <tr>
+                  <td>
+                    <a href={g ? localizedPath(`/gpu/${g.slug}/`, "de") : undefined} class="text-fg hover:text-accent no-underline hover:no-underline">{g?.name}</a>
+                  </td>
+                  <td>
+                    <a href={p ? localizedPath(`/projects/${p.slug}/`, "de") : undefined} class="text-fg-2 hover:text-accent no-underline hover:no-underline">{p?.name}</a>
+                  </td>
+                  <td class="text-fg-2 text-xs">
+                    {b.test_scenario}
+                    {b.menu_only && <span class="chip chip-neutral ml-2">nur Menü/Bildschirm</span>}
+                  </td>
+                  <td class="num text-accent font-medium">
+                    {b.average_fps ?? b.fps_reported ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : "—")}
+                  </td>
+                  <td class="num text-fg-2">{b.minimum_fps ?? "—"}–{b.maximum_fps ?? "—"}</td>
+                  <td><Chips evidence={b.evidence_level} withName={false} lang="de" /></td>
+                  <td class="num text-fg-3">{fmtDateLong(b.tested_at, "de-DE")}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Menu-only explanation -->
+    {menuRecords.length > 0 && (
+      <section class="mt-8">
+        <h2 class="text-[22px] font-semibold text-fg mb-3">Warum Menü-FPS keine Spiel-FPS sind</h2>
+        <div class="card p-5">
+          <p class="text-[14px] text-fg-2 leading-relaxed">
+            {menuRecords.map((b) => {
+              const g = gpuById.get(b.gpu_id);
+              const p = projectById.get(b.project_id);
+              return (
+                <span class="block mb-2">
+                  <span class="text-fg font-medium">{g?.name}</span> ({p?.name}): {b.test_scenario} — gemeldet
+                  ~{b.fps_reported ?? b.average_fps} FPS. Ein statisches Menü oder einen Auswahlbildschirm zu
+                  rendern beansprucht kaum die Spielwelt; derselbe Rechner kann um Größenordnungen langsamer
+                  sein, sobald die Welt lädt. Diese Einträge bleiben der Vollständigkeit halber in der Tabelle,
+                  werden aber aus den Grafiken ausgeschlossen.
+                </span>
+              );
+            })}
+          </p>
+        </div>
+      </section>
+    )}
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Leseregeln</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>„Gemeldete FPS“ ist die von der Quelle angegebene Zahl. „Durchschnitt“ erscheint nur, wenn die Quelle einen gemessen hat.</li>
+        <li>Fehlende Werte bleiben leer — wir schätzen oder interpolieren niemals FPS.</li>
+        <li>Einträge aus unterschiedlichen Szenarien werden niemals zu einer Zahl verschmolzen.</li>
+        <li>Jeder Eintrag verlinkt auf seine GPU-Seite, wo die vollständige Umgebung (CPU, RAM, Betriebssystem) erhalten bleibt.</li>
+      </ul>
+    </section>
+  </div>
+</Base>

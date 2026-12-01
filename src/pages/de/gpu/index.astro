@@ -1,0 +1,156 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import Chips from "../../../components/Chips.astro";
+import Donut from "../../../components/Donut.astro";
+import RangeBars from "../../../components/RangeBars.astro";
+import GpuBrand from "../../../components/GpuBrand.astro";
+import { benchmarksForGpu, projectById, fmtDateLong, gpuFpsRows } from "../../../lib/data";
+import { localizedGpus } from "../../../lib/i18n";
+import { getUi } from "../../../i18n";
+import { localizedPath } from "../../../i18n/routes";
+
+const ui = getUi("de");
+const gpus = localizedGpus("de");
+
+// RangeBars rows carry EN hrefs — remap to the DE tree.
+const fpsRows = gpuFpsRows().map((r) => ({
+  ...r,
+  href: r.href ? localizedPath(r.href, "de") : r.href,
+}));
+
+const vendorDist = Object.entries(
+  gpus.reduce<Record<string, number>>((acc, g) => {
+    acc[g.manufacturer] = (acc[g.manufacturer] ?? 0) + 1;
+    return acc;
+  }, {}),
+).map(([label, value]) => ({
+  label,
+  value,
+  color: label === "NVIDIA" ? "#35C58A" : "#E45D68",
+}));
+
+const archDist = Object.entries(
+  gpus.reduce<Record<string, number>>((acc, g) => {
+    const k = g.architecture ?? "Unbekannt";
+    acc[k] = (acc[k] ?? 0) + 1;
+    return acc;
+  }, {}),
+).map(([label, value], i) => ({
+  label,
+  value,
+  color: ["#56A8F5", "#E5A93D", "#B48CE8", "#718096"][i % 4],
+}));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "GPU-Datenbank für GTA 6 auf PC",
+  url: "https://gta6porttracker.app/de/gpu/",
+};
+
+---
+
+<Base
+  title="GPU-Datenbank für GTA 6 auf PC — Testprotokolle mit Quellenangaben"
+  description="Testprotokolle für den GTA-6-PC-Port, GPU für GPU: RX 9070 XT, RX 7900 XTX, RTX 4070 Ti SUPER, RTX 4070, RTX 3060, RTX 3050, RX 6700 XT. Echte Testumgebungen, keine vermischten Rankings."
+  jsonLd={jsonLd}
+  lang="de"
+>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "de"), label: ui.nav.overview }, { label: ui.nav.gpu }]} />
+
+    <!-- Banner -->
+    <div class="relative rounded-xl overflow-hidden border border-border mb-8">
+      <img
+        src="/images/gpu-hero.jpg"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover opacity-40"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/75 to-canvas/40"></div>
+      <div class="relative px-5 sm:px-8 py-8 sm:py-10">
+        <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+          GPU-Datenbank für GTA 6 auf PC
+        </h1>
+        <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
+          Jede GPU in dieser Liste hat mindestens ein Testprotokoll mit Quellen aus einem getrackten Projekt.
+          Verschiedene Builds und Szenarien werden nie zu einem einzigen Ranking zusammengeführt — öffne
+          die Seite einer GPU, um die vollständigen Testumgebungen zu sehen.
+        </p>
+      </div>
+    </div>
+
+    <!-- Charts: real records only -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
+      <div class="card lg:col-span-2 p-4 sm:p-5">
+        <p class="label-caps mb-1">Gemeldete FPS nach GPU</p>
+        <p class="text-[11px] text-fg-3 mb-4">Der Balken zeigt die gemeldete Spanne; der Marker den Durchschnitt. Einzelne Protokolle, keine vergleichbaren Rankings.</p>
+        <RangeBars rows={fpsRows} />
+      </div>
+      <div class="card p-4 sm:p-5 flex flex-col justify-between gap-5">
+        <div>
+          <p class="label-caps mb-3">Nach Hersteller</p>
+          <Donut segments={vendorDist} size={120} thickness={15} centerValue={String(gpus.length)} centerLabel="GPUS" />
+        </div>
+        <div>
+          <p class="label-caps mb-3">Nach Architektur</p>
+          <Donut segments={archDist} size={120} thickness={15} centerValue={String(gpus.length)} centerLabel="GPUS" />
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+      {gpus.map((g) => {
+        const benches = benchmarksForGpu(g.id);
+        const best = benches
+          .filter((b) => b.average_fps != null || b.fps_reported != null || b.maximum_fps != null)
+          .sort((a, b) => (b.average_fps ?? b.fps_reported ?? b.maximum_fps ?? 0) - (a.average_fps ?? a.fps_reported ?? a.maximum_fps ?? 0))[0];
+        const bestVal = best ? (best.average_fps ?? best.fps_reported ?? (best.minimum_fps != null && best.maximum_fps != null ? `${best.minimum_fps}–${best.maximum_fps}` : null)) : null;
+        const bestKind = best?.average_fps != null ? "Ø FPS" : best?.fps_reported != null ? "Gemeldete FPS" : "FPS-Spanne";
+        return (
+          <article class="card relative group hover:border-[#384b60] transition-colors overflow-hidden">
+            <GpuBrand manufacturer={g.manufacturer} architecture={g.architecture} memoryGb={g.memory_gb} name={g.name} lang="de" />
+            <div class="p-4 sm:p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h2 class="text-[16px] font-semibold text-fg group-hover:text-accent transition-colors">
+                    {g.name}
+                  </h2>
+                  <p class="text-xs text-fg-3 mt-0.5">
+                    {g.manufacturer}{g.architecture ? ` · ${g.architecture}` : ""}{g.memory_gb ? ` · ${g.memory_gb} GB` : ""}
+                  </p>
+                </div>
+                <span class="chip chip-neutral">{benches.length} {benches.length === 1 ? "Eintrag" : "Einträge"}</span>
+              </div>
+              {best && bestVal != null && (
+                <div class="mt-4 flex items-baseline gap-3">
+                  <span class="font-mono text-[26px] font-medium text-accent tnum">{bestVal}</span>
+                  <span class="text-xs text-fg-3">{bestKind} · {projectById.get(best.project_id)?.name} · {best.test_scenario}</span>
+                </div>
+              )}
+              <div class="mt-3 pt-3 border-t border-border-soft flex items-center justify-between">
+                <span class="text-xs text-fg-3 font-mono tnum">{ui.common.updated} {fmtDateLong(g.updated_at, "de-DE")}</span>
+                <span class="text-xs font-medium text-info group-hover:text-accent transition-colors">Testprotokolle →</span>
+              </div>
+            </div>
+            {/* Full-card click target — single canonical link per card */}
+            <a href={localizedPath(`/gpu/${g.slug}/`, "de")} class="absolute inset-0 z-10 no-underline hover:no-underline" aria-label={`Testprotokolle für ${g.name} ansehen`}></a>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="card mt-8 p-5">
+      <p class="label-caps mb-2">Eine Anmerkung zur Vergleichbarkeit</p>
+      <p class="text-[13px] text-fg-2 leading-relaxed">
+        Diese Protokolle stammen aus unterschiedlichen Projekten, Builds, Szenarien und Betriebssystemen.
+        Ein Ergebnis von 30 FPS im Menübildschirm und eines von 8 FPS in der offenen Welt messen völlig
+        verschiedene Dinge. Wir veröffentlichen die Rohdaten mit ihren Testumgebungen, statt ein
+        irreführendes einheitliches Ranking zu erstellen. Begrenzte Stichprobengrößen werden auf jeder
+        Seite gekennzeichnet.
+      </p>
+    </div>
+  </div>
+</Base>
