@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("zh");
+---
+
+<Base
+  title="关于 GTA VI PC Port Tracker — 独立性、编辑原则与联系方式"
+  description="这个网站是什么、不是什么，我们的编辑原则，以及如何联系我们。与 Rockstar Games 和 Take-Two Interactive 无任何隶属关系。"
+  lang="zh"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "zh"), label: ui.nav.overview }, { label: ui.footer.about }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">关于这个网站</h1>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">这个网站是什么</h2>
+      <p class="text-[15px] text-fg-2 leading-relaxed">
+        GTA VI PC Port Tracker 是一个独立数据库，追踪那些尝试在 PC 上运行 Grand Theft Auto VI
+        主机版游戏的社区项目。我们记录每个项目对外报告的阶段，为每一项说法评定证据等级，并保留完整的
+        公开记录——包括 DMCA 下架事件——同时注明日期与来源。
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">这个网站不是什么</h2>
+      <ul class="space-y-2.5 text-[15px] text-fg-2 leading-relaxed list-none">
+        <li class="flex gap-3"><span class="text-danger shrink-0">—</span>与 Rockstar Games 或 Take-Two Interactive 无任何隶属、认可或关联关系。</li>
+        <li class="flex gap-3"><span class="text-danger shrink-0">—</span>不是下载网站。我们不托管任何游戏文件、破解版本或泄露的素材，也不链接任何已被下架仓库的镜像。</li>
+        <li class="flex gap-3"><span class="text-danger shrink-0">—</span>不是谣言集散地。缺乏可追溯证据的说法会被标注为「未经验证」，AI 辅助生成的草稿未经人工审核绝不发布。</li>
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">编辑原则</h2>
+      <ol class="space-y-2.5 text-[15px] text-fg-2 leading-relaxed list-decimal list-inside">
+        <li>没有来源，就没有结论。</li>
+        <li>没有测试环境，就没有性能对比。</li>
+        <li>没有有效的测试记录，就没有 GPU 页面。</li>
+        <li>项目阶段和证据等级的变更只能通过人工审核进行。</li>
+        <li>社区报告永远不会被包装成官方信息。</li>
+        <li>更正记录公开留档，绝不悄悄删除。</li>
+      </ol>
+      <p class="text-[13px] text-fg-2 mt-4">
+        详见：<a href={localizedPath("/methodology/", "zh")}>方法论</a> · <a href={localizedPath("/sources/", "zh")}>来源</a> · <a href={localizedPath("/corrections/", "zh")}>更正记录</a>
+      </p>
+    </section>
+
+    <section class="mt-8" id="disclaimer">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">免责声明</h2>
+      <div class="card p-5">
+        <p class="text-[13px] text-fg-2 leading-relaxed">
+          GTA VI PC Port Tracker 是一个独立的社区追踪项目，与 Rockstar Games 和 Take-Two Interactive
+          无任何隶属关系。「Grand Theft Auto」和「GTA」是 Take-Two Interactive 的注册商标。所有项目
+          数据均来自公开来源，仅供信息参考。社区移植项目并非官方项目；本站上的测试结果不代表官方支持，
+          不意味着任何项目在你所在的司法辖区合法，也不应被视为对规避版权保护行为的认可。我们不提供
+          游戏文件、破解程序、绕过工具，也不链接任何已被下架的仓库。
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-8" id="contact">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">联系我们</h2>
+      <p class="text-[15px] text-fg-2 leading-relaxed">
+        更正、证据提交与媒体垂询：
+        <a href="mailto:editor@gta6porttracker.app" class="text-info hover:text-accent"> editor@gta6porttracker.app</a>
+      </p>
+      <p class="text-[13px] text-fg-3 mt-2">法律通知请发送至同一邮箱，并在主题中注明「LEGAL」。</p>
+    </section>
+  </div>
+</Base>

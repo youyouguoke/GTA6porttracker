@@ -1,0 +1,85 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { sourceById } from "../../lib/data";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("zh");
+const official = sourceById.get("source-rockstar-x-delay");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "GTA 6 远程游玩方案",
+  url: "https://gta6porttracker.app/zh/remote-play/",
+};
+---
+
+<Base
+  title="没有移植也能在 PC 上玩 GTA 6 — 真正可行的远程游玩方案"
+  description="不存在 PC 版本，但拥有主机的玩家可以通过远程游玩体验 GTA 6。详解 PS Remote Play 与 Xbox Remote Play，并诚实说明其限制。"
+  jsonLd={jsonLd}
+  lang="zh"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "zh"), label: ui.nav.overview }, { label: ui.footer.remotePlay }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      没有 PC 移植也能玩 GTA VI：远程游玩
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      GTA VI 仅在 PS5 和 Xbox Series X|S 上运行。如果你拥有其中一台主机，官方远程游玩功能可以把
+      你自己的主机画面串流到 PC、手机或平板。这是目前唯一合法的「在 PC 上玩 GTA 6」方式——
+      其他一切都只是社区研究项目或骗局。
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+      <div class="card p-5">
+        <p class="label-caps mb-2">PlayStation 5</p>
+        <p class="text-[15px] font-semibold text-fg">PS Remote Play</p>
+        <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+          <li>Windows 和 Mac 官方应用</li>
+          <li>通过你的本地网络或互联网，从你自己的 PS5 串流</li>
+          <li>需要一台已安装 GTA VI 的 PS5 和一个 DualSense 手柄</li>
+          <li>画质高度依赖上传带宽</li>
+        </ul>
+      </div>
+      <div class="card p-5">
+        <p class="label-caps mb-2">Xbox Series X|S</p>
+        <p class="text-[15px] font-semibold text-fg">Xbox Remote Play</p>
+        <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+          <li>通过 Windows 上的 Xbox 应用或浏览器使用</li>
+          <li>从你自己的主机串流</li>
+          <li>需要一台已安装 GTA VI 的 Xbox Series X|S</li>
+          <li>与 PS Remote Play 相同的网络质量限制</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">云游戏呢？</h2>
+      <div class="card p-5">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          <span class="font-semibold text-fg">未知。</span> GTA VI 是否会登陆 Xbox Cloud Gaming
+          或任何其他云服务尚未公布。我们不会列出无法核实的云游戏选项。
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">什么行不通</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li><span class="text-fg font-medium">「GTA 6 PC 版下载」：</span>全部是假的——请参阅我们的<a href={localizedPath("/safety/fake-downloads/", "zh")} class="text-info hover:text-accent">诈骗警示</a>。</li>
+        <li><span class="text-fg font-medium">社区移植项目：</span>目前只能产出几秒钟幻灯片速度画面的研究性项目，并非可玩的游戏。我们<a href={localizedPath("/projects/", "zh")} class="text-info hover:text-accent">持续追踪</a>这些项目是为了透明，而不是作为游玩方式。</li>
+        <li><span class="text-fg font-medium">主机模拟器：</span>目前不存在稳定的 PS5 或 Xbox Series 模拟器；任何声称相反的说法都是欺诈。</li>
+      </ul>
+    </section>
+
+    {official && (
+      <p class="text-xs text-fg-3 mt-8">
+        官方平台列表：<a href={official.url} target="_blank" rel="nofollow noopener" class="text-info hover:text-accent">{official.name} ↗</a>
+      </p>
+    )}
+  </div>
+</Base>

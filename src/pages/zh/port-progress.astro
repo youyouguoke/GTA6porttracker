@@ -1,0 +1,91 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Chips from "../../components/Chips.astro";
+import { fmtDateLong } from "../../lib/data";
+import { localizedProjects } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("zh");
+const projects = localizedProjects("zh");
+
+const stageOrder = ["S5", "S4", "S3", "S2", "S1", "S0"];
+const byStage = stageOrder
+  .map((s) => ({ stage: s, items: projects.filter((p) => p.current_stage === s) }))
+  .filter((g) => g.items.length > 0);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "GTA VI PC 移植进展",
+  url: "https://gta6porttracker.app/zh/port-progress/",
+};
+
+const stageCount = (n: number) => `${n} 个项目`;
+---
+
+<Base
+  title="GTA VI PC 移植进展 — 社区项目已经走到了哪一步"
+  description="按报告阶段展示的 GTA VI PC 移植最新进展：哪些项目已经能在游戏内移动，哪些还卡在启动阶段，以及每个项目背后的证据情况。"
+  jsonLd={jsonLd}
+  lang="zh"
+>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "zh"), label: ui.nav.overview }, { label: "移植进展" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      GTA VI PC 移植进展
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
+      社区 PC 移植工作目前实际所处的位置——按报告的阶段分组，绝不用凭空猜测的完成百分比。每个条目都链接到其完整的证据记录。
+    </p>
+
+    <!-- Stage scale legend -->
+    <div class="card mt-6 p-4 sm:p-5">
+      <p class="label-caps mb-3">阶段分级</p>
+      <div class="flex flex-wrap gap-1.5">
+        {Object.entries(ui.stages).map(([code, s]) => (
+          <span class="chip chip-neutral" title={s.desc}>{code} {s.name}</span>
+        ))}
+      </div>
+      <p class="text-xs text-fg-3 mt-3">目前还没有任何项目达到 S5（持续 30 分钟以上的公开会话）。已验证的最远成果是 S4——能在游戏内移动，但帧率仅 1–20 FPS 且存在画面缺陷。</p>
+    </div>
+
+    <!-- Progress by stage -->
+    <div class="mt-8 space-y-8">
+      {byStage.map((group) => (
+        <section>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="chip chip-s">{group.stage}</span>
+            <h2 class="text-[20px] font-semibold text-fg">{ui.stages[group.stage].name}</h2>
+            <span class="text-xs text-fg-3 font-mono tnum">{stageCount(group.items.length)}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {group.items.map((p) => (
+              <article class="card p-4 hover:border-[#384b60] transition-colors">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <a href={localizedPath(`/projects/${p.slug}/`, "zh")} class="text-[15px] font-semibold text-fg hover:text-accent no-underline hover:no-underline">
+                    {p.name}
+                  </a>
+                  <Chips evidence={p.evidence_level} withName={false} lang="zh" />
+                </div>
+                <p class="text-[13px] text-fg-2 leading-relaxed">{p.short_description}</p>
+                <p class="text-xs text-fg-3 mt-3 font-mono tnum">验证于 {fmtDateLong(p.verified_at, "zh-CN")}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="card mt-10 p-5">
+      <p class="label-caps mb-2">这里的“进展”意味着什么</p>
+      <p class="text-[13px] text-fg-2 leading-relaxed">
+        本页上的每个阶段都有注明日期、附带来源的公开报告作为支撑。阶段也可能倒退——如果某个仓库下线或某项声明存在争议，我们也会如实记录。想查看完整的事件时间线，请前往
+        <a href={localizedPath("/updates/", "zh")}>动态</a>；想了解阶段是如何验证的，请阅读
+        <a href={localizedPath("/methodology/", "zh")}>方法论</a>。
+      </p>
+    </div>
+  </div>
+</Base>
