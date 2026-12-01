@@ -35,3 +35,12 @@ S0 No arranca / S1 Arrancable / S2 Salida visual / S3 Interactivo / S4 Movimient
 
 ## Data-key rule (learned Phase 3)
 Fields used for grouping/filtering (e.g. faq `category`, updates `category`) are KEYS, not display text — overlays must copy them verbatim from EN. Display labels live in the page template's label maps.
+
+## Russian (ru) additions
+- Register: «вы» (lowercase), neutral tech-info tone — not «ты».
+- Never translate: project names (VIctory, ztrx, Belobug, XCL, Leonida, TuxBox, CGBJ…), GPU models, GTA VI/GTA 6, Rockstar Games, Take-Two, GitHub, DMCA, Proton, Steam Deck.
+- E-grade names: E1 «Подтверждено», E2 «Сообщено разработчиком», E3 «Сообщено сообществом», E4 «Не проверено», E5 «Оспаривается» — never upgrade (сообщество ≠ подтверждено).
+- Stage names: S1 «Запускается», S2 «Есть изображение», S3 «Интерактивность», S4 «Движение в игре», S5 «Длительная сессия».
+- Dates: «26 ноября 2026 г.» via fmtDateLong(x, "ru-RU"); partial dates stay as-is.
+- Numbers/FPS/stages/dates always interpolated from EN data, never hand-typed.
+- Grouping keys (faq category etc.) stay EN verbatim — display labels live in templates.

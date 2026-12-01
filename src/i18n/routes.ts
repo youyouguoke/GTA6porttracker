@@ -1,9 +1,15 @@
 // Single source of truth for which routes have translated versions.
 // RULE: a matrix row lands in the SAME commit as its translated page(s).
 // Never pre-declare a locale — hreflang pointing at a 404 invalidates the cluster.
-export type Locale = "en" | "es";
+export type Locale = "en" | "es" | "ru";
 
-export const LOCALES: Locale[] = ["en", "es"];
+export const LOCALES: Locale[] = ["en", "es", "ru"];
+
+export const LOCALE_NAMES: Record<Locale, string> = {
+  en: "English",
+  es: "Español",
+  ru: "Русский",
+};
 
 /** EN path (Astro trailing-slash form, e.g. "/projects/") -> locales with a live translation. */
 export const ROUTE_LOCALES: Record<string, Locale[]> = {
@@ -44,23 +50,45 @@ export const ROUTE_LOCALES: Record<string, Locale[]> = {
   "/privacy/": ["es"],
 };
 
+export function localeUrl(enPath: string, locale: Locale): string {
+  if (locale === "en") return enPath;
+  return enPath === "/" ? `/${locale}/` : `/${locale}${enPath}`;
+}
+
+/** @deprecated use localeUrl(enPath, "es") — kept for existing es pages */
 export function esUrl(enPath: string): string {
-  return enPath === "/" ? "/es/" : `/es${enPath}`;
+  return localeUrl(enPath, "es");
 }
 
 /** Localized href for navigation: translated version when it exists, EN fallback otherwise. */
 export function localizedPath(enPath: string, locale: Locale): string {
   if (locale === "en") return enPath;
-  return ROUTE_LOCALES[enPath]?.includes(locale) ? esUrl(enPath) : enPath;
+  return ROUTE_LOCALES[enPath]?.includes(locale) ? localeUrl(enPath, locale) : enPath;
 }
 
+export function stripLocalePrefix(pathname: string): string {
+  for (const l of LOCALES) {
+    if (l === "en") continue;
+    if (pathname === `/${l}` || pathname === `/${l}/`) return "/";
+    if (pathname.startsWith(`/${l}/`)) return pathname.replace(new RegExp(`^\\/${l}(?=\\/)`), "");
+  }
+  return pathname;
+}
+
+/** @deprecated use stripLocalePrefix — kept for existing callers */
 export function stripEsPrefix(pathname: string): string {
-  if (pathname === "/es" || pathname === "/es/") return "/";
-  return pathname.replace(/^\/es(?=\/)/, "");
+  return stripLocalePrefix(pathname);
 }
 
 /** Language-switcher target: counterpart page when translated, otherwise the other language's home. */
 export function switcherHref(enPath: string, target: Locale): string {
   if (target === "en") return enPath;
-  return ROUTE_LOCALES[enPath]?.includes(target) ? esUrl(enPath) : esUrl("/");
+  return ROUTE_LOCALES[enPath]?.includes(target) ? localeUrl(enPath, target) : localeUrl("/", target);
+}
+
+/** Locales that have at least one live translated route (drives the language switcher). */
+export function availableLocales(): Locale[] {
+  return LOCALES.filter(
+    (l) => l === "en" || Object.values(ROUTE_LOCALES).some((rows) => rows.includes(l))
+  );
 }

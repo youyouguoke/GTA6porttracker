@@ -6,12 +6,24 @@ import type { Project, Gpu, Update, Faq, ReleaseStatus } from "./types";
 import type { Locale } from "../i18n/routes";
 
 type Overlay = Record<string, unknown>;
+type OverlayKind = "projects" | "gpu" | "updates" | "faq" | "official";
 
-const projectOverlays = import.meta.glob<Overlay>("../i18n/es/projects/*.json", { eager: true, import: "default" });
-const gpuOverlays = import.meta.glob<Overlay>("../i18n/es/gpu/*.json", { eager: true, import: "default" });
-const updateOverlays = import.meta.glob<Overlay>("../i18n/es/updates/*.json", { eager: true, import: "default" });
-const faqOverlays = import.meta.glob<Overlay>("../i18n/es/faq/*.json", { eager: true, import: "default" });
-const officialOverlays = import.meta.glob<Overlay>("../i18n/es/official/*.json", { eager: true, import: "default" });
+const OVERLAYS: Record<Exclude<Locale, "en">, Record<OverlayKind, Record<string, Overlay>>> = {
+  es: {
+    projects: import.meta.glob<Overlay>("../i18n/es/projects/*.json", { eager: true, import: "default" }),
+    gpu: import.meta.glob<Overlay>("../i18n/es/gpu/*.json", { eager: true, import: "default" }),
+    updates: import.meta.glob<Overlay>("../i18n/es/updates/*.json", { eager: true, import: "default" }),
+    faq: import.meta.glob<Overlay>("../i18n/es/faq/*.json", { eager: true, import: "default" }),
+    official: import.meta.glob<Overlay>("../i18n/es/official/*.json", { eager: true, import: "default" }),
+  },
+  ru: {
+    projects: import.meta.glob<Overlay>("../i18n/ru/projects/*.json", { eager: true, import: "default" }),
+    gpu: import.meta.glob<Overlay>("../i18n/ru/gpu/*.json", { eager: true, import: "default" }),
+    updates: import.meta.glob<Overlay>("../i18n/ru/updates/*.json", { eager: true, import: "default" }),
+    faq: import.meta.glob<Overlay>("../i18n/ru/faq/*.json", { eager: true, import: "default" }),
+    official: import.meta.glob<Overlay>("../i18n/ru/official/*.json", { eager: true, import: "default" }),
+  },
+};
 
 function findOverlay(map: Record<string, Overlay>, key: string): Overlay | undefined {
   const entry = Object.entries(map).find(([path]) => path.endsWith(`/${key}.json`));
@@ -34,7 +46,7 @@ function mergeOverlay<T extends Record<string, unknown>>(base: T, ov: Overlay | 
 
 export function localizedProjects(locale: Locale): Project[] {
   if (locale === "en") return projects;
-  return projects.map((p) => mergeOverlay(p as unknown as Record<string, unknown>, findOverlay(projectOverlays, p.slug)) as unknown as Project);
+  return projects.map((p) => mergeOverlay(p as unknown as Record<string, unknown>, findOverlay(OVERLAYS[locale as Exclude<Locale, "en">].projects, p.slug)) as unknown as Project);
 }
 
 export function localizedProject(slug: string, locale: Locale): Project | undefined {
@@ -43,22 +55,22 @@ export function localizedProject(slug: string, locale: Locale): Project | undefi
 
 export function localizedGpus(locale: Locale): Gpu[] {
   if (locale === "en") return gpus;
-  return gpus.map((g) => mergeOverlay(g as unknown as Record<string, unknown>, findOverlay(gpuOverlays, g.slug)) as unknown as Gpu);
+  return gpus.map((g) => mergeOverlay(g as unknown as Record<string, unknown>, findOverlay(OVERLAYS[locale as Exclude<Locale, "en">].gpu, g.slug)) as unknown as Gpu);
 }
 
 export function localizedUpdates(locale: Locale): Update[] {
   if (locale === "en") return updates;
-  return updates.map((u) => mergeOverlay(u as unknown as Record<string, unknown>, findOverlay(updateOverlays, u.slug)) as unknown as Update);
+  return updates.map((u) => mergeOverlay(u as unknown as Record<string, unknown>, findOverlay(OVERLAYS[locale as Exclude<Locale, "en">].updates, u.slug)) as unknown as Update);
 }
 
 export function localizedFaqs(locale: Locale): Faq[] {
   if (locale === "en") return faqs;
-  return faqs.map((f) => mergeOverlay(f as unknown as Record<string, unknown>, findOverlay(faqOverlays, f.slug)) as unknown as Faq);
+  return faqs.map((f) => mergeOverlay(f as unknown as Record<string, unknown>, findOverlay(OVERLAYS[locale as Exclude<Locale, "en">].faq, f.slug)) as unknown as Faq);
 }
 
 export function localizedReleaseStatus(locale: Locale): ReleaseStatus {
   if (locale === "en") return releaseStatus;
-  const ov = findOverlay(officialOverlays, "release-status");
+  const ov = findOverlay(OVERLAYS[locale as Exclude<Locale, "en">].official, "release-status");
   if (!ov) return releaseStatus;
   const base = releaseStatus as unknown as Record<string, unknown>;
   const out: Record<string, unknown> = { ...base };

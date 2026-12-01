@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import { projects } from "../lib/data";
 import { getUi } from "../i18n";
-import { localizedPath, stripEsPrefix, switcherHref, type Locale } from "../i18n/routes";
+import { localizedPath, stripLocalePrefix, switcherHref, availableLocales, LOCALE_NAMES, type Locale } from "../i18n/routes";
 import HreflangLinks from "../components/HreflangLinks.astro";
 
 interface Props {
@@ -40,9 +40,12 @@ const isActive = (href: string) =>
   href === "/" || href === "/es/" ? currentPath === href : currentPath.startsWith(href);
 
 // Language switcher targets: counterpart page when translated, else other language's home.
-const enPath = stripEsPrefix(currentPath);
-const enHref = lang === "en" ? currentPath : enPath;
-const esHref = lang === "es" ? currentPath : switcherHref(enPath, "es");
+const enPath = stripLocalePrefix(currentPath);
+const langLinks = availableLocales().map((l) => ({
+  locale: l,
+  name: LOCALE_NAMES[l],
+  href: l === lang ? currentPath : switcherHref(enPath, l),
+}));
 ---
 
 <!doctype html>
@@ -118,24 +121,17 @@ const esHref = lang === "es" ? currentPath : switcherHref(enPath, "es");
             ◍ {lang.toUpperCase()} ▾
           </summary>
           <div class="absolute right-0 mt-2 w-36 rounded border border-border bg-card p-1 shadow-lg z-50">
-            <a
-              href={enHref}
-              class:list={[
-                "block px-3 py-2 rounded text-[13px] no-underline hover:no-underline",
-                lang === "en" ? "bg-elevated text-accent" : "text-fg-2 hover:text-fg",
-              ]}
-            >
-              English
-            </a>
-            <a
-              href={esHref}
-              class:list={[
-                "block px-3 py-2 rounded text-[13px] no-underline hover:no-underline",
-                lang === "es" ? "bg-elevated text-accent" : "text-fg-2 hover:text-fg",
-              ]}
-            >
-              Español
-            </a>
+            {langLinks.map((l) => (
+              <a
+                href={l.href}
+                class:list={[
+                  "block px-3 py-2 rounded text-[13px] no-underline hover:no-underline",
+                  lang === l.locale ? "bg-elevated text-accent" : "text-fg-2 hover:text-fg",
+                ]}
+              >
+                {l.name}
+              </a>
+            ))}
           </div>
         </details>
         <button
@@ -164,24 +160,17 @@ const esHref = lang === "es" ? currentPath : switcherHref(enPath, "es");
           ))}
           <a href={localizedPath("/about/", lang)} class="px-3 py-2.5 rounded text-sm text-fg-2 no-underline hover:no-underline">{ui.nav.about}</a>
           <div class="flex gap-1 mt-1 pt-2 border-t border-border-soft">
-            <a
-              href={enHref}
-              class:list={[
-                "px-3 py-2 rounded text-sm no-underline hover:no-underline",
-                lang === "en" ? "bg-elevated text-accent" : "text-fg-2",
-              ]}
-            >
-              English
-            </a>
-            <a
-              href={esHref}
-              class:list={[
-                "px-3 py-2 rounded text-sm no-underline hover:no-underline",
-                lang === "es" ? "bg-elevated text-accent" : "text-fg-2",
-              ]}
-            >
-              Español
-            </a>
+            {langLinks.map((l) => (
+              <a
+                href={l.href}
+                class:list={[
+                  "px-3 py-2 rounded text-sm no-underline hover:no-underline",
+                  lang === l.locale ? "bg-elevated text-accent" : "text-fg-2",
+                ]}
+              >
+                {l.name}
+              </a>
+            ))}
           </div>
         </nav>
       </div>

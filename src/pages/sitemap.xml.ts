@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { projects, gpus, benchmarksForGpu } from "../lib/data";
-import { ROUTE_LOCALES, esUrl } from "../i18n/routes";
+import { ROUTE_LOCALES, localeUrl } from "../i18n/routes";
 
 const site = "https://gta6porttracker.app";
 
@@ -43,15 +43,17 @@ const urls: { loc: string; lastmod?: string }[] = [
     .map((g) => ({ loc: `${site}/gpu/${g.slug}/`, lastmod: g.updated_at?.slice(0, 10) ?? lastmod })),
 ];
 
-// ES URLs mirror the EN sitemap exactly: only matrix rows whose EN page is
-// indexable (listed here) get an ES entry — noindexed GPU pages stay out of
+// Localized URLs mirror the EN sitemap exactly: only matrix rows whose EN page is
+// indexable (listed here) get a localized entry — noindexed GPU pages stay out of
 // the sitemap in every locale.
 const enPathSet = new Set(urls.map((u) => u.loc.replace(site, "")));
-const esUrls = Object.keys(ROUTE_LOCALES)
-  .filter((enPath) => enPathSet.has(enPath))
-  .map((enPath) => ({ loc: `${site}${esUrl(enPath)}`, lastmod }));
+const localizedUrls = Object.entries(ROUTE_LOCALES).flatMap(([enPath, locales]) =>
+  enPathSet.has(enPath)
+    ? locales.map((l) => ({ loc: `${site}${localeUrl(enPath, l)}`, lastmod }))
+    : []
+);
 
-const allUrls = [...urls, ...esUrls];
+const allUrls = [...urls, ...localizedUrls];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
