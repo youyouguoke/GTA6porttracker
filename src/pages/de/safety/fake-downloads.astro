@@ -1,0 +1,90 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import { sourceById } from "../../../lib/data";
+import { getUi } from "../../../i18n";
+import { localizedPath } from "../../../i18n/routes";
+
+const ui = getUi("de");
+const eset = sourceById.get("source-eset-gta6-scams");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Scams mit gefälschten GTA-6-Downloads",
+  url: "https://gta6porttracker.app/de/safety/fake-downloads/",
+};
+---
+
+<Base
+  lang="de"
+  title="Warnung vor falschen GTA-6-PC-Downloads — Jeder aktuelle Download ist ein Scam"
+  description="Es gibt keine PC-Version von GTA 6 und keinen legitimen Download. Gefälschte Downloads stehlen Accounts und installieren Malware. Wie die Scams funktionieren und wie du dich schützt."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "de"), label: ui.nav.overview }, { label: "Sicherheit" }, { label: ui.footer.fakeDownloads }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      „GTA-6-PC-Download“ — Jeder einzelne ist gefälscht
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      Es gibt keine PC-Version von GTA VI, keine Beta, kein Leak, das du installieren kannst, und keinen
+      legitimen Download jeglicher Art. Jede Seite, jedes Video und jede Nachricht, die einen anbietet, ist
+      ein Scam. Diese Seite erklärt, wie die Scams funktionieren — wir verlinken keinen davon.
+    </p>
+
+    <div class="card mt-6 p-5 border-l-2 border-l-danger">
+      <p class="text-[14px] text-danger font-medium mb-2">Dokumentierte Bedrohungen</p>
+      <ul class="text-[14px] text-fg-2 space-y-2 list-disc list-inside leading-relaxed">
+        <li>Gefälschte „GTA VI für PC“-Installer, die Account-stehlende Malware verbreiten (Info-Stealer, die Browser-Sessions, Discord und Gaming-Accounts ins Visier nehmen).</li>
+        <li>Gefälschte Discord-Server von „Port-Projekten“ und Repositories, die als Malware-Dropper dienen.</li>
+        <li>Phishing-Seiten, die den Login von Rockstar, Steam oder Epic nachahmen, um Zugangsdaten abzugreifen.</li>
+        <li>YouTube-/TikTok-Videos mit „Download-Links“, die zu Umfrage-Scams oder schädlichen Dateien führen.</li>
+      </ul>
+      {eset && (
+        <p class="text-xs text-fg-3 mt-3">
+          Sicherheitsrecherche: <a href={eset.url} target="_blank" rel="nofollow noopener" class="text-info hover:text-accent">{eset.name} ↗</a>
+        </p>
+      )}
+    </div>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Wie du das Scam-Muster erkennst</h2>
+      <ol class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-decimal list-inside">
+        <li><span class="text-fg font-medium">Der Köder:</span> „GTA-6-PC-Download“, „geleakter PC-Build“, „spiele GTA 6 noch heute auf dem PC“ — oft im Windschatten echter Nachrichten über Community-Port-Projekte.</li>
+        <li><span class="text-fg font-medium">Der Druck:</span> Countdown-Timer, „nur noch 100 Kopien übrig“, gefälschte Nutzerzahlen.</li>
+        <li><span class="text-fg font-medium">Die Forderung:</span> Deaktiviere deinen Virenscanner, führe es als Administrator aus, gib deine Rockstar-/Steam-Zugangsdaten ein oder schließe eine „Human-Verification“-Umfrage ab.</li>
+        <li><span class="text-fg font-medium">Die Nutzlast:</span> Diebstahl von Zugangsdaten, Session-Hijacking oder Malware — niemals ein Spiel.</li>
+      </ol>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Wenn du bereits etwas heruntergeladen hast</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>Trenne dich vom Internet und führe einen vollständigen Virenscan durch.</li>
+        <li>Ändere die Passwörter für Rockstar, Steam, Epic, Discord und deine E-Mail — von einem anderen, sauberen Gerät aus.</li>
+        <li>Widerrufe aktive Sessions in den Sicherheitseinstellungen jedes Accounts.</li>
+        <li>Aktiviere überall, wo sie angeboten wird, die Zwei-Faktor-Authentifizierung.</li>
+        <li>Falls du Zahlungsdaten eingegeben hast, wende dich an deine Bank.</li>
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Unsere Richtlinie</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        Diese Seite verfolgt die Kompatibilitätsforschung. Wir hosten, spiegeln oder verlinken niemals
+        Spieldateien, ausführbare Dateien, „geleakte Builds“ oder Download-Mirror — einschließlich Links zu
+        Repositories, die per DMCA entfernt wurden. Wenn du eine Seite siehst, die unter unserem Namen einen
+        GTA-VI-Download anbietet, sind wir das nicht.
+      </p>
+      <p class="text-[14px] text-fg-2 leading-relaxed mt-3">
+        Die legitimen Wege, GTA VI heute zu spielen, sind eine PS5 oder eine Xbox Series X|S — sieh dir die
+        <a href={localizedPath("/remote-play/", "de")} class="text-info hover:text-accent">Remote-Play-Optionen</a> an, wenn du
+        von einem PC-verbundenen Setup aus spielen willst, und den
+        <a href={localizedPath("/pc-release-date/", "de")} class="text-info hover:text-accent">PC-Release-Status</a> für die offiziellen
+        Informationen.
+      </p>
+    </section>
+  </div>
+</Base>

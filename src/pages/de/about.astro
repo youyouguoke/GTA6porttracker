@@ -1,0 +1,80 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("de");
+---
+
+<Base
+  title="Über GTA VI PC Port Tracker — Unabhängigkeit, redaktionelle Regeln und Kontakt"
+  description="Was diese Seite ist, was sie nicht ist, unsere redaktionellen Grundsätze und wie du uns kontaktierst. Unabhängig von Rockstar Games und Take-Two Interactive."
+  lang="de"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "de"), label: ui.nav.overview }, { label: ui.footer.about }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">Über diese Seite</h1>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Was diese Seite ist</h2>
+      <p class="text-[15px] text-fg-2 leading-relaxed">
+        GTA VI PC Port Tracker ist eine unabhängige Datenbank, die Community-Projekte verfolgt, die
+        versuchen, die Konsolenversion von Grand Theft Auto VI auf dem PC zum Laufen zu bringen. Wir
+        erfassen die gemeldete Phase jedes Projekts, bewerten die Evidenz hinter jeder Behauptung und
+        bewahren die öffentliche Dokumentation — einschließlich der DMCA-Takedowns — mit Daten und
+        Quellen.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Was diese Seite nicht ist</h2>
+      <ul class="space-y-2.5 text-[15px] text-fg-2 leading-relaxed list-none">
+        <li class="flex gap-3"><span class="text-danger shrink-0">—</span>Nicht mit Rockstar Games oder Take-Two Interactive verbunden, von ihnen unterstützt oder ihnen angeschlossen.</li>
+        <li class="flex gap-3"><span class="text-danger shrink-0">—</span>Keine Download-Seite. Wir hosten keine Spieldateien, keine gecrackten Builds und keine geleakten Assets und verlinken auf keine Mirrors von entfernten Repositories.</li>
+        <li class="flex gap-3"><span class="text-danger shrink-0">—</span>Keine Gerüchteschleuder. Behauptungen ohne nachvollziehbare Evidenz werden als Unbestätigt gekennzeichnet, und KI-gestützte Entwürfe werden niemals ohne menschliche Prüfung veröffentlicht.</li>
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Redaktionelle Grundsätze</h2>
+      <ol class="space-y-2.5 text-[15px] text-fg-2 leading-relaxed list-decimal list-inside">
+        <li>Keine Quelle, keine Schlussfolgerung.</li>
+        <li>Keine Testumgebung, kein Leistungsvergleich.</li>
+        <li>Kein gültiger Testdatensatz, keine GPU-Seite.</li>
+        <li>Projektphasen und Evidenzbewertungen ändern sich nur durch menschliche Prüfung.</li>
+        <li>Community-Meldungen werden niemals als offizielle Informationen verpackt.</li>
+        <li>Korrekturen werden öffentlich protokolliert und niemals still gelöscht.</li>
+      </ol>
+      <p class="text-[13px] text-fg-2 mt-4">
+        Details: <a href={localizedPath("/methodology/", "de")}>Methodik</a> · <a href={localizedPath("/sources/", "de")}>Quellen</a> · <a href={localizedPath("/corrections/", "de")}>Korrekturen</a>
+      </p>
+    </section>
+
+    <section class="mt-8" id="disclaimer">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Haftungsausschluss</h2>
+      <div class="card p-5">
+        <p class="text-[13px] text-fg-2 leading-relaxed">
+          GTA VI PC Port Tracker ist ein unabhängiges Community-Tracking-Projekt und steht in keiner
+          Verbindung zu Rockstar Games oder Take-Two Interactive. „Grand Theft Auto“ und „GTA“ sind
+          Marken von Take-Two Interactive. Alle Projektdaten stammen aus öffentlichen Quellen und
+          werden nur zu Informationszwecken bereitgestellt. Community-Port-Projekte sind inoffiziell;
+          Testergebnisse auf dieser Seite stellen keine offizielle Unterstützung dar, implizieren nicht,
+          dass ein Projekt in deiner Gerichtsbarkeit legal ist, und dürfen nicht als Befürwortung der
+          Umgehung von Kopierschutz verstanden werden. Wir stellen keine Spieldateien, Cracks, Bypasses
+          oder Links zu entfernten Repositories bereit.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-8" id="contact">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Kontakt</h2>
+      <p class="text-[15px] text-fg-2 leading-relaxed">
+        Korrekturen, Evidenzeinreichungen und Presse:
+        <a href="mailto:editor@gta6porttracker.app" class="text-info hover:text-accent"> editor@gta6porttracker.app</a>
+      </p>
+      <p class="text-[13px] text-fg-3 mt-2">Für rechtliche Hinweise nutze bitte dieselbe Adresse mit „LEGAL“ in der Betreffzeile.</p>
+    </section>
+  </div>
+</Base>
