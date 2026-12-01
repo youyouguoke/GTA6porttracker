@@ -1,0 +1,5 @@
+{
+  "category": "methodology",
+  "question": "Was bedeutet „Bootable“ in diesem Tracker?",
+  "answer": "S1 (Startfähig) bedeutet, dass das ausführbare Programm auf dem PC startet und Code ausführt – nicht mehr. Es impliziert weder sichtbare Ausgabe noch Menüs oder Gameplay. Die Stufenskala reicht von S0 (startet nicht) bis S5 (Dauersession von 30+ Minuten); ein Projekt kann monatelang startfähig sein, ohne visuelle Ausgabe zu erreichen."
+}

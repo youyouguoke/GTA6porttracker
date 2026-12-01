@@ -1,0 +1,5 @@
+{
+  "category": "methodology",
+  "question": "Was beweisen ein erfolgreicher Compile, ein erstes Bild und Frame Generation?",
+  "answer": "Jedes beweist genau eine enge Sache: Ein Compile bedeutet, dass ein Werkzeug seine eigene Prüfung bestanden hat; ein erstes Bild bedeutet, dass etwas auf dem Bildschirm erschien; Frame Generation bedeutet, dass zusätzliche Bilder synthetisiert wurden. Keines davon belegt Spielbarkeit. Eine Spielbarkeitsaussage erfordert Belege für anhaltende Eingabe, Rendering und Stabilität über eine nennenswerte Session."
+}

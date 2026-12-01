@@ -1,0 +1,5 @@
+{
+  "category": "methodology",
+  "question": "Warum ist das Erreichen des Menüs etwas anderes als das Erreichen des Gameplays?",
+  "answer": "Ein reaktionsfähiges Menü testet einige Rendering- und Eingabepfade. Gameplay erfordert zusätzlich eine funktionierende Welt, nutzbare Steuerung, dauerhaftes Rendering und genug Stabilität, um über eine kurze Demo hinaus zu spielen. Deshalb sind XCLs Sprachmenü-Bildschirm mit 30 FPS (S3) und ztrxs Spielen in einer Mission (S4) unterschiedliche Stufen – und deshalb ist keine von beiden „das Spiel läuft auf dem PC“ im alltäglichen Sinne."
+}

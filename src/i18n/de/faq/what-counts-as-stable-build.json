@@ -1,0 +1,5 @@
+{
+  "category": "methodology",
+  "question": "Was würde als stabiler Community-Build zählen?",
+  "answer": "Unabhängige Tester, die denselben Build identifizieren, kontinuierlich spielen, ihre Hardware angeben und Darstellungsfehler sowie Abstürze dokumentieren. In-Game-Aufnahmen allein sind nur ein Teil dieser Beweislage. Kein aktuelles Projekt erreicht diese Messlatte – die längste verifizierte Session bisher ist ztrxs absturzfreier Lauf von 90+ Minuten, auf einem einzigen Rechner, durch den Entwickler selbst."
+}

@@ -1,0 +1,5 @@
+{
+  "category": "methodology",
+  "question": "Bedeutet eine Meldung von 30 FPS, dass das Spiel gut läuft?",
+  "answer": "Prüfe, woher die Zahl stammt. Ein Menübildschirm mit 30 FPS und 30 FPS im Spielgeschehen messen völlig unterschiedliche Dinge – jede 30-FPS-Zahl, die wir derzeit erfassen, stammt aus einem Menü oder Ladebildschirm. Eine aussagekräftige Meldung braucht außerdem Angaben zu Build, Hardware und Testdauer, weshalb unsere Benchmark-Einträge immer das Testszenario enthalten."
+}

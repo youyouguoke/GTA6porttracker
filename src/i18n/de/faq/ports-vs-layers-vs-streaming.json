@@ -1,0 +1,5 @@
+{
+  "question": "Wie unterscheiden sich PC-Ports, Kompatibilitätsschichten und Streaming?",
+  "answer": "Ein nativer Port ist offizieller Code, der für PC gebaut wurde (existiert für GTA VI nicht). Eine Kompatibilitätsschicht führt die Konsolen-Executable auf dem PC aus, indem sie Systemaufrufe übersetzt (VIctory, XCL). Statische Rekompilierung übersetzt den Code der Executable im Voraus (Leonida). Streaming ist lediglich das entfernte Spielen der Konsolenversion – ganz ohne PC-Code. Jedes Projekt, das wir verfolgen, fällt in die beiden mittleren Kategorien.",
+  "category": "projects"
+}

@@ -1,0 +1,5 @@
+{
+  "question": "Warum unterscheiden sich die gemeldeten Grafiken und Bildraten so stark?",
+  "answer": "Weil es sich um unterschiedliche Codebasen in unterschiedlichen Phasen handelt, die auf unterschiedlicher Hardware getestet werden. VIctory-Forks (ztrx, Belobug, victory-fork, DexNom, AvatarManz, VItoriaBr) stimmen das Rendering jeweils anders ab – deshalb zeigt eine RX 9070 XT ~8 FPS in der Spielwelt, während eine RTX 3050 1–3 FPS zeigt. Zahlen sind nur innerhalb desselben Builds, Szenarios und derselben Hardware vergleichbar – deshalb führen wir sie niemals zu einem einzigen Ranking zusammen.",
+  "category": "projects"
+}

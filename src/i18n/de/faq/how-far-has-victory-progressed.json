@@ -1,0 +1,5 @@
+{
+  "question": "Wie weit ist VIctory gekommen?",
+  "answer": "VIctory (Marvis' Rust-Kompatibilitätsschicht) rendert Menüs mit ~30 FPS, und der Entwickler meldet, dass die Intro-Cinematics der ersten Mission Straßen, Fahrzeuge und Charaktere darstellt – mit 1–2 Sekunden pro Frame, unbeleuchteten Oberflächen und Geometriefehlern. Der Betreiber meldet, dass gesteuertes Gameplay erreichbar, aber instabil ist. Öffentliche Demos belegen bislang kein dauerhaftes Gameplay auf unabhängiger Hardware.",
+  "category": "projects"
+}

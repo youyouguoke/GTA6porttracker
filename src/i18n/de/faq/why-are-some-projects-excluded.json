@@ -1,0 +1,5 @@
+{
+  "category": "sources",
+  "question": "Warum werden manche Projekte nicht verfolgt oder als ausgeschlossen markiert?",
+  "answer": "Discovery-Scans finden Dutzende Repositories – viele sind Duplikate, Umbenennungen, leere Forks oder fremde Projekte. Ein Ausschluss oder ein Flag ist ein Prüfhinweis, keine Anschuldigung: Wir stufen ein Projekt nur dann als verfolgt ein, wenn es Belege, die sich spezifisch auf GTA VI beziehen gibt, die es wert sind, festgehalten zu werden. Ein Ausschluss ist keine Aussage, dass ein Projekt bösartig ist."
+}

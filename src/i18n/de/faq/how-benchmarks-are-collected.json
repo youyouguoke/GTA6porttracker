@@ -1,0 +1,5 @@
+{
+  "category": "evidence",
+  "question": "Wie werden die GPU-Benchmark-Zahlen erhoben?",
+  "answer": "Jeder Eintrag wird aus einer öffentlichen Quelle übernommen – aus einem Projekt-README, den veröffentlichten Testnotizen eines Entwicklers oder der verifizierten Beobachtung des Original-Trackers – und auf der GPU-Seite verlinkt. Wir erfassen das Szenario (Menüs, Intro-Cinematik, offene Welt), weil es verändert, was die Zahl bedeutet. Wir schätzen niemals, interpolieren oder erfinden Werte; wenn keine FPS gemeldet wurden (z. B. bei TuxBox), steht das so im Eintrag."
+}
