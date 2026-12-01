@@ -63,3 +63,14 @@ Fields used for grouping/filtering (e.g. faq `category`, updates `category`) are
 - Quotes: German „…" allowed in prose; inside JS/TS double-quoted strings make sure the closing quote is the typographic “ not ASCII " (breaks the string — build error at line end).
 - Plurals: two-way (1 Eintrag / N Einträge) — simple ternary fine.
 - Grouping keys (faq category etc.) stay EN verbatim.
+
+## French (fr) additions
+- Register: vous, neutral tech-info tone — not tu.
+- Never translate: project names (VIctory, ztrx, Belobug, XCL, Leonida, TuxBox, CGBJ…), GPU/CPU models, GTA VI/GTA 6, Rockstar Games, Take-Two, GitHub, DMCA, Proton, Steam Deck, PS5, Xbox.
+- E-grade names: E1 Confirmé, E2 Rapporté par le développeur, E3 Rapporté par la communauté, E4 Non vérifié, E5 Contesté — never upgrade (communauté ≠ confirmé).
+- Stage names: S0 Ne démarre pas, S1 Démarre, S2 Affichage, S3 Interactif, S4 Mouvement en jeu, S5 Session prolongée.
+- Dates: fmtDateLong(x, "fr-FR") → 26 novembre 2026; partial dates stay as-is.
+- Quotes: guillemets « … » in prose; typographic apostrophe ' (U+2019) in prose; JS strings always double-quoted — an ASCII ' inside a single-quoted JS string breaks the build.
+- Numbers: French thousands separator is a space — write 3 007 (not 3,007); FPS/dates always interpolated from EN data.
+- Plurals: two-way (1 entrée / N entrées) — simple ternary fine.
+- Grouping keys (faq category etc.) stay EN verbatim — display labels live in templates.

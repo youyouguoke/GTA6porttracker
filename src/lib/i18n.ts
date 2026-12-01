@@ -37,6 +37,14 @@ const OVERLAYS: Record<Exclude<Locale, "en">, Record<OverlayKind, Record<string,
     faq: import.meta.glob<Overlay>("../i18n/de/faq/*.json", { eager: true, import: "default" }),
     official: import.meta.glob<Overlay>("../i18n/de/official/*.json", { eager: true, import: "default" }),
   },
+
+  fr: {
+    projects: import.meta.glob<Overlay>("../i18n/fr/projects/*.json", { eager: true, import: "default" }),
+    gpu: import.meta.glob<Overlay>("../i18n/fr/gpu/*.json", { eager: true, import: "default" }),
+    updates: import.meta.glob<Overlay>("../i18n/fr/updates/*.json", { eager: true, import: "default" }),
+    faq: import.meta.glob<Overlay>("../i18n/fr/faq/*.json", { eager: true, import: "default" }),
+    official: import.meta.glob<Overlay>("../i18n/fr/official/*.json", { eager: true, import: "default" }),
+  },
 };
 
 function findOverlay(map: Record<string, Overlay>, key: string): Overlay | undefined {
