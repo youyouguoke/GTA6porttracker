@@ -1,0 +1,136 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("ru");
+const STAGE_ORDER = ["S0", "S1", "S2", "S3", "S4", "S5"] as const;
+const EVIDENCE_ORDER = ["E1", "E2", "E3", "E4", "E5"] as const;
+---
+
+<Base
+  title="Методология — как мы проверяем порты GTA 6 на ПК"
+  description="Наши определения этапов разработки (S0–S5), уровни доказательств (E1–E5), правила записи тестов на GPU, частота обновления и процесс проверки человеком."
+  lang="ru"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "ru"), label: ui.nav.overview }, { label: ui.footer.methodology }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">Методология</h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      Как получается каждая цифра и каждый статус на этом сайте — и чего мы делать отказываемся.
+    </p>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Этапы разработки (S0–S5)</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed mb-4">
+        Этапы измеряют <em>подтверждённые возможности</em>, а не степень готовности. Проект никогда
+        не поднимается на этап выше без доказательств, и «не подтверждено» никогда не означает
+        «не удалось».
+      </p>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[520px]">
+          <thead><tr><th>Этап</th><th>Название</th><th>Стандарт проверки</th></tr></thead>
+          <tbody>
+            {STAGE_ORDER.map((code) => (
+              <tr>
+                <td><span class="chip chip-s">{code}</span></td>
+                <td class="text-fg">{ui.stages[code].name}</td>
+                <td class="text-fg-2 text-[13px]">{ui.stages[code].desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Уровни доказательств (E1–E5)</h2>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[520px]">
+          <thead><tr><th>Уровень</th><th>Название</th><th>Определение</th></tr></thead>
+          <tbody>
+            {EVIDENCE_ORDER.map((code) => (
+              <tr>
+                <td><span class={`chip chip-${code.toLowerCase()}`}>{code}</span></td>
+                <td class="text-fg">{ui.evidence[code].name}</td>
+                <td class="text-fg-2 text-[13px]">{ui.evidence[code].desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="card mt-4 p-5 border-l-2 border-l-ok">
+        <p class="text-[14px] text-fg font-medium mb-2">Требования к E1 (Подтверждено)</p>
+        <ul class="text-[13px] text-fg-2 space-y-1.5 list-disc list-inside leading-relaxed">
+          <li>Публичные исходные доказательства (запись без монтажа или проверяемый журнал)</li>
+          <li>Определяемые тестовая среда и версия проекта</li>
+          <li>Независимое воспроизведение достижения третьей стороной</li>
+          <li>Редакционная проверка человеком с фиксацией даты проверки</li>
+        </ul>
+        <p class="text-xs text-fg-3 mt-3">E1 означает публично воспроизведённые доказательства — это не лабораторная сертификация, и ИИ никогда его не присваивает.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+        <div class="card p-5">
+          <p class="text-[14px] text-fg font-medium mb-2">E1-A · Независимое воспроизведение</p>
+          <p class="text-[13px] text-fg-2 leading-relaxed">
+            Наша команда (или независимая лаборатория) самостоятельно воспроизвела достижение.
+            Это самый высокий уровень — сейчас ни один проект в этом трекере не имеет E1-A,
+            потому что мы пока сами не запускаем средства совместимости, созданные сообществом.
+          </p>
+        </div>
+        <div class="card p-5">
+          <p class="text-[14px] text-fg font-medium mb-2">E1-B · Независимая проверка доказательств</p>
+          <p class="text-[13px] text-fg-2 leading-relaxed">
+            Проверяемая третья сторона воспроизвела и опубликовала достижение, а наши редакторы
+            независимо проверили исходные доказательства (запись, среду, версию). Мы прямо
+            указываем на каждой странице проекта, что сами его не воспроизводили. На странице
+            каждого проекта с E1 есть полная панель «Проверка доказательств»: тип, исходные
+            доказательства, проверяющий, дата, достижение и статус воспроизведения.
+          </p>
+        </div>
+      </div>
+      <p class="text-xs text-fg-3 mt-3">
+        Различие E1-A / E1-B — это метка типа проверки, а не новый уровень; она нужна, чтобы
+        «подтверждено» никогда не скрывало, как именно получено подтверждение. По состоянию на
+        аудит доказательств от 26.11.2026
+        <span class="text-fg-2">ни один отслеживаемый проект не имеет E1</span>: Belobug и ztrx
+        переведены на E3, потому что проверка публичного видео трекером — это не независимое
+        воспроизведение. См. журнал исправлений.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Записи тестов на GPU</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>Каждая запись переносится из публичного отчёта с сохранением его среды (GPU, ОС, сценарий и длительность, где указано).</li>
+        <li>Отсутствующие поля остаются пустыми — мы никогда ничего не интерполируем и не оцениваем на глаз.</li>
+        <li>Результаты из разных сборок, сценариев или условий никогда не объединяются в один рейтинг.</li>
+        <li>Результаты одиночного запуска помечаются как ограниченная выборка.</li>
+        <li>Страница GPU существует, только если есть хотя бы одна действительная запись с источником.</li>
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Частота обновления и проверка</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>В периоды активной разработки источники проверяются ежедневно; на каждой странице указана дата последней проверки.</li>
+        <li>Автоматический сбор данных (звёзды, форки, коммиты) может обновлять статистику, но никогда — выводы.</li>
+        <li>Смена этапа, смена уровня доказательств, новые проекты, новые записи GPU и смена официального статуса требуют проверки человеком до публикации.</li>
+        <li>Все данные находятся под контролем версий; каждое изменение отслеживается в истории репозитория.</li>
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Чего мы никогда не делаем</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>Публиковать проценты готовности — их нельзя честно измерить.</li>
+        <li>Подавать отчёты сообщества как официальную информацию.</li>
+        <li>Выдавать выводы, сгенерированные ИИ, за факты.</li>
+        <li>Размещать или давать ссылки на файлы игры, кряки, утёкшие материалы или зеркала удалённых репозиториев.</li>
+        <li>Делать выводы о юридических причинах (например, DMCA), если репозиторий исчез без опубликованного уведомления.</li>
+      </ul>
+    </section>
+  </div>
+</Base>

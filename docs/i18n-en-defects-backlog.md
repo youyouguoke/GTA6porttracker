@@ -29,3 +29,15 @@ Phase 1 子代理报告汇总。修复时单独 commit，修 EN + 各语 overlay
 - remote-play: title uses "GTA 6" vs H1 "GTA VI"; title/H1 near-duplicate
 - safety/fake-downloads + several pages: hardcoded internal hrefs instead of localizedPath (breaks future locales)
 - corrections: no victory-fork retraction row despite plan; Belobug row references Methodology without link
+
+## From ru Waves 1–2 (subagent-reported, 2026-12-01)
+- cgbj.json: FPS contradiction — description claims ~20 FPS avg, verification.verified_milestone says ~4 FPS
+- victory-fork.json: short_description "corrected ~7–8 FPS" appears nowhere in body (body cites 3/2–5/8–10)
+- belobug.json: short_description ~8 FPS vs README 5–7 FPS in same file
+- projects/index.astro: dead bucket branch (30D/90D both 15); donut center labels semantics swapped-ish
+- index.astro: hardcoded "Updated" instead of ui.common.updated; GPU stats card bare "without"
+- gpu/index.astro: unused Chips import + cardPhoto const (also copied into es)
+- fps.astro: table links /gpu/${g?.slug}/ have no null guard (renders /gpu/undefined/ on miss)
+- system-requirements.astro: dead import sourceById
+- EN title/H1 branding mix "GTA 6" vs "GTA VI" across pages
+- es overlays inherited stale victory-fork SEO (2–5 FPS) — fix EN first, then sync es+ru

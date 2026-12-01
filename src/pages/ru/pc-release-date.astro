@@ -1,0 +1,146 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { sourceById, fmtDateLong } from "../../lib/data";
+import { localizedReleaseStatus } from "../../lib/i18n";
+import { getUi } from "../../i18n";
+import { localizedPath } from "../../i18n/routes";
+
+const ui = getUi("ru");
+const releaseStatus = localizedReleaseStatus("ru");
+
+const officialStatusLabel: Record<string, string> = {
+  not_announced: "Не объявлено",
+  announced: "Официально объявлено",
+  released: "Вышла",
+  unknown: "Неизвестно",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Дата выхода GTA 6 на ПК — официальный статус",
+  url: "https://gta6porttracker.app/ru/pc-release-date/",
+  dateModified: releaseStatus.last_checked_at,
+};
+---
+
+<Base
+  title="Дата выхода GTA 6 на ПК — официальный статус"
+  ogImage="/images/vice-city-coastal-metropolis-panorama.jpg"
+  description="Выйдет ли GTA 6 на ПК? Rockstar не объявляла версию для ПК. Официальные источники, заявления Take-Two, неподтверждённый отчёт о Q1 2027 и то, что остаётся неизвестным."
+  jsonLd={jsonLd}
+  lang="ru"
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "ru"), label: ui.nav.overview }, { label: ui.footer.pcReleaseDate }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      Дата выхода GTA 6 на ПК
+    </h1>
+    <!-- Direct answer first — quotable by AI assistants and featured snippets -->
+    <p class="mt-3 text-[16px] text-fg leading-relaxed font-medium">
+      Срока выхода GTA 6 на ПК нет. По состоянию на{" "}
+      {new Date(releaseStatus.last_checked_at).toLocaleString("ru-RU", { month: "long", year: "numeric", timeZone: "UTC" })},
+      Rockstar Games не объявляла версию GTA VI для ПК; игра доступна только на PS5 и
+      Xbox Series X|S.
+    </p>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      Ниже: что Rockstar и Take-Two сказали на самом деле, официально — и как читать слухи.
+    </p>
+
+    <!-- Status banner -->
+    <div class="card mt-8">
+      <div class="card-header">Текущий официальный статус</div>
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div>
+            <p class="label-caps mb-1">Официальный релиз на ПК</p>
+            <p class="text-[30px] sm:text-[34px] font-semibold text-warn leading-tight">
+              {officialStatusLabel[releaseStatus.status]}
+            </p>
+          </div>
+          <div>
+            <p class="label-caps mb-1">Подтверждённые платформы</p>
+            <p class="text-[15px] text-fg font-medium">PlayStation 5 · Xbox Series X|S</p>
+            <p class="text-xs text-fg-3 font-mono tnum mt-0.5">Вышла 19 ноября 2026 года</p>
+          </div>
+          <div>
+            <p class="label-caps mb-1">Последняя проверка</p>
+            <p class="text-[13px] text-fg-2 font-mono tnum">{fmtDateLong(releaseStatus.last_checked_at, "ru-RU")}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">Что Rockstar объявила официально</h2>
+      <div class="space-y-4 text-[15px] text-fg-2 leading-relaxed">
+        <p>
+          Единственный анонс платформ от Rockstar касается только консолей. Уведомление о переносе — перенёсшее игру на
+          <span class="text-fg font-medium"> 19 ноября 2026 года</span> — упоминает PlayStation 5 и Xbox Series X|S,
+          и с тех пор никакие другие платформы не добавлялись.
+        </p>
+        <p>
+          Документы самой Take-Two это подтверждают. Отчёт о результатах за Q2 FY2027 (поданный в
+          SEC 9 ноября 2026 года) указывает Grand Theft Auto VI только для PS5 и Xbox Series X|S.
+          В том же документе у других проектов Take-Two стоят пометки PC — у GTA VI её нет.
+        </p>
+        <p>
+          На вопрос Bloomberg о ПК в мае 2026 года генеральный директор Take-Two Strauss Zelnick ответил, что Rockstar
+          <em> «всегда начинает с консолей»</em> и что приоритет — основная консольная аудитория.
+          На ноябрьской конференции по итогам квартала он переадресовал вопросы о ПК команде Rockstar: информация о новых версиях
+          <em> «всегда поступает от наших лейблов»</em>.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">Подтверждённая информация</h2>
+      <div class="card divide-y divide-border-soft">
+        {[
+          ["GTA VI вышла на PS5 и Xbox Series X|S 19 ноября 2026 года", "Rockstar / Take-Two"],
+          ["Версия для ПК не объявлена", "Каналы Rockstar, проверено " + fmtDateLong(releaseStatus.last_checked_at, "ru-RU")],
+          ["GTA VI отсутствует в Steam, Epic Games Store и Rockstar Games Launcher", "Проверки магазинов, ноя 2026"],
+          ["В документе Take-Two в SEC указаны только консольные платформы", "Отчёт SEC за Q2 FY2027"],
+        ].map(([fact, src]) => (
+          <div class="px-4 sm:px-5 py-3.5 flex items-start justify-between gap-4">
+            <p class="text-[14px] text-fg">{fact}</p>
+            <span class="text-xs text-fg-3 shrink-0 text-right">{src}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">Что остаётся неизвестным</h2>
+      <ul class="space-y-3 text-[15px] text-fg-2 leading-relaxed list-none">
+        <li class="flex gap-3"><span class="text-warn shrink-0">—</span>Есть ли версия для ПК в разработке (по традиции серии — почти наверняка да, но официально не объявлено).</li>
+        <li class="flex gap-3"><span class="text-warn shrink-0">—</span>Окно выхода на ПК. <span class="text-warn font-medium">Неофициальный отчёт:</span> {releaseStatus.rumor?.claim} — по данным {releaseStatus.rumor?.origin}; ни Rockstar, ни Take-Two это не подтверждали, и мы маркируем это как слух.</li>
+        <li class="flex gap-3"><span class="text-warn shrink-0">—</span>Системные требования для ПК, магазин, цена и выйдет ли GTA VI Online одновременно с игрой (по данным Bloomberg, мультиплеер ожидается в конце 2027 года — это тоже не подтверждено).</li>
+      </ul>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-[22px] font-semibold text-fg mb-4">Официальные источники</h2>
+      <div class="card divide-y divide-border-soft">
+        {releaseStatus.source_ids.map((id) => {
+          const s = sourceById.get(id);
+          if (!s) return null;
+          return (
+            <div class="px-4 sm:px-5 py-3.5">
+              <a href={s.url} target="_blank" rel="nofollow noopener" class="text-[14px] font-medium text-info hover:text-accent">
+                {s.name} ↗
+              </a>
+              <p class="text-xs text-fg-3 mt-0.5">{s.publisher} · опубликовано {s.published_at ?? "—"} · проверено {fmtDateLong(s.collected_at, "ru-RU")}</p>
+            </div>
+          );
+        })}
+      </div>
+      <p class="text-xs text-fg-3 mt-3">
+        Эта страница сверяется с официальными каналами при каждом обновлении данных. Последняя проверка
+        <span class="font-mono tnum"> {fmtDateLong(releaseStatus.last_checked_at, "ru-RU")}</span>.
+      </p>
+    </section>
+  </div>
+</Base>
