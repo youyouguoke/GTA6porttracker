@@ -1,0 +1,8 @@
+{
+  "short_description": "AvatarManz 的速度调优版 VIctory 分支：在 RX 7900 XTX 上户外步行可达 11–17 FPS。",
+  "description": "AvatarManz 的 VIctory-7900XTX 分支在 VIctory 之上整合了 victory-fork、DexNom 和 Belobug 的成果，并加入了自身的加速优化——游戏的绘制调用被分配到八个线程进行转换。在 AMD Radeon RX 7900 XTX 上，户外步行约 11–17 FPS，而繁忙的街道追逐场景会降至 6–10 FPS，并偶有长帧。一段标题为“Actually playable”的 Reddit 片段记录了该构建。遗留问题包括户外树木、植被和远处建筑闪烁，以及室内画面偏暗。",
+  "seo": {
+    "title": "VIctory-7900XTX（AvatarManz）— RX 7900 XTX 上 11–17 FPS 运行 GTA VI",
+    "description": "AvatarManz 的速度调优版 VIctory 分支，运行于 RX 7900 XTX：步行 11–17 FPS，追逐场景 6–10 FPS。测试环境与证据。"
+  }
+}

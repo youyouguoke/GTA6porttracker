@@ -1,0 +1,8 @@
+{
+  "short_description": "DexNom 的 VIctory 分支，已能进入游戏世界游玩，帧率约 3 FPS。",
+  "description": "DexNom 的 VIctory 分支是社区兼容层尝试之一，让 GTA VI 的可执行文件在游戏中运行起来。原始追踪者记录它到达了菜单、世界和基础可操作的移动，帧率约 3 FPS，剧情进度有限。与领先的构建相比，其公开验证较为薄弱；在独立测试者复现之前，请将其报告的状态视为社区报告。",
+  "seo": {
+    "title": "DexNom/VIctory — GTA VI 分支状态：约 3 FPS",
+    "description": "DexNom 的 VIctory 分支：报告以约 3 FPS 进入游戏世界游玩。阶段、证据等级与来源。"
+  }
+}

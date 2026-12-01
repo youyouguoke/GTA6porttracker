@@ -1,0 +1,8 @@
+{
+  "title": "TuxBox 在 Linux 上进入剧情开场，随后崩溃",
+  "summary": "一次在 RTX 4070 Ti SUPER 上的 Proton 测试记录到 GTA VI 的剧情开场所持续时间为 9 分 41 秒，随后运行崩溃。画面输出质量、玩家操控和帧间隔表现均未经验证。",
+  "seo": {
+    "title": "TuxBox Proton 测试：剧情开场 9 分 41 秒 — GTA VI PC 更新",
+    "description": "在 RTX 4070 Ti SUPER 上的 Proton 环境中记录到 GTA VI 剧情开场，随后崩溃。测试范围与证据说明。"
+  }
+}

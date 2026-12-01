@@ -1,0 +1,8 @@
+{
+  "short_description": "Linux/Proton 路线的尝试，画出了 GTA VI 的首批画面并在崩溃前记录了剧情开场。",
+  "description": "TuxBox 通过 Linux 上的 Proton 来运行 GTA VI，而不是使用定制的兼容层。11 月 24 日，它画出了 GTA VI 的第一个画面——在 Proton 下可见的角色选择提示。11 月 25 日的一次 Proton 测试在 RTX 4070 Ti SUPER 上记录到剧情开场播放到 9 分 41 秒，随后崩溃。该测试未能验证可见画面的输出质量、玩家操控和帧节奏。它仍然是 Linux 兼容性方面一个早期但值得注意的数据点。",
+  "seo": {
+    "title": "TuxBox — 通过 Proton 在 Linux 上运行 GTA VI：首批画面与开场记录",
+    "description": "TuxBox 的 Proton 尝试：在 RTX 4070 Ti SUPER 上记录到 GTA VI 剧情开场播放 9 分 41 秒后崩溃。证据等级与测试细节。"
+  }
+}

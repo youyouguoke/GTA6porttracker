@@ -1,0 +1,8 @@
+{
+  "short_description": "Marvis 用 Rust 编写的兼容层，可在 Windows 上原生运行 GTA VI 的 Xbox Series 版本。",
+  "description": "VIctory 是开发者 Marvis 用 Rust 编写的兼容层，目标是在 PC 上原生运行 GTA VI 的 Xbox Series 可执行文件。11 月 23 日，开发者直播了游戏进入菜单的画面，帧率约 15 FPS。11 月 24 日的一份开发者状态报告记录了首个任务开场在一台配备 AMD RX 6700 XT 的 Windows 11 PC 上渲染的情况：菜单以 30 FPS 运行，开场过场动画绘制出街道、车辆和角色，但每帧约需一到两秒，世界加载耗时约 50 秒，且存在未打光的表面和缺失或变形的几何体。开发者报告称现在已可实现受控游玩，但构建仍不稳定，README 仍声明其不可游玩，世界内帧率约 1 FPS。仅在单台机器上测试过；尚未被独立测试者复现。",
+  "seo": {
+    "title": "VIctory — GTA VI PC 移植项目状态与证据",
+    "description": "VIctory（Marvisak）兼容层：当前阶段、证据等级、RX 6700 XT 测试结果、开发历史与来源。独立追踪。"
+  }
+}

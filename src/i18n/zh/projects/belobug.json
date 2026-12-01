@@ -1,0 +1,8 @@
+{
+  "short_description": "面向 AMD 调优的 VIctory 分支，在 RX 9070 XT 上以约 8 FPS 渲染出接近主机观感的开放世界。",
+  "description": "Belobug 的 VIctory 分支面向 AMD Radeon，并且按原始追踪者 11 月 25 日的评估，是目前视觉上走得最远的一个：开放世界看起来接近零售版游戏——有光照、有贴图，有人物、车辆、植被、水面和天空。追踪者观察到接近主机水准的开放世界与任务游玩，硬件为 AMD Radeon RX 9070 XT 16 GB、Ryzen 7 9800X3D、64 GB 内存、Windows 11，帧率约 8 FPS。所有者现在报告称光线追踪已在 AMD 上工作，尽管 README 仍描述光追路径为失败状态。README 报告 5–7 FPS（驾驶时更低），并称该构建“尚不可玩”。该构建需要约 22 GB 内存和超过 16 GB 显存；尚未在任何 NVIDIA 或 Intel 硬件上测试过。",
+  "seo": {
+    "title": "Belobug VIctory-Belobug-AMD — RX 9070 XT 上 8 FPS 运行 GTA VI",
+    "description": "Belobug 的 AMD 版 VIctory 分支：RX 9070 XT 上以约 8 FPS 渲染接近主机水准的开放世界、光线追踪声明、硬件需求与证据。"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "short_description": "专为 GTA VI 打造的静态重编译项目，作者是 Hookshot 的作者。在收到 Take-Two 的 DMCA 通知后已下线。",
+  "description": "Leonida 是由 Hookshot 的作者专为 GTA VI 制作的静态重编译项目。2026 年 11 月 23 日，该项目下线：其 Discord 服务器消失，GitHub 仓库被删除，作者表示已退出。它最后报告的状态是游戏可执行文件能够运行，但呈现的每一帧都是黑屏。11 月 24 日，GitHub 公布了一份来自 Take-Two 的 DMCA 通知，覆盖 Leonida 仓库及其分支网络——共 3,007 个仓库被禁用。副本和一个冻结镜像仍在网上，但我们不为其提供链接。Leonida 在下线时是星标数最多的 GTA VI PC 项目。",
+  "seo": {
+    "title": "Leonida — GTA VI 重编译项目与 Take-Two DMCA 记录",
+    "description": "Leonida 静态重编译项目：最终状态、11 月 24 日覆盖 3,007 个分支的 Take-Two DMCA 通知、最后验证状态与来源。"
+  }
+}

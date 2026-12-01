@@ -1,0 +1,8 @@
+{
+  "short_description": "基于 AnyPS5 的分支，尝试将 PS5 着色器重编译应用于 Xbox 版。仓库自 11 月 23 日起离线；从未渲染出任何画面。",
+  "description": "americas-recomp 曾是 AnyPS5 的一个分支，用于测试 PS5 移植工具的 RDNA2 着色器重编译器能否处理 GTA VI 的 Xbox 版。它走的是与兼容层项目不同的技术路线：重链接加着色器重编译。该仓库于 11 月 23 日离线——目前返回 404，而其所有者的账号仍然活跃，也没有任何点名它的 DMCA 通知被公布。它从未渲染出画面；顶点布局、混合与描述符状态均是从可执行文件中推导出来的。我们不对仓库消失的原因作法律层面的推断。",
+  "seo": {
+    "title": "americas-recomp — 基于 AnyPS5 的 GTA VI 重编译尝试",
+    "description": "americas-recomp：用 PS5 着色器重编译器路线让 GTA VI 在 PC 上运行。仓库已离线，未渲染任何画面，状态未知。"
+  }
+}

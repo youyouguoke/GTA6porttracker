@@ -1,0 +1,8 @@
+{
+  "title": "Belobug 的 AMD 版本构建呈现出接近主机级别的画面，帧率约 8 FPS",
+  "summary": "最初的追踪者检查了 Belobug 在 RX 9070 XT 上运行的 VIctory-Belobug-AMD 分支构建：一个看起来接近正式版游戏——有光照、有纹理，包含人物、车辆、植被、水面和天空——的开放世界，帧率约为 8 FPS。项目所有者报告称光线追踪现已在 AMD 上正常工作。查看一段录屏并不等同于独立复现：没有任何第三方重新运行过该构建，因此该项目被评为 E3（社区报告）。",
+  "seo": {
+    "title": "Belobug AMD 构建验证：约 8 FPS — GTA VI PC 更新",
+    "description": "经追踪者验证的 Belobug VIctory 分支构建（RX 9070 XT）：接近主机水准的开放世界，约 8 FPS，附光线追踪说法及其局限。"
+  }
+}

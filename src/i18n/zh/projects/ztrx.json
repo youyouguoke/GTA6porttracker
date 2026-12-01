@@ -1,0 +1,8 @@
+{
+  "short_description": "ZETTROX 面向 NVIDIA 的 VIctory 与 victory-fork 整合构建；PC 上首个经核验的任务内击杀。",
+  "description": "ztrx 是 ZETTROX 将 VIctory 和 hyphennn 的 victory-fork 相结合的构建，针对 NVIDIA 显卡调优。开发者的测试笔记记录了一次超过 90 分钟无崩溃的单次会话，硬件为一台配备 RTX 3050 的 Windows 11 PC，从 Lucia 的序章一路玩到 Jason 的首个任务“Gone Fishing”。原始追踪者根据归属于该构建的片段，核验了 PC 版 GTA VI 中首次用枪击杀的里程碑。世界内性能为 1–3 FPS，渲染仍然很差：处于阴影中的物体全黑，明亮场景过曝。代码已于 11 月 25 日公开；在其他环境上的独立复现仍在进行中。",
+  "seo": {
+    "title": "ztrx — PC 版 GTA VI 首个经核验的任务内击杀与测试数据",
+    "description": "ztrx（ZETTROX）构建：PC 版 GTA VI 首个经核验的任务内击杀，RTX 3050 上 90 分钟无崩溃会话，世界内 1–3 FPS。证据与来源。"
+  }
+}

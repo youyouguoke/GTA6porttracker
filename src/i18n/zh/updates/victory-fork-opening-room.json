@@ -1,0 +1,8 @@
+{
+  "title": "victory-fork 将其开场房间基准修正为 7–8 FPS",
+  "summary": "hyphennn 撤回了此前开场房间约 2–5 FPS 的数据。修正后的测试笔记报告称，在一台配备 RTX 4070 的 Windows 11 PC 上，墙面、角色和灯具均有渲染，帧率约为 7–8 FPS。开场区域之外的稳定性尚未测试。我们记录的是修正后的数据，而非已撤回的数据。",
+  "seo": {
+    "title": "victory-fork 开场房间 2–5 FPS — GTA VI PC 更新",
+    "description": "RTX 4070 上开场房间渲染为 2–5 FPS；直播中带光线追踪光照的序章约 3 FPS。"
+  }
+}

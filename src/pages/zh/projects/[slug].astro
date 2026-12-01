@@ -1,0 +1,426 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import Chips from "../../../components/Chips.astro";
+import {
+  benchmarksForProject, gpuById, sourceById, lastActivity,
+} from "../../../lib/data";
+import { localizedProjects, localizedProject, localizedUpdates } from "../../../lib/i18n";
+import { getUi } from "../../../i18n";
+import { localizedPath } from "../../../i18n/routes";
+
+export function getStaticPaths() {
+  return localizedProjects("zh").map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const project = localizedProject(slug!, "zh")!;
+const ui = getUi("zh");
+const benches = benchmarksForProject(project.id);
+// localizedUpdates falls back to EN strings when an update overlay is missing.
+const relatedUpdates = localizedUpdates("zh").filter((u) => u.related_project_ids?.includes(project.id));
+const stageOrder = ["S0", "S1", "S2", "S3", "S4", "S5"];
+const currentIdx = stageOrder.indexOf(project.current_stage);
+
+// Chinese-locale date rendering; values stay fully data-driven.
+const fmtDate = (iso: string | null | undefined): string => {
+  if (!iso) return "—";
+  const d = new Date(iso.length === 10 ? iso + "T00:00:00Z" : iso);
+  return d.toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+};
+
+const capabilities = [
+  { label: "启动", minStage: "S1" },
+  { label: "画面输出", minStage: "S2" },
+  { label: "输入 / 交互", minStage: "S3" },
+  { label: "游戏内移动", minStage: "S4" },
+  { label: "持续会话（30 分钟以上）", minStage: "S5" },
+];
+
+const related = localizedProjects("zh").filter((p) => p.id !== project.id && p.current_stage === project.current_stage).slice(0, 3);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: project.seo.title,
+  description: project.seo.description,
+  dateModified: project.updated_at,
+  author: { "@type": "Organization", name: "GTA VI PC Port Tracker" },
+};
+---
+
+<Base title={project.seo.title} description={project.seo.description} jsonLd={jsonLd} lang="zh">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: localizedPath("/", "zh"), label: ui.nav.overview }, { href: localizedPath("/projects/", "zh"), label: ui.nav.projects }, { label: project.name }]} />
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6">
+      <!-- Main column -->
+      <div class="min-w-0">
+        <h1 class="text-[28px] sm:text-[32px] font-semibold leading-[1.2] tracking-tight text-fg">{project.name}</h1>
+        <p class="mt-2 text-[15px] text-fg-2 leading-relaxed">{project.short_description}</p>
+
+        <!-- Status panel -->
+        <div class="card mt-6">
+          <div class="card-header">当前状态</div>
+          <div class="p-5">
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <Chips stage={project.current_stage} evidence={project.evidence_level} lang="zh" />
+              <span class:list={["chip", project.status === "active" ? "chip-e1" : project.status === "discontinued" ? "chip-e5" : "chip-neutral"]}>
+                {ui.status[project.status]}
+              </span>
+            </div>
+            <!-- Stage scale -->
+            <div class="flex gap-1 mb-4" aria-label={`阶段 ${project.current_stage}，共 S0–S5`}>
+              {stageOrder.map((s, i) => (
+                <div
+                  class:list={[
+                    "h-1.5 flex-1 rounded-sm",
+                    i < currentIdx ? "bg-ok" : i === currentIdx ? "bg-accent" : "bg-border-soft",
+                  ]}
+                  title={`${s} ${ui.stages[s]?.name}`}
+                />
+              ))}
+            </div>
+            <dl class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-3 text-[13px]">
+              <div>
+                <dt class="label-caps">技术阶段</dt>
+                <dd class="text-fg mt-0.5">{project.current_stage} — {ui.stages[project.current_stage]?.name}</dd>
+              </div>
+              <div>
+                <dt class="label-caps">证据等级</dt>
+                <dd class="text-fg mt-0.5">{project.evidence_level} — {ui.evidence[project.evidence_level]?.name}</dd>
+              </div>
+              <div>
+                <dt class="label-caps">项目状态</dt>
+                <dd class="text-fg mt-0.5">{ui.status[project.status]}</dd>
+              </div>
+              <div>
+                <dt class="label-caps">最近动态</dt>
+                <dd class="text-fg mt-0.5 font-mono tnum">{fmtDate(lastActivity(project))}</dd>
+              </div>
+              <div>
+                <dt class="label-caps">最近核验</dt>
+                <dd class="text-fg mt-0.5 font-mono tnum">{fmtDate(project.verified_at)}</dd>
+              </div>
+              <div>
+                <dt class="label-caps">最近数据变更</dt>
+                <dd class="text-fg mt-0.5 font-mono tnum">{fmtDate(project.last_data_change ?? project.verified_at)}</dd>
+              </div>
+              {project.github?.stars != null && (
+                <div>
+                  <dt class="label-caps">GitHub Stars</dt>
+                  <dd class="text-fg mt-0.5 font-mono tnum">{project.github.stars.toLocaleString()}</dd>
+                </div>
+              )}
+              {project.latest_version && (
+                <div>
+                  <dt class="label-caps">最新版本</dt>
+                  <dd class="text-fg mt-0.5 font-mono">{project.latest_version}</dd>
+                </div>
+              )}
+            </dl>
+            <p class="text-xs text-fg-3 mt-4 leading-relaxed">
+              阶段反映的是公开报道中的最佳能力，而不是完成度百分比。证据等级说明：
+              {ui.evidence[project.evidence_level]?.desc}。
+            </p>
+          </div>
+        </div>
+
+        <!-- Evidence Verification -->
+        {project.verification && (
+          <section class="mt-8" aria-labelledby="evidence-verification">
+            <h2 id="evidence-verification" class="text-[22px] font-semibold text-fg mb-3">证据核验</h2>
+            <div class="card p-5">
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-[13px]">
+                <div>
+                  <dt class="label-caps">核验类型</dt>
+                  <dd class="text-fg mt-0.5 font-medium">{project.verification.verification_type}</dd>
+                </div>
+                <div>
+                  <dt class="label-caps">已核验里程碑</dt>
+                  <dd class="text-fg mt-0.5">{project.verification.verified_milestone}</dd>
+                </div>
+                <div>
+                  <dt class="label-caps">核验人</dt>
+                  <dd class="text-fg mt-0.5">{project.verification.reviewer}</dd>
+                </div>
+                <div>
+                  <dt class="label-caps">核验日期</dt>
+                  <dd class="text-fg mt-0.5 font-mono tnum">{fmtDate(project.verification.verified_date)}</dd>
+                </div>
+                <div class="sm:col-span-2">
+                  <dt class="label-caps">原始证据</dt>
+                  <dd class="text-fg-2 mt-0.5 leading-relaxed">{project.verification.original_evidence}</dd>
+                </div>
+                <div class="sm:col-span-2">
+                  <dt class="label-caps">复现情况</dt>
+                  {/* Negative-prefix check covers EN data ("Not…"/"Nothing…"), ES overlay text ("No …"), and ZH overlay text ("未…"/"无…"/"没有…"). */}
+                  <dd class:list={["mt-0.5 leading-relaxed", /^(Not|Nothing|No |未|无|没有)/.test(project.verification.reproduction) ? "text-warn" : "text-fg-2"]}>
+                    {project.verification.reproduction}
+                  </dd>
+                </div>
+              </dl>
+              {project.verification.note && (
+                <p class="text-xs text-fg-3 mt-4 pt-3 border-t border-border-soft leading-relaxed">{project.verification.note}</p>
+              )}
+            </div>
+          </section>
+        )}
+
+        <!-- Project History -->
+        {project.stage_history.length > 0 && (
+          <section class="mt-8" aria-labelledby="project-history">
+            <h2 id="project-history" class="text-[22px] font-semibold text-fg mb-3">项目历史</h2>
+            <div class="card p-5">
+              <ol class="relative border-l border-border ml-2 space-y-5">
+                {[...project.stage_history].reverse().map((h, i) => (
+                  <li class="ml-5 relative">
+                    <span class:list={["absolute -left-[27px] top-1 w-3 h-3 rounded-full border-2", i === 0 ? "bg-accent border-accent" : "bg-card border-border"]}></span>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono tnum text-[13px] text-fg-2">{fmtDate(h.date)}</span>
+                      <Chips stage={h.stage} evidence={h.evidence_level} withName={false} lang="zh" />
+                      {i === 0 && <span class="chip chip-e1">当前</span>}
+                    </div>
+                    <p class="text-[13px] text-fg-2 mt-1.5 leading-relaxed">{h.notes}</p>
+                    {h.source_ids.length > 0 && (
+                      <p class="text-xs text-fg-3 mt-1">
+                        {h.source_ids.map((sid, j) => {
+                          const s = sourceById.get(sid);
+                          return s ? (
+                            <span>
+                              {j > 0 && " · "}
+                              <a href={s.url} target="_blank" rel="nofollow noopener" class="text-info hover:text-accent">{s.name} ↗</a>
+                            </span>
+                          ) : null;
+                        })}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              <p class="text-xs text-fg-3 mt-5 pt-3 border-t border-border-soft">
+                历史仅记录经人工审核的阶段变更。当证据被撤回或仓库下线时，阶段可能回退。
+              </p>
+            </div>
+          </section>
+        )}
+
+        <!-- About -->
+        <section class="mt-8">
+          <h2 class="text-[22px] font-semibold text-fg mb-3">关于此项目</h2>
+          <p class="text-[15px] text-fg-2 leading-relaxed">{project.description}</p>
+        </section>
+
+        {project.takedown && (
+          <section class="mt-8">
+            <h2 class="text-[22px] font-semibold text-fg mb-3">下架记录（DMCA）</h2>
+            <div class="card p-5 border-l-2 border-l-danger">
+              <p class="text-[14px] text-fg leading-relaxed">
+                <span class="font-mono tnum">{fmtDate(project.takedown.date)}</span>，GitHub 处理了 Take-Two 的
+                DMCA 通知，涉及本项目及 <span class="font-semibold text-danger">{project.takedown.repos_disabled.toLocaleString()} 个分叉仓库（fork）</span>。
+              </p>
+              <p class="text-[13px] text-fg-2 mt-2 leading-relaxed">{project.takedown.note}</p>
+              <a href={project.takedown.notice_url} target="_blank" rel="nofollow noopener" class="text-[13px] text-info hover:text-accent mt-2 inline-block">
+                在 GitHub 上阅读公开的 DMCA 通知 ↗
+              </a>
+              <p class="text-xs text-fg-3 mt-3">我们不链接任何残留的副本或镜像。</p>
+            </div>
+          </section>
+        )}
+
+        <!-- Compatibility -->
+        <section class="mt-8">
+          <h2 class="text-[22px] font-semibold text-fg mb-3">当前兼容性</h2>
+          <div class="card overflow-x-auto">
+            <table class="ttable min-w-[420px]">
+              <thead>
+                <tr><th>能力</th><th>状态</th></tr>
+              </thead>
+              <tbody>
+                {capabilities.map((c) => {
+                  const reached = currentIdx >= stageOrder.indexOf(c.minStage);
+                  // Capability status follows the project's evidence grade — "reached" never
+                  // means independently verified unless the grade is E1.
+                  const statusMap: Record<string, { label: string; cls: string }> = {
+                    E1: { label: ui.evidence.E1.name, cls: "chip-e1" },
+                    E2: { label: ui.evidence.E2.name, cls: "chip-e2" },
+                    E3: { label: ui.evidence.E3.name, cls: "chip-e3" },
+                    E4: { label: ui.evidence.E4.name, cls: "chip-e4" },
+                    E5: { label: ui.evidence.E5.name, cls: "chip-e5" },
+                  };
+                  const st = statusMap[project.evidence_level] ?? { label: ui.evidence.E4.name, cls: "chip-e4" };
+                  return (
+                    <tr>
+                      <td class="text-fg">{c.label}</td>
+                      <td>
+                        {reached ? (
+                          <span class={`chip ${st.cls}`}>{st.label}</span>
+                        ) : (
+                          <span class="chip chip-neutral">未达到</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-fg-3 mt-2">
+            各能力状态跟随项目的证据等级：只有在 E1（独立复现）时能力才标记为「已确认」。
+            「未达到」表示暂无公开证据，并不代表该能力已失败。
+          </p>
+        </section>
+
+        <!-- Technical details -->
+        <section class="mt-8">
+          <h2 class="text-[22px] font-semibold text-fg mb-3">技术细节</h2>
+          <div class="card p-5">
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-[13px]">
+              <div>
+                <dt class="label-caps">技术路线</dt>
+                <dd class="text-fg mt-0.5">{project.technologies.join(" · ") || "—"}</dd>
+              </div>
+              <div>
+                <dt class="label-caps">平台</dt>
+                <dd class="text-fg mt-0.5">{project.platform.join(" · ") || "—"}</dd>
+              </div>
+              {project.repository_url && (
+                <div class="sm:col-span-2">
+                  <dt class="label-caps">仓库</dt>
+                  <dd class="mt-0.5">
+                    <a href={project.repository_url} target="_blank" rel="nofollow noopener" class="font-mono text-[13px]">
+                      {project.repository_url.replace("https://github.com/", "github.com/")} ↗
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        </section>
+
+        <!-- Test results -->
+        {benches.length > 0 && (
+          <section class="mt-8">
+            <h2 class="text-[22px] font-semibold text-fg mb-3">最新测试结果</h2>
+            <div class="card overflow-x-auto">
+              <table class="ttable min-w-[680px]">
+                <thead>
+                  <tr>
+                    <th>GPU</th><th>测试场景</th><th>操作系统</th>
+                    <th class="num">报告 FPS</th><th class="num">最低–最高</th><th class="num">时长</th><th>证据</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {benches.map((b) => {
+                    const g = gpuById.get(b.gpu_id);
+                    return (
+                      <tr>
+                        <td>
+                          <a href={localizedPath(`/gpu/${g?.slug}/`, "zh")} class="text-fg hover:text-accent no-underline hover:no-underline">{g?.name}</a>
+                        </td>
+                        <td class="text-fg-2 text-xs">{b.test_scenario}</td>
+                        <td class="text-fg-2 text-xs">{b.operating_system ?? "—"}</td>
+                        <td class="num text-accent font-medium">
+                          {b.average_fps ?? b.fps_reported ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : "—")}
+                        </td>
+                        <td class="num text-fg-2">{b.minimum_fps ?? "—"}–{b.maximum_fps ?? "—"}</td>
+                        <td class="num text-fg-2">{b.test_duration_minutes ? `${b.test_duration_minutes} 分钟` : "—"}</td>
+                        <td><Chips evidence={b.evidence_level} withName={false} lang="zh" /></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-fg-3 mt-2">单次运行结果。样本量有限——并非权威基准测试。完整说明见各 GPU 页面。</p>
+          </section>
+        )}
+
+        <!-- Development history -->
+        <section class="mt-8">
+          <h2 class="text-[22px] font-semibold text-fg mb-3">开发历史</h2>
+          <div class="space-y-3">
+            {project.stage_history
+              .slice()
+              .sort((a, b) => b.date.localeCompare(a.date))
+              .map((h) => (
+                <div class="card p-4 flex gap-4">
+                  <span class="text-xs text-fg-3 font-mono tnum shrink-0 pt-0.5">{fmtDate(h.date)}</span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                      <Chips stage={h.stage} evidence={h.evidence_level} withName={false} lang="zh" />
+                    </div>
+                    <p class="text-[13px] text-fg-2 leading-relaxed">{h.notes}</p>
+                  </div>
+                </div>
+              ))}
+          </div>
+        </section>
+
+        <!-- Related updates -->
+        {relatedUpdates.length > 0 && (
+          <section class="mt-8">
+            <h2 class="text-[22px] font-semibold text-fg mb-3">相关动态</h2>
+            <div class="space-y-3">
+              {relatedUpdates.map((u) => (
+                <div class="card p-4">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-xs text-fg-3 font-mono tnum">{fmtDate(u.published_at)}</span>
+                    <Chips evidence={u.evidence_level} withName={false} lang="zh" />
+                  </div>
+                  <p class="text-[14px] font-medium text-fg">{u.title}</p>
+                  <p class="text-[13px] text-fg-2 mt-1 leading-relaxed">{u.summary}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="space-y-6">
+        <div class="card">
+          <div class="card-header">证据与来源</div>
+          <div class="divide-y divide-border-soft">
+            {project.source_ids.map((id) => {
+              const s = sourceById.get(id);
+              if (!s) return null;
+              return (
+                <div class="px-4 py-3">
+                  <a href={s.url} target="_blank" rel="nofollow noopener" class="text-[13px] font-medium text-info hover:text-accent">
+                    {s.name} ↗
+                  </a>
+                  <p class="text-xs text-fg-3 mt-0.5">{s.type} · 核验于 {fmtDate(s.collected_at)}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {related.length > 0 && (
+          <div class="card">
+            <div class="card-header">相关项目</div>
+            <div class="divide-y divide-border-soft">
+              {related.map((p) => (
+                <a href={localizedPath(`/projects/${p.slug}/`, "zh")} class="block px-4 py-3 no-underline hover:no-underline hover:bg-elevated">
+                  <p class="text-[13px] font-medium text-fg">{p.name}</p>
+                  <div class="flex gap-1.5 mt-1">
+                    <Chips stage={p.current_stage} evidence={p.evidence_level} withName={false} lang="zh" />
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="card p-4">
+          <p class="label-caps mb-2">报告错误</p>
+          <p class="text-xs text-fg-3 leading-relaxed">
+            发现此页有误？更正会经审核并公开记录。
+          </p>
+          <a href={localizedPath("/corrections/", "zh")} class="text-xs text-info hover:text-accent mt-2 inline-block">更正流程说明 →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

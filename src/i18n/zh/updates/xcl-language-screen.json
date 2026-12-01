@@ -1,0 +1,8 @@
+{
+  "title": "XCL 测试者以约 30 FPS 到达语言选择界面；加载世界时崩溃",
+  "summary": "一位使用 RTX 3060 的 Windows 10 测试者在 XCL 下以约 30 FPS 到达了 GTA VI 的语言选择界面（issue #646）。加载世界时卡顿，进程随后崩溃。一个 GPU 看门狗机制使 AMD 和 NVIDIA 上的运行均在 3–14 分钟内终止。",
+  "seo": {
+    "title": "XCL 语言选择界面约 30 FPS — GTA VI PC 更新",
+    "description": "XCL 测试者在 RTX 3060 上以约 30 FPS 到达 GTA VI 语言选择界面；加载世界时崩溃。issue #646。"
+  }
+}

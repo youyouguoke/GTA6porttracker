@@ -1,0 +1,8 @@
+{
+  "short_description": "hyphennn 的 VIctory 分支，带有自定义渲染；开场房间在修正后约 7–8 FPS（RTX 4070）。",
+  "description": "victory-fork 是 hyphennn 的 VIctory 分支（原称 victory-gta6），带有他自己的渲染和速度修复。在他的 Rumble 直播中，序章以约 3 FPS 播放，呈现光线追踪光照、精细贴图和头发效果。11 月 25 日的一份报告描述开场房间在一台配备 RTX 4070 的 Windows 11 PC 上以约 2–5 FPS 渲染，可见墙壁、角色和灯具。README 在启用可选开关的情况下测得前几个房间为 8–10 FPS，但尚未跟上直播进度——其中仍写着阴影为黑色、光追光照处于关闭状态。",
+  "seo": {
+    "title": "victory-fork（hyphennn）— 光追下的 GTA VI 序章，3 FPS",
+    "description": "hyphennn 的 victory-fork：GTA VI 序章以光线追踪光照渲染，约 3 FPS，含 RTX 4070 测试数据与开发状态。"
+  }
+}
