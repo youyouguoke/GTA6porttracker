@@ -1,14 +1,15 @@
 // Single source of truth for which routes have translated versions.
 // RULE: a matrix row lands in the SAME commit as its translated page(s).
 // Never pre-declare a locale — hreflang pointing at a 404 invalidates the cluster.
-export type Locale = "en" | "es" | "ru";
+export type Locale = "en" | "es" | "ru" | "zh";
 
-export const LOCALES: Locale[] = ["en", "es", "ru"];
+export const LOCALES: Locale[] = ["en", "es", "ru", "zh"];
 
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: "English",
   es: "Español",
   ru: "Русский",
+  zh: "中文",
 };
 
 /** EN path (Astro trailing-slash form, e.g. "/projects/") -> locales with a live translation. */

@@ -44,3 +44,12 @@ Fields used for grouping/filtering (e.g. faq `category`, updates `category`) are
 - Dates: «26 ноября 2026 г.» via fmtDateLong(x, "ru-RU"); partial dates stay as-is.
 - Numbers/FPS/stages/dates always interpolated from EN data, never hand-typed.
 - Grouping keys (faq category etc.) stay EN verbatim — display labels live in templates.
+
+## Chinese (zh) additions
+- Register: 你 (not 您), neutral tech-info tone.
+- Never translate: project names (VIctory, ztrx, Belobug, XCL, Leonida, TuxBox, CGBJ…), GPU/CPU models, GTA VI/GTA 6, Rockstar Games, Take-Two, GitHub, DMCA, Proton, Steam Deck, PS5, Xbox.
+- E-grade names: E1 已确认, E2 开发者报告, E3 社区报告, E4 未验证, E5 有争议 — never upgrade (社区报告 ≠ 已确认).
+- Stage names: S0 无法启动, S1 可启动, S2 有画面, S3 可交互, S4 游戏内移动, S5 持续会话.
+- Dates: fmtDateLong(x, "zh-CN") → 2026年11月26日; partial dates stay as-is.
+- No plural inflection: "N 条记录/个项目" — no helper needed.
+- Grouping keys (faq category etc.) stay EN verbatim.
