@@ -60,23 +60,9 @@ const isHomePage = stripLocalePrefix(currentPath) === "/";
   <script is:inline defer src={plausible.src} data-domain={plausible.domain}></script>
 )}
 
-{/* Unified site event helper — reuses the existing dataLayer/gtag channel, no third-party scripts. */}
-<script is:inline>
-  window.__ssTrack = function (event, payload) {
-    payload = payload || {};
-    try {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: event, ...payload });
-      if (typeof window.gtag === "function") {
-        window.gtag("event", event, payload);
-      }
-    } catch (e) {
-      /* never let analytics break the page */
-    }
-  };
+{/* One shared event helper: Clarity events + POST /api/_site/events. page_view fires once per page view, when this script runs after navigation. */}
+<script>
+  import { trackEvent, trackPageView } from "../lib/site-events";
+  (window as any).__ssTrack = trackEvent;
+  trackPageView();
 </script>
-{enabled && isHomePage && (
-  <script is:inline define:vars={{ currentPath }}>
-    window.__ssTrack("fun:visits", { path: currentPath });
-  </script>
-)}
