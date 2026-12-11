@@ -39,6 +39,11 @@ const jsonLd = {
 ---
 
 <Base title={project.seo.title} description={project.seo.description} jsonLd={jsonLd}>
+  {import.meta.env.PROD && (
+    <script is:inline define:vars={{ slug: project.slug }}>
+      window.__ssTrack("fun:use", { tool: "project-record", slug: slug });
+    </script>
+  )}
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
     <Breadcrumb items={[{ href: "/", label: "Home" }, { href: "/projects/", label: "Projects" }, { label: project.name }]} />
 
