@@ -1,0 +1,55 @@
+---
+import Analytics from "../components/Analytics.astro";
+import HreflangLinks from "../components/HreflangLinks.astro";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  locale?: string;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  hreflang?: Record<string, string>;
+}
+
+const {
+  title = "GTA VI PC Port Tracker",
+  description = "Independent tracker for GTA VI PC port projects, progress and GPU performance.",
+  locale = "en",
+  canonical,
+  ogImage = "/og-image.jpg",
+  noindex = false,
+  hreflang,
+} = Astro.props;
+
+const site = Astro.site;
+const canonicalUrl = canonical ?? (site ? new URL(Astro.url.pathname, site).href : Astro.url.pathname);
+const lang = locale;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {hreflang && <HreflangLinks links={hreflang} />}
+    <Analytics />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
