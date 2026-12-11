@@ -1,5 +1,6 @@
 ---
 import siteConfig from "../lib/site-config.json";
+import { stripLocalePrefix } from "../i18n/routes";
 
 const tags = (siteConfig as { analyticsTags?: Record<string, any> }).analyticsTags ?? {};
 const ga4 = typeof tags.ga4 === "string" ? tags.ga4 : undefined;
@@ -13,6 +14,10 @@ const plausible =
 
 // Production build only: never on dev or preview.
 const enabled = import.meta.env.PROD;
+
+// Home page detection shared by all locale home routes ("/", "/zh/", "/es/", ...).
+const currentPath = Astro.url.pathname;
+const isHomePage = stripLocalePrefix(currentPath) === "/";
 ---
 
 {enabled && ga4 && (
@@ -53,4 +58,25 @@ const enabled = import.meta.env.PROD;
 )}
 {enabled && plausible && (
   <script is:inline defer src={plausible.src} data-domain={plausible.domain}></script>
+)}
+
+{/* Unified site event helper — reuses the existing dataLayer/gtag channel, no third-party scripts. */}
+<script is:inline>
+  window.__ssTrack = function (event, payload) {
+    payload = payload || {};
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: event, ...payload });
+      if (typeof window.gtag === "function") {
+        window.gtag("event", event, payload);
+      }
+    } catch (e) {
+      /* never let analytics break the page */
+    }
+  };
+</script>
+{enabled && isHomePage && (
+  <script is:inline define:vars={{ currentPath }}>
+    window.__ssTrack("fun:visits", { path: currentPath });
+  </script>
 )}

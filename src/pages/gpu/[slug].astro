@@ -23,6 +23,11 @@ const jsonLd = {
 ---
 
 <Base title={gpu.seo.title} description={gpu.seo.description} jsonLd={jsonLd} noindex={benches.length < 2} ogImage="/images/gpu-hero.jpg">
+  {import.meta.env.PROD && (
+    <script is:inline define:vars={{ slug: gpu.slug }}>
+      window.__ssTrack("fun:use", { tool: "gpu-record", slug: slug });
+    </script>
+  )}
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
     <Breadcrumb items={[{ href: "/", label: "Home" }, { href: "/gpu/", label: "GPU Database" }, { label: gpu.name }]} />
 
