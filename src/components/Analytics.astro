@@ -17,13 +17,13 @@ const enabled = import.meta.env.PROD;
 
 {enabled && ga4 && (
   <>
-    <script is:inline>
+    <script is:inline define:vars={{ ga4 }}>
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       gtag("js", new Date());
+      gtag("config", ga4);
     </script>
     <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>
-    <script is:inline>gtag("config", {JSON.stringify(ga4)});</script>
   </>
 )}
 {enabled && clarity && (
