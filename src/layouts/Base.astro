@@ -1,51 +1,31 @@
 ---
-import "../styles/global.css";
-import { projects } from "../lib/data";
-import { getUi } from "../i18n";
-import { localizedPath, stripLocalePrefix, switcherHref, availableLocales, LOCALE_NAMES, type Locale } from "../i18n/routes";
+import Analytics from "../components/Analytics.astro";
 import HreflangLinks from "../components/HreflangLinks.astro";
+import "../styles/global.css";
 
 interface Props {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
+  locale?: string;
   canonical?: string;
-  jsonLd?: object | object[];
-  noindex?: boolean;
   ogImage?: string;
-  lang?: Locale;
+  noindex?: boolean;
+  hreflang?: Record<string, string>;
 }
 
-const { title, description, canonical, jsonLd, noindex = false, ogImage = "/og-image.jpg", lang = "en" } = Astro.props;
-const ui = getUi(lang);
-const site = "https://gta6porttracker.app";
-const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site).href;
-const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${site}${ogImage}`;
+const {
+  title = "GTA VI PC Port Tracker",
+  description = "Independent tracker for GTA VI PC port projects, progress and GPU performance.",
+  locale = "en",
+  canonical,
+  ogImage = "/og-image.jpg",
+  noindex = false,
+  hreflang,
+} = Astro.props;
 
-// Footer freshness comes from the data files, never hardcoded.
-const dataLastVerified = projects
-  .flatMap((p) => [p.verified_at, p.last_data_change].filter(Boolean) as string[])
-  .map((d) => d.slice(0, 10))
-  .sort()
-  .at(-1)!;
-
-const nav = [
-  { href: localizedPath("/", lang), label: ui.nav.overview },
-  { href: localizedPath("/projects/", lang), label: ui.nav.projects },
-  { href: localizedPath("/gpu/", lang), label: ui.nav.gpu },
-  { href: localizedPath("/updates/", lang), label: ui.nav.updates },
-  { href: localizedPath("/faq/", lang), label: ui.nav.faq },
-];
-const currentPath = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === "/" || href === "/es/" ? currentPath === href : currentPath.startsWith(href);
-
-// Language switcher targets: counterpart page when translated, else other language's home.
-const enPath = stripLocalePrefix(currentPath);
-const langLinks = availableLocales().map((l) => ({
-  locale: l,
-  name: LOCALE_NAMES[l],
-  href: l === lang ? currentPath : switcherHref(enPath, l),
-}));
+const site = Astro.site;
+const canonicalUrl = canonical ?? (site ? new URL(Astro.url.pathname, site).href : Astro.url.pathname);
+const lang = locale;
 ---
 
 <!doctype html>
@@ -55,221 +35,21 @@ const langLinks = availableLocales().map((l) => ({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#0B0F14" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={ogImageUrl} />
-    <meta property="og:site_name" content="GTA VI PC Port Tracker" />
-    {jsonLd && (
-      <script type="application/ld+json" set:html={JSON.stringify(Array.isArray(jsonLd) ? jsonLd : [jsonLd])} />
-    )}
-    <HreflangLinks />
-    <!-- Google tag (GTM) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57DW5F2X"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
-    <!-- Adsterra Popunder — one per page (Base layout = every page) -->
-    <script is:inline data-cfasync="false" src="https://abscloud.org/1/6524fab2554cff30d1495510d5c285cf"></script>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {hreflang && <HreflangLinks links={hreflang} />}
+    <Analytics />
   </head>
-  <body class="min-h-screen flex flex-col">
-    <header class="border-b border-border bg-card sticky top-0 z-40">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <a href="/" class="flex items-center gap-2.5 no-underline hover:no-underline shrink-0" aria-label="GTA VI PC Port Tracker — Home">
-          <img
-            src="/images/logo.jpg"
-            alt="GTA VI PC Port Tracker"
-            class="h-10 sm:h-12 w-auto rounded-md"
-            width="1280"
-            height="853"
-            loading="eager"
-          />
-          <span class="font-mono text-[13px] font-semibold tracking-[0.08em] text-fg">
-            GTA VI <span class="text-accent">TRACKER</span>
-          </span>
-        </a>
-        <nav class="hidden md:flex items-center gap-1" aria-label={ui.common.mainNav}>
-          {nav.map((item) => (
-            <a
-              href={item.href}
-              class:list={[
-                "px-3 py-1.5 rounded text-[13px] no-underline hover:no-underline transition-colors",
-                isActive(item.href)
-                  ? "bg-elevated text-fg border border-border"
-                  : "text-fg-2 hover:text-fg border border-transparent",
-              ]}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <details class="relative hidden md:block">
-          <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer px-3 py-1.5 rounded text-[13px] text-fg-2 hover:text-fg border border-border bg-elevated select-none">
-            ◍ {lang.toUpperCase()} ▾
-          </summary>
-          <div class="absolute right-0 mt-2 w-36 rounded border border-border bg-card p-1 shadow-lg z-50">
-            {langLinks.map((l) => (
-              <a
-                href={l.href}
-                class:list={[
-                  "block px-3 py-2 rounded text-[13px] no-underline hover:no-underline",
-                  lang === l.locale ? "bg-elevated text-accent" : "text-fg-2 hover:text-fg",
-                ]}
-              >
-                {l.name}
-              </a>
-            ))}
-          </div>
-        </details>
-        <button
-          id="mobile-menu-btn"
-          class="md:hidden w-9 h-9 flex items-center justify-center rounded border border-border bg-elevated text-fg-2"
-          aria-label={ui.common.openMenu}
-          aria-expanded="false"
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M2 4h12M2 8h12M2 12h12" />
-          </svg>
-        </button>
-      </div>
-      <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-card">
-        <nav class="px-4 py-3 flex flex-col gap-1" aria-label={ui.common.mobileNav}>
-          {nav.map((item) => (
-            <a
-              href={item.href}
-              class:list={[
-                "px-3 py-2.5 rounded text-sm no-underline hover:no-underline",
-                isActive(item.href) ? "bg-elevated text-fg" : "text-fg-2",
-              ]}
-            >
-              {item.label}
-            </a>
-          ))}
-          <a href={localizedPath("/about/", lang)} class="px-3 py-2.5 rounded text-sm text-fg-2 no-underline hover:no-underline">{ui.nav.about}</a>
-          <div class="flex gap-1 mt-1 pt-2 border-t border-border-soft">
-            {langLinks.map((l) => (
-              <a
-                href={l.href}
-                class:list={[
-                  "px-3 py-2 rounded text-sm no-underline hover:no-underline",
-                  lang === l.locale ? "bg-elevated text-accent" : "text-fg-2",
-                ]}
-              >
-                {l.name}
-              </a>
-            ))}
-          </div>
-        </nav>
-      </div>
-    </header>
-
-    <!-- Adsterra Banner 728x90 (desktop only — fixed-width iframe would overflow mobile) -->
-    <div class="hidden md:flex justify-center pt-4">
-      <div>
-        <script is:inline>
-          atOptions = { 'key' : '6049b0eb5eaaa46e1a77de890e5a2f27', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-        </script>
-        <script is:inline data-cfasync="false" src="https://bauval.org/22/6049b0eb5eaaa46e1a77de890e5a2f27"></script>
-      </div>
-    </div>
-
-    <main class="flex-1">
-      <slot />
-    </main>
-
-    <!-- Adsterra Native Banner -->
-    <div class="max-w-6xl mx-auto px-4 mt-10">
-      <script is:inline async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/0fb8a6a7d44c9772b4e82a72ec2fc214"></script>
-      <div id="container-0fb8a6a7d44c9772b4e82a72ec2fc214"></div>
-    </div>
-
-    <!-- Adsterra Banner 300x250 -->
-    <div class="flex justify-center mt-8">
-      <div>
-        <script is:inline>
-          atOptions = { 'key' : 'cfa590f3e47af88ff5c8ff8855df1435', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
-        </script>
-        <script is:inline data-cfasync="false" src="https://bauval.org/22/cfa590f3e47af88ff5c8ff8855df1435"></script>
-      </div>
-    </div>
-
-    <footer class="border-t border-border bg-card mt-16">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10">
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
-          <div>
-            <p class="label-caps mb-3">{ui.footer.explore}</p>
-            <ul class="space-y-2 text-[13px]">
-              <li><a href={localizedPath("/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.overview}</a></li>
-              <li><a href={localizedPath("/projects/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.projects}</a></li>
-              <li><a href={localizedPath("/gpu/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.gpu}</a></li>
-              <li><a href={localizedPath("/fps/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.fpsData}</a></li>
-              <li><a href={localizedPath("/updates/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.updates}</a></li>
-            </ul>
-          </div>
-          <div>
-            <p class="label-caps mb-3">{ui.footer.information}</p>
-            <ul class="space-y-2 text-[13px]">
-              <li><a href={localizedPath("/methodology/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.methodology}</a></li>
-              <li><a href={localizedPath("/sources/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.sources}</a></li>
-              <li><a href={localizedPath("/corrections/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.corrections}</a></li>
-              <li><a href={localizedPath("/pc-release-date/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.pcReleaseDate}</a></li>
-              <li><a href={localizedPath("/system-requirements/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.systemRequirements}</a></li>
-              <li><a href={localizedPath("/safety/fake-downloads/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.fakeDownloads}</a></li>
-              <li><a href={localizedPath("/remote-play/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.remotePlay}</a></li>
-              <li><a href={localizedPath("/faq/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.faq}</a></li>
-            </ul>
-          </div>
-          <div>
-            <p class="label-caps mb-3">{ui.footer.about}</p>
-            <ul class="space-y-2 text-[13px]">
-              <li><a href={localizedPath("/about/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.aboutUs}</a></li>
-              <li><a href={`${localizedPath("/about/", lang)}#contact`} class="text-fg-2 hover:text-fg">{ui.footer.contact}</a></li>
-              <li><a href={localizedPath("/privacy/", lang)} class="text-fg-2 hover:text-fg">{ui.footer.privacy}</a></li>
-              <li><a href={`${localizedPath("/about/", lang)}#disclaimer`} class="text-fg-2 hover:text-fg">{ui.footer.disclaimer}</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="mt-10 pt-6 border-t border-border-soft">
-          <p class="text-xs text-fg-3 leading-relaxed max-w-3xl">
-            {ui.footer.disclaimerText}
-          </p>
-          <p class="text-xs text-fg-3 mt-3 font-mono">
-            © 2026 gta6porttracker.app · {ui.footer.dataLastVerified} <span class="tnum">{dataLastVerified}</span>
-          </p>
-        </div>
-      </div>
-    </footer>
-
-    <script>
-      const btn = document.getElementById("mobile-menu-btn");
-      const menu = document.getElementById("mobile-menu");
-      btn?.addEventListener("click", () => {
-        const open = menu?.classList.toggle("hidden");
-        btn.setAttribute("aria-expanded", String(!open));
-      });
-    </script>
-
-    <!-- Feedback Hub widget (data-lang follows page locale) -->
-    <script
-      src="https://feedback-hub.youyouguoke.workers.dev/widget.js"
-      data-site-id="gta6porttracker"
-      data-lang={lang}
-      defer
-    ></script>
-    <!-- Adsterra Social Bar — right above closing </body> per network instructions -->
-    <script is:inline data-cfasync="false" src="https://bauval.org/14/34a3b78d28dd4bc8a4876f2389b0f9eb"></script>
+  <body>
+    <slot />
   </body>
 </html>

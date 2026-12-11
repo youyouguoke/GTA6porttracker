@@ -1,0 +1,56 @@
+---
+import siteConfig from "../lib/site-config.json";
+
+const tags = (siteConfig as { analyticsTags?: Record<string, any> }).analyticsTags ?? {};
+const ga4 = typeof tags.ga4 === "string" ? tags.ga4 : undefined;
+const clarity = typeof tags.clarity === "string" ? tags.clarity : undefined;
+const gtm = typeof tags.gtm === "string" ? tags.gtm : undefined;
+const cloudflare = typeof tags.cloudflare === "string" ? tags.cloudflare : undefined;
+const plausible =
+  tags.plausible && typeof tags.plausible.src === "string" && typeof tags.plausible.domain === "string"
+    ? { src: tags.plausible.src, domain: tags.plausible.domain }
+    : undefined;
+
+// Production build only: never on dev or preview.
+const enabled = import.meta.env.PROD;
+---
+
+{enabled && ga4 && (
+  <>
+    <script is:inline define:vars={{ ga4 }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", ga4);
+    </script>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>
+  </>
+)}
+{enabled && clarity && (
+  <>
+    <script is:inline>
+      window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    </script>
+    <script is:inline async src={`https://www.clarity.ms/tag/${clarity}`}></script>
+  </>
+)}
+{enabled && gtm && (
+  <>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    </script>
+    <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtm}`}></script>
+  </>
+)}
+{enabled && cloudflare && (
+  <script
+    is:inline
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token: cloudflare })}
+  ></script>
+)}
+{enabled && plausible && (
+  <script is:inline defer src={plausible.src} data-domain={plausible.domain}></script>
+)}
