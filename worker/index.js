@@ -78,7 +78,7 @@ export default {
         if (String(err).includes("no such table: shipsite_events")) {
           return json({ error: "events_table_missing" }, 503);
         }
-        throw err;
+        return json({ error: "db_error" }, 500);
       }
 
       return json({ ok: true }, 202);
