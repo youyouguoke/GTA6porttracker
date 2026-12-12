@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { projects, gpus, benchmarksForGpu } from "../lib/data";
+import { projects, gpus, updates, benchmarksForGpu } from "../lib/data";
 import { ROUTE_LOCALES, localeUrl } from "../i18n/routes";
 
 const site = "https://gta6porttracker.app";
@@ -9,7 +9,6 @@ const site = "https://gta6porttracker.app";
 
 const staticPages = [
   "/",
-  "/projects/",
   "/gpu/",
   "/fps/",
   "/updates/",
@@ -32,8 +31,16 @@ const lastmod = projects
   .sort()
   .at(-1)!;
 
+// Timeline entries come from updates and stage-history dates — its lastmod is the newest of those.
+const timelineLastmod = [
+  ...updates.map((u) => (u.updated_at ?? u.published_at).slice(0, 10)),
+  ...projects.flatMap((p) => (p.stage_history ?? []).map((h) => h.date.slice(0, 10))),
+].sort().at(-1)!;
+
 const urls: { loc: string; lastmod?: string }[] = [
   ...staticPages.map((p) => ({ loc: `${site}${p}`, lastmod })),
+  { loc: `${site}/projects/`, lastmod },
+  { loc: `${site}/timeline/`, lastmod: timelineLastmod },
   ...projects.map((p) => ({
     loc: `${site}/projects/${p.slug}/`,
     lastmod: (p.last_data_change ?? p.verified_at ?? lastmod).slice(0, 10),
