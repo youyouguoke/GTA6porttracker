@@ -1,226 +1,158 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
-import ProjectCard from "../../components/ProjectCard.astro";
-import Donut from "../../components/Donut.astro";
-import AreaChart from "../../components/AreaChart.astro";
-import { projects, updates, STAGES, EVIDENCE, stageDistribution, evidenceDistribution } from "../../lib/data";
+import Chips from "../../components/Chips.astro";
+import {
+  projects, STAGES, EVIDENCE, PROJECT_STATUS, fmtDateLong, sourceById,
+} from "../../lib/data";
 
-const stageDist = stageDistribution();
-const evidenceDist = evidenceDistribution();
+// Last-updated: the newest recorded data change across all tracked projects.
+const lastUpdated = projects
+  .map((p) => p.last_data_change ?? p.verified_at?.slice(0, 10) ?? "")
+  .filter(Boolean)
+  .sort()
+  .pop()!;
 
-// Development activity: split by event type, pre-rendered per time range.
-// Sources: updates (public test reports) + stage_history (verified stage changes).
-// Repository commits are intentionally excluded — they are not verified progress.
-const activityRanges = (() => {
-  const events = [
-    ...updates.map((u) => ({ date: u.published_at, type: "report" as const })),
-    ...projects.flatMap((p) => p.stage_history.map((h) => ({ date: h.date, type: "stage" as const }))),
-  ];
-  const last = Math.max(...events.map((e) => new Date(e.date + "T00:00:00Z").getTime()));
-  return [7, 30, 90].map((span) => {
-    const buckets = span <= 7 ? 7 : span <= 30 ? 15 : 15;
-    const stepMs = (span * 86400000) / buckets;
-    const start = last - span * 86400000;
-    const mk = (type: "report" | "stage") => {
-      const counts = new Array(buckets).fill(0);
-      events.filter((e) => e.type === type).forEach((e) => {
-        const t = new Date(e.date + "T00:00:00Z").getTime();
-        if (t >= start) {
-          const idx = Math.min(buckets - 1, Math.floor((t - start) / stepMs));
-          counts[idx] += 1;
-        }
-      });
-      return counts.map((value, i) => {
-        const bd = new Date(start + i * stepMs);
-        return { label: `${bd.toLocaleString("en-US", { month: "short", timeZone: "UTC" })} ${bd.getUTCDate()}`, value };
-      });
-    };
-    return { span, reports: mk("report"), stages: mk("stage") };
-  });
-})();
-
-/** Card art per project slug — one image per project, never cycled.
- *  Projects without an entry render no banner until artwork is provided. */
-const cardArt: Record<string, string> = {
-  "americas-recomp": "/images/project-card-1.jpg",
-  belobug: "/images/memory-virtualization-pipeline.jpg",
-  cgbj: "/images/syscall-interception-matrix.jpg",
-  "dexnom-victory": "/images/bvh-ray-tracing-structure.jpg",
-  leonida: "/images/leonida-runtime-engine-wireframe-mesh.jpg",
-  tuxbox: "/images/project-vice-layer-microkernel-emblem.jpg",
-  victory: "/images/project-card-victory.jpg",
-  "victory-7900xtx": "/images/project-card-victory-7900xtx.jpg",
-  "victory-fork": "/images/project-card-victory-fork.jpg",
-  vitoriabr: "/images/project-card-vitoriabr.jpg",
-  xcl: "/images/project-card-xcl.jpg",
-  ztrx: "/images/project-card-ztrx.jpg",
-};
+const lastUpdatedLong = fmtDateLong(lastUpdated);
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "GTA VI PC Port Projects",
+  name: "GTA 6 PC port projects — tracked directory",
   url: "https://gta6porttracker.app/projects/",
+  dateModified: lastUpdated,
 };
 ---
 
 <Base
-  title="GTA VI PC Port Projects — All Tracked Compatibility Efforts"
-  description="Every tracked GTA VI PC port project: VIctory, XCL, ztrx, Belobug, Leonida and more. Stage, evidence level and update history for each, with sources."
+  title="GTA 6 PC port projects — every tracked community build, stage and source"
+  description="A sourced directory of gta 6 pc port projects: VIctory, XCL, Leonida, ztrx, Belobug and every other tracked build — what each one is, who builds it, how far it gets, and the evidence behind every claim."
   jsonLd={jsonLd}
 >
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
     <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "Projects" }]} />
 
-    <!-- Banner -->
-    <div class="relative rounded-xl overflow-hidden border border-border mb-8">
-      <img
-        src="/images/projects-hero.jpg"
-        alt=""
-        aria-hidden="true"
-        class="absolute inset-0 w-full h-full object-cover opacity-45"
-        loading="eager"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/75 to-canvas/40"></div>
-      <div class="relative px-5 sm:px-8 py-8 sm:py-10">
-        <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
-          GTA VI PC Port Projects
-        </h1>
-        <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
-          Community projects working on GTA VI compatibility. Stages are verified capabilities (S0–S5),
-          not completion percentages. Evidence grades (E1–E5) show how much you can trust each claim.
-        </p>
-      </div>
+    <!-- Intro -->
+    <div class="mb-8">
+      <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+        GTA 6 PC port projects — every tracked community build
+      </h1>
+      <p class="mt-3 text-[15px] text-fg-2 max-w-3xl leading-relaxed">
+        Rockstar has not announced a PC version of GTA VI, so a scattered community is building its own way to run
+        the console executable on a PC. This page is a single, sourced directory of those efforts: for each project
+        we record what it is, who builds it, which technical route it takes, how far it has actually been shown to
+        get, and every source behind the claim — with the date that source was last checked. Where a claim could not
+        be independently reproduced, we say so plainly. Nothing here is a completion percentage: stages (S0–S5)
+        mark verified capabilities, and evidence grades (E1–E5) mark how much you should trust each one.
+      </p>
+      <p class="mt-2 text-xs text-fg-3 font-mono">
+        Last updated: <time datetime={lastUpdated}>{lastUpdatedLong}</time> ·
+        <a href="/timeline/" class="text-info hover:text-accent">See the dated milestone timeline →</a>
+      </p>
     </div>
 
-    <!-- Charts: real derived data -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
-      <div class="card lg:col-span-2 p-4 sm:p-5">
-        <div class="flex items-center justify-between gap-3 mb-3">
-          <p class="label-caps">Development Activity</p>
-          <div class="flex gap-1" role="group" aria-label="Chart time range">
-            {activityRanges.map((r, i) => (
-              <button
-                data-range-btn={r.span}
-                class:list={["range-btn px-2.5 py-1 rounded text-[11px] font-mono border transition-colors", i === 1 ? "border-accent text-accent" : "border-border text-fg-3 hover:text-fg-2"]}
-              >
-                {r.span}D
-              </button>
-            ))}
-          </div>
-        </div>
-        {activityRanges.map((r, i) => (
-          <div data-range-panel={r.span} class:list={[i === 1 ? "" : "hidden"]}>
-            <AreaChart points={r.reports} pointsB={r.stages} color="#56A8F5" colorB="#E5A93D" legendA="Public test reports" legendB="Recorded stage changes" height={190} />
-          </div>
-        ))}
-        <p class="text-[11px] text-fg-3 mt-3 leading-relaxed">
-          Sourced tracker events only — public test reports and recorded stage changes. Repository commit
-          counts are excluded: commits do not represent verified technical progress.
-        </p>
-      </div>
-      <div class="card p-4 sm:p-5 flex flex-col justify-between gap-5">
-        <div>
-          <p class="label-caps mb-3">Evidence Distribution</p>
-          <Donut segments={evidenceDist} size={120} thickness={15} centerValue={String(projects.length)} centerLabel="PROJECTS" />
-        </div>
-        <div>
-          <p class="label-caps mb-3">Stage Distribution</p>
-          <Donut segments={stageDist} size={120} thickness={15} centerValue={String(projects.length)} centerLabel="GRADED" />
-        </div>
-      </div>
-    </div>
-
-    <!-- Filters -->
-    <div class="mt-6 flex flex-wrap items-center gap-2" id="filters">
-      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Stage filter">
-        <button class="chip chip-neutral filter-btn" data-kind="stage" data-value="all">All stages</button>
-        {Object.entries(STAGES).map(([code, s]) => (
-          <button class="chip chip-neutral filter-btn" data-kind="stage" data-value={code}>{code} {s.name}</button>
-        ))}
-      </div>
-      <div class="flex flex-wrap gap-1.5 mt-2 w-full" role="group" aria-label="Evidence filter">
-        <button class="chip chip-neutral filter-btn" data-kind="evidence" data-value="all">All evidence</button>
-        {Object.entries(EVIDENCE).map(([code, e]) => (
-          <button class="chip chip-neutral filter-btn" data-kind="evidence" data-value={code}>{code} {e.name}</button>
-        ))}
-      </div>
-    </div>
-
-    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="project-grid">
+    <!-- One section per project -->
+    <div class="space-y-6">
       {projects.map((p) => (
-        <div data-stage={p.current_stage} data-evidence={p.evidence_level}>
-          <ProjectCard project={p} image={cardArt[p.slug]} />
-        </div>
+        <section class="card p-5 sm:p-6" aria-labelledby={`project-${p.slug}`}>
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <h2 id={`project-${p.slug}`} class="text-[20px] font-semibold text-fg leading-snug">
+              <a href={`/projects/${p.slug}/`} class="text-fg hover:text-accent">{p.name}</a>
+            </h2>
+            <div class="flex flex-wrap gap-1.5">
+              <Chips stage={p.current_stage} evidence={p.evidence_level} />
+              <span class:list={["chip", p.status === "active" ? "chip-e1" : p.status === "discontinued" ? "chip-e5" : "chip-neutral"]}>
+                {PROJECT_STATUS[p.status]}
+              </span>
+            </div>
+          </div>
+
+          <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">{p.short_description}</p>
+          <p class="mt-2 text-[13px] text-fg-2 leading-relaxed">{p.description}</p>
+
+          <dl class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 text-[13px]">
+            <div>
+              <dt class="label-caps">Technical Route</dt>
+              <dd class="text-fg mt-0.5">{p.technologies.join(" · ") || "—"}</dd>
+            </div>
+            <div>
+              <dt class="label-caps">Platform</dt>
+              <dd class="text-fg mt-0.5">{p.platform.join(" · ") || "—"}</dd>
+            </div>
+            <div>
+              <dt class="label-caps">Stage</dt>
+              <dd class="text-fg mt-0.5">{p.current_stage} — {STAGES[p.current_stage].name}</dd>
+            </div>
+            <div>
+              <dt class="label-caps">Evidence Grade</dt>
+              <dd class="text-fg mt-0.5">{p.evidence_level} — {EVIDENCE[p.evidence_level].name}</dd>
+            </div>
+            <div>
+              <dt class="label-caps">Last Verified</dt>
+              <dd class="text-fg mt-0.5 font-mono tnum">{fmtDateLong(p.verified_at)}</dd>
+            </div>
+            {p.repository_url && (
+              <div class="sm:col-span-2">
+                <dt class="label-caps">Repository (the builders)</dt>
+                <dd class="mt-0.5">
+                  <a href={p.repository_url} target="_blank" rel="nofollow noopener" class="font-mono text-[13px] text-info hover:text-accent">
+                    {p.repository_url.replace("https://github.com/", "github.com/")} ↗
+                  </a>
+                </dd>
+              </div>
+            )}
+          </dl>
+
+          {p.verification && (
+            <p class="mt-3 text-[13px] leading-relaxed">
+              <span class:list={["font-medium", p.verification.reproduction.startsWith("Not") || p.verification.reproduction.startsWith("Nothing") ? "text-warn" : "text-fg-2"]}>
+                Unverified / reproduction status:
+              </span>
+              <span class="text-fg-2"> {p.verification.reproduction}</span>
+              {p.verification.note && <span class="text-fg-3"> {p.verification.note}</span>}
+            </p>
+          )}
+
+          <div class="mt-4 pt-3 border-t border-border-soft flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs text-fg-3">
+              Sources (last checked):
+              {p.source_ids.map((sid, j) => {
+                const s = sourceById.get(sid);
+                return s ? (
+                  <span>
+                    {j > 0 && " · "}
+                    <a href={s.url} target="_blank" rel="nofollow noopener" class="text-info hover:text-accent">{s.name} ↗</a>
+                    <span class="font-mono tnum"> ({fmtDateLong(s.collected_at)})</span>
+                  </span>
+                ) : null;
+              })}
+            </p>
+            <a href={`/projects/${p.slug}/`} class="text-[13px] font-medium text-info hover:text-accent shrink-0">
+              Full record →
+            </a>
+          </div>
+        </section>
       ))}
     </div>
-    <p id="no-results" class="hidden text-sm text-fg-3 mt-6">No projects match the selected filters.</p>
 
     <div class="card mt-10 p-5">
       <p class="label-caps mb-2">How to read this directory</p>
       <p class="text-[13px] text-fg-2 leading-relaxed">
         A project's stage reflects its best <em>verified</em> capability with a linked source. A private build
         that cannot be reproduced is graded lower than a public one, even if its claims are bigger. We do not
-        publish completion percentages — nobody can honestly measure them yet.
+        publish completion percentages — nobody can honestly measure them yet. Every source link above shows the
+        date we last checked it.
       </p>
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-4 text-[13px]">
+      <a href="/" class="text-info hover:text-accent">← Back to the home page</a>
+      <a href="/timeline/" class="text-info hover:text-accent">GTA 6 PC port timeline →</a>
     </div>
   </div>
 
   <script>
-    // Range toggle for the development activity chart
-    document.querySelectorAll("[data-range-btn]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const span = btn.getAttribute("data-range-btn");
-        document.querySelectorAll("[data-range-panel]").forEach((p) => {
-          p.classList.toggle("hidden", p.getAttribute("data-range-panel") !== span);
-        });
-        document.querySelectorAll("[data-range-btn]").forEach((b) => {
-          const on = b.getAttribute("data-range-btn") === span;
-          b.classList.toggle("border-accent", on);
-          b.classList.toggle("text-accent", on);
-          b.classList.toggle("border-border", !on);
-          b.classList.toggle("text-fg-3", !on);
-        });
-      });
-    });
-
-    const state: Record<string, string> = { stage: "all", evidence: "all" };
-    const params = new URLSearchParams(location.search);
-    if (params.get("stage")) state.stage = params.get("stage")!;
-    if (params.get("evidence")) state.evidence = params.get("evidence")!;
-
-    function apply() {
-      const cards = document.querySelectorAll("#project-grid > div");
-      let visible = 0;
-      cards.forEach((c) => {
-        const el = c as HTMLElement;
-        const ok =
-          (state.stage === "all" || el.dataset.stage === state.stage) &&
-          (state.evidence === "all" || el.dataset.evidence === state.evidence);
-        el.style.display = ok ? "" : "none";
-        if (ok) visible++;
-      });
-      document.getElementById("no-results")?.classList.toggle("hidden", visible > 0);
-      document.querySelectorAll(".filter-btn").forEach((b) => {
-        const el = b as HTMLElement;
-        const on = state[el.dataset.kind!] === el.dataset.value;
-        el.classList.toggle("chip-s", on);
-        el.classList.toggle("chip-neutral", !on);
-      });
-      const p = new URLSearchParams();
-      if (state.stage !== "all") p.set("stage", state.stage);
-      if (state.evidence !== "all") p.set("evidence", state.evidence);
-      history.replaceState(null, "", location.pathname + (p.size ? "?" + p : ""));
-    }
-
-    document.querySelectorAll(".filter-btn").forEach((b) =>
-      b.addEventListener("click", () => {
-        const el = b as HTMLElement;
-        state[el.dataset.kind!] = el.dataset.value!;
-        apply();
-      }),
-    );
-    apply();
+    import { trackPageView } from "../../lib/site-events";
+    trackPageView();
   </script>
 </Base>

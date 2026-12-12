@@ -229,7 +229,7 @@ const jsonLd = [
     <section aria-labelledby="activity">
       <div class="flex items-center justify-between mb-3">
         <h2 id="activity" class="label-caps">Latest Project Activity</h2>
-        <a href="/projects/" class="text-xs text-info hover:text-accent no-underline hover:no-underline">All projects →</a>
+        <a href="/projects/" class="text-xs text-info hover:text-accent no-underline hover:no-underline">GTA 6 PC port projects →</a>
       </div>
       <div class="card overflow-x-auto">
         <table class="ttable min-w-[640px]">
@@ -319,7 +319,10 @@ const jsonLd = [
     <section aria-labelledby="latest-updates">
       <div class="flex items-center justify-between mb-3">
         <h2 id="latest-updates" class="label-caps">Latest Updates</h2>
-        <a href="/updates/" class="text-xs text-info hover:text-accent no-underline hover:no-underline">All updates →</a>
+        <div class="flex items-center gap-4">
+          <a href="/timeline/" class="text-xs text-info hover:text-accent no-underline hover:no-underline">GTA 6 PC port timeline →</a>
+          <a href="/updates/" class="text-xs text-info hover:text-accent no-underline hover:no-underline">All updates →</a>
+        </div>
       </div>
       <div class="space-y-3">
         {recentUpdates.map((u) => (
