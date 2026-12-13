@@ -55,5 +55,64 @@
     "reproduction": "Not independently reproduced.",
     "note": "One of several VIctory forks; results not comparable across forks."
   },
+  "content": [
+    {
+      "heading": "DexNom Victory: what it is and who maintains it",
+      "paragraphs": [
+        "DexNom Victory is the community fork of the VIctory compatibility layer maintained under the DexNom GitHub account. It attempts to run the GTA VI executable on Windows through a compatibility layer, and the original tracker records it reaching menus, the game world and basic playable movement at roughly 3 FPS.",
+        "If you searched for dexnom victory github, the public repository is the one place the maintainers publish code and notes — this site only records and links to it; we host no files.",
+        "The maintainer publishes as DexNom. Beyond that public GitHub account no verified identity is documented, so every claim on this page is attributed to the account and its dated public reports, not to a named individual."
+      ]
+    },
+    {
+      "heading": "How it differs from VIctory and victory-fork",
+      "paragraphs": [
+        "VIctory is the leading compatibility-layer effort, and victory-fork is a separate community fork tracked on its own record page. DexNom Victory is a further fork of the VIctory code line: the same general approach, different maintainers, and a thinner public verification record.",
+        "Reported results are not comparable across forks. The ~3 FPS in-world figure is scored only against this fork's own evidence, and the site keeps each fork's stage and evidence grade separate."
+      ]
+    },
+    {
+      "heading": "Project stage and evidence level",
+      "paragraphs": [
+        "The site's own tracker table and timeline record DexNom Victory at stage S4 (in-game movement) with evidence level E3 (community-reported). The stage reflects the best publicly reported capability, not a completion percentage, and it has not been independently reproduced."
+      ],
+      "links": [
+        { "href": "/", "label": "Open the tracker table" },
+        { "href": "/updates/", "label": "latest gta 6 pc port updates" }
+      ]
+    },
+    {
+      "heading": "Repository and source links (sources only, no files)",
+      "paragraphs": [
+        "These links point to the public GitHub repository and the original tracker record only. This site offers no downloads, no builds and no leaked files."
+      ],
+      "links": [
+        { "href": "https://github.com/DexNom/VIctory", "label": "DexNom/VIctory on GitHub", "external": true },
+        { "href": "https://portwatchvi.com/project-history#record-dexnom", "label": "PortWatch VI — DexNom/VIctory record", "external": true }
+      ]
+    },
+    {
+      "heading": "Test records and dates",
+      "paragraphs": [
+        "The only dated test record we carry is the original tracker's 2026-11-25 note: menus, world and basic playable movement at about 3 FPS, on Windows. No GPU-level, resolution-controlled benchmark exists for this fork; when independent testers publish one it will be added here with its own evidence grade."
+      ]
+    },
+    {
+      "heading": "Update timeline",
+      "paragraphs": [
+        "2026-11-25 — recorded at S4 / E3 by the original tracker (in-world movement at ~3 FPS). 2026-11-26 — record reviewed and imported by this site's editorial team. No later dated change is on record; new stage changes will appear in the history above and in the updates log."
+      ]
+    },
+    {
+      "heading": "Back to all projects",
+      "paragraphs": [
+        "Compare this fork's stage and evidence grade against every other effort in the site's tracker, or follow each dated change in the updates log."
+      ],
+      "links": [
+        { "href": "/projects/", "label": "All projects" },
+        { "href": "/updates/", "label": "latest gta 6 pc port updates" }
+      ]
+    }
+  ],
   "last_data_change": "2026-11-26"
 }

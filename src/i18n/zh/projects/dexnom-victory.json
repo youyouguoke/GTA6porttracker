@@ -4,5 +4,64 @@
   "seo": {
     "title": "DexNom/VIctory — GTA VI 分支状态：约 3 FPS",
     "description": "DexNom 的 VIctory 分支：报告以约 3 FPS 进入游戏世界游玩。阶段、证据等级与来源。"
-  }
+  },
+  "content": [
+    {
+      "heading": "DexNom Victory 是什么、维护者是谁",
+      "paragraphs": [
+        "DexNom Victory 是由 DexNom GitHub 账号维护的 VIctory 兼容层社区分支，尝试在 Windows 上通过兼容层运行 GTA VI 的可执行文件。原始追踪者记录它到达了菜单、游戏世界和基础可操作的移动，帧率约 3 FPS。",
+        "如果你在搜索 dexnom victory github：公开仓库是维护者发布代码与说明的唯一位置。本站只做记录并指向来源，不托管任何文件。",
+        "维护者以 DexNom 名义发布。除该公开 GitHub 账号外，没有经过核实的身份信息，因此本页所有说法均归属于该账号及其带日期的公开报告，而非具名个人。"
+      ]
+    },
+    {
+      "heading": "与 VIctory、victory-fork 的区别",
+      "paragraphs": [
+        "VIctory 是领先的兼容层项目，victory-fork 是另一个独立追踪的社区分支。DexNom Victory 是 VIctory 代码线的进一步分支：总体思路相同，但维护者不同，公开验证也更薄弱。",
+        "不同分支之间的结果不可直接比较。约 3 FPS 的游戏世界帧数仅按本分支自身的证据评分，站内对各分支的阶段与证据等级分别记录。"
+      ]
+    },
+    {
+      "heading": "项目阶段与证据等级",
+      "paragraphs": [
+        "站内的追踪表与时间线将 DexNom Victory 记录为阶段 S4（游戏内移动）、证据等级 E3（社区报告）。阶段反映公开报告的最佳能力，而非完成度百分比，且尚未被独立复现。"
+      ],
+      "links": [
+        { "href": "/", "label": "打开追踪总表" },
+        { "href": "/updates/", "label": "latest gta 6 pc port updates" }
+      ]
+    },
+    {
+      "heading": "仓库与来源链接（只指向来源，不给文件）",
+      "paragraphs": [
+        "以下链接只指向公开 GitHub 仓库与原始追踪记录。本站不提供下载、构建或泄露文件。"
+      ],
+      "links": [
+        { "href": "https://github.com/DexNom/VIctory", "label": "DexNom/VIctory（GitHub）", "external": true },
+        { "href": "https://portwatchvi.com/project-history#record-dexnom", "label": "PortWatch VI — DexNom/VIctory 记录", "external": true }
+      ]
+    },
+    {
+      "heading": "实测记录与日期",
+      "paragraphs": [
+        "本站收录的唯一带日期实测记录来自原始追踪者 2026-11-25 的记录：Windows 上到达菜单、世界和基础可操作移动，约 3 FPS。该分支目前没有按 GPU、分辨率受控的基准测试；一旦独立测试者发布，将连同其证据等级补入本节。"
+      ]
+    },
+    {
+      "heading": "更新时间线",
+      "paragraphs": [
+        "2026-11-25 —— 原始追踪者记录为 S4 / E3（约 3 FPS 的游戏内移动）。2026-11-26 —— 本站编辑团队审核并收录该记录。此后暂无带日期的变化；新的阶段变化会出现在上方历史与更新日志中。"
+      ]
+    },
+    {
+      "heading": "回到全部项目",
+      "paragraphs": [
+        "在站内追踪总表中对比本分支与其他项目的阶段与证据等级，或在更新日志中跟进每一条带日期的变化。"
+      ],
+      "links": [
+        { "href": "/projects/", "label": "全部项目" },
+        { "href": "/updates/", "label": "latest gta 6 pc port updates" }
+      ]
+    }
+  ]
 }
