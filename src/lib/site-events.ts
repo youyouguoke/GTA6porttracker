@@ -32,12 +32,8 @@ function post(body: unknown) {
 
 /** Report one event, at the moment it happens. */
 export function trackEvent(name: string, props?: EventProps) {
-  try {
-    window.clarity?.("event", name);
-    window.clarity?.("set", "funnel_step", name);
-  } catch {
-    /* never let analytics break the page */
-  }
+  window.clarity?.("event", name);
+  window.clarity?.("set", "funnel_step", name);
   post({ name, path: location.pathname, props: props ?? {} });
 }
 
