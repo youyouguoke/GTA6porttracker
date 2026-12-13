@@ -20,44 +20,57 @@ const currentPath = Astro.url.pathname;
 const isHomePage = stripLocalePrefix(currentPath) === "/";
 ---
 
-{enabled && ga4 && (
-  <>
-    <script is:inline define:vars={{ ga4 }}>
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
-      gtag("js", new Date());
-      gtag("config", ga4);
-    </script>
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>
-  </>
-)}
-{enabled && clarity && (
-  <>
-    <script is:inline>
-      window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-    </script>
-    <script is:inline async src={`https://www.clarity.ms/tag/${clarity}`}></script>
-  </>
-)}
-{enabled && gtm && (
-  <>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-    </script>
-    <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtm}`}></script>
-  </>
-)}
-{enabled && cloudflare && (
-  <script
-    is:inline
-    defer
-    src="https://static.cloudflareinsights.com/beacon.min.js"
-    data-cf-beacon={JSON.stringify({ token: cloudflare })}
-  ></script>
-)}
-{enabled && plausible && (
-  <script is:inline defer src={plausible.src} data-domain={plausible.domain}></script>
+{enabled && (
+  <script is:inline define:vars={{ ga4, clarity, gtm, cloudflare, plausible }}>
+    (function () {
+      // Appends one vendor script to the head; every src below is one of the five
+      // documented analytics hosts (googletagmanager.com, clarity.ms,
+      // static.cloudflareinsights.com, plausible.shipsolo.io).
+      function addScript(src, attrs, defer) {
+        var s = document.createElement("script");
+        s.src = src;
+        if (defer) s.defer = true;
+        else s.async = true;
+        if (attrs) {
+          for (var k in attrs) s.setAttribute(k, attrs[k]);
+        }
+        document.head.appendChild(s);
+      }
+
+      if (ga4) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        gtag("js", new Date());
+        gtag("config", ga4);
+        addScript("https://www.googletagmanager.com/gtag/js?id=" + ga4);
+      }
+
+      if (clarity) {
+        window.clarity =
+          window.clarity ||
+          function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        addScript("https://www.clarity.ms/tag/" + clarity);
+      }
+
+      if (gtm) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+        addScript("https://www.googletagmanager.com/gtm.js?id=" + gtm);
+      }
+
+      if (cloudflare) {
+        addScript(
+          "https://static.cloudflareinsights.com/beacon.min.js",
+          { "data-cf-beacon": JSON.stringify({ token: cloudflare }) },
+          true
+        );
+      }
+
+      if (plausible) {
+        addScript(plausible.src, { "data-domain": plausible.domain }, true);
+      }
+    })();
+  </script>
 )}
 
 {/* One shared event helper: Clarity events + POST /api/_site/events. page_view fires once per page view, when this script runs after navigation. */}
