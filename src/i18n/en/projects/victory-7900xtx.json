@@ -1,0 +1,64 @@
+{
+  "content": [
+    {
+      "heading": "Repository and build identity",
+      "paragraphs": [
+        "VIctory-7900XTX is the speed-tuned VIctory fork published by AvatarManz as avatarmanz/victory-7900xtx on GitHub. It consolidates work from victory-fork, DexNom and Belobug on top of VIctory, and adds its own performance work: the game's draw calls are translated across eight threads.",
+        "The build is Windows-only, uses a compatibility-layer approach, and is tuned specifically for AMD Radeon hardware — most notably the Radeon RX 7900 XTX. On this site the project is graded S4 (In-Game Movement) at evidence level E3 (Community-Reported), meaning the capability is publicly demonstrated but has not been independently reproduced on third-party hardware.",
+        "A tagged release version is not recorded in our data — the version field is unknown, so treat the repository's default branch as the reference build."
+      ],
+    },
+    {
+      "heading": "RX 7900 XTX run conditions",
+      "paragraphs": [
+        "All recorded figures for victory on an rx 7900 xtx come from a single Windows machine with an AMD Radeon RX 7900 XTX (RDNA 3, 24 GB). The CPU, RAM size, resolution, graphics settings and driver version used in that test are not recorded in our data — they are unknown, so do not assume they match your own setup.",
+        "Because only one GPU and one machine are documented, we cannot say how victory 7900 xtx behaves on other RDNA 3 cards, on NVIDIA hardware, or on Linux. Those results are unverified, not negative."
+      ],
+      "links": [
+        { "href": "/gpu/rx-7900-xtx/", "label": "All recorded GTA VI port tests on the RX 7900 XTX" }
+      ]
+    },
+    {
+      "heading": "Recorded test results",
+      "paragraphs": [
+        "Our benchmark records for victory-7900xtx contain two separate single-run entries, both tested on 2026-11-25 on an RX 7900 XTX under Windows and graded E3:",
+        "On foot outdoors: a reported 11–17 FPS. Busy street chases: a reported 6–10 FPS with occasional long frames. These are README-reported ranges from a public clip, not measured averages — no independent party has rerun the build, and the two scenes are kept separate per our methodology.",
+        "A public Reddit clip titled “Actually playable” documents the build and is the primary visual evidence for the S4 stage."
+      ],
+      "links": [
+        { "href": "/fps/", "label": "Compare all recorded GTA VI PC port frame rates" }
+      ]
+    },
+    {
+      "heading": "Build and verification steps",
+      "paragraphs": [
+        "Our data records no published, verified installation or build procedure for avatarmanz/victory-7900xtx — exact steps, prerequisites and runtime versions are unknown to us. Follow the repository's own README on GitHub for current instructions, and treat any third-party mirror as untrusted.",
+        "When verifying a run yourself: record your exact GPU model, CPU, RAM, resolution, driver version and the scene tested; keep gameplay scenes separate from menus; and note that a single clip is not reproduction. Submissions through our corrections page are reviewed and logged publicly.",
+        "This project does not constitute a PC release of GTA VI, and no download from this site exists. Only build from the original repository."
+      ],
+      "links": [
+        { "href": "/methodology/", "label": "How we grade evidence and record frame rates" },
+        { "href": "/corrections/", "label": "Submit a test result or correction" }
+      ]
+    },
+    {
+      "heading": "Known issues",
+      "paragraphs": [
+        "Reported visual problems include flickering trees, plants and distant buildings in outdoor scenes, and dim interiors. Frame pacing during busy street chases is inconsistent, dropping to 6–10 FPS with occasional long frames.",
+        "Stability beyond short demonstration runs is unverified: no sustained 30+ minute session is recorded, which is why the project has not reached S5. Crashes, load times and long-session behavior on the RX 7900 XTX are unknown in our records."
+      ]
+    },
+    {
+      "heading": "Sources and update date",
+      "paragraphs": [
+        "Sources for this page: the public Reddit clip “Actually playable” (2026-11-25), the PortWatch VI community tracker and its per-project VIctory-7900XTX record, and README-reported figures from the avatarmanz/victory-7900xtx repository. All records were collected and last verified on 2026-11-26; the stage history was last changed on 2026-11-25.",
+        "GitHub stars (1,057) are as recorded by the original tracker on 2026-11-26 and are not live.",
+        "To check whether this build has moved since our last data change, open the port progress tracker — it lists every project's latest status, GPU records and dated sources in one place."
+      ],
+      "links": [
+        { "href": "/port-progress/", "label": "Check victory-7900xtx in the port tracker — repository, GPU records and latest status" },
+        { "href": "/sources/", "label": "Full source list" }
+      ]
+    }
+  ]
+}

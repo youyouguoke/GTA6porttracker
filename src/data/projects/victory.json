@@ -65,5 +65,62 @@
     "reproduction": "Not independently reproduced. Controlled gameplay reachability is the owner's report.",
     "note": "Menus at ~30 FPS are directly observable in public material; in-game claims remain developer-reported."
   },
+  "content": [
+    {
+      "heading": "Victory current status",
+      "paragraphs": [
+        "VIctory — often searched as victory gta 6 or gta 6 victory — is Marvis's Rust-written compatibility layer that runs the GTA VI Xbox Series executable natively on Windows. It is the leading compatibility-layer effort tracked on this site and sits at stage S4 (in-game movement) with evidence grade E2 (developer-reported), last verified 2026-11-26.",
+        "The most recent dated record is the developer's 2026-11-24 status: menus at about 30 FPS, the first mission's intro rendering at roughly one to two seconds per frame, world load at about 50 seconds, and controlled gameplay reported as reachable but unstable at about 1 FPS in the world. The project README still states the build is not playable.",
+        "Everything here is developer-reported from a single test machine. No independent tester has reproduced the run, and no release build is published (latest version: unknown)."
+      ]
+    },
+    {
+      "heading": "How Victory differs from Dexnom, Belobug and other builds",
+      "paragraphs": [
+        "Several community forks build on the VIctory code line. DexNom/VIctory is a further fork with a thinner public record — reported in-world movement at about 3 FPS, graded E3 (community-reported). Belobug VIctory-Belobug-AMD is an AMD-tuned fork with the strongest visuals on record: near-console open-world gameplay at about 8 FPS on an RX 9070 XT, also graded E3 after an evidence audit.",
+        "This page covers the upstream victory gta vi project by Marvis. Reported results are not comparable across forks; the tracker keeps each fork's stage and evidence grade separate, so check the other fork pages before drawing conclusions."
+      ]
+    },
+    {
+      "heading": "Runnable footage and hardware",
+      "paragraphs": [
+        "On 2026-11-23 the developer livestreamed the game reaching its menus at about 15 FPS. On 2026-11-24 a developer status reported the first mission's intro drawing streets, vehicles and characters on a Windows 11 PC with an AMD Radeon RX 6700 XT: menus ran at 30 FPS, the opening cinematic drew at roughly one to two seconds per frame, and world load took about 50 seconds.",
+        "That single RX 6700 XT machine is the only documented test setup. Results on other GPUs, resolutions and settings are unknown. The RX 6700 XT page on this site lists all recorded runs for that card."
+      ],
+      "links": [
+        { "href": "/gpu/rx-6700-xt/", "label": "All recorded runs on the RX 6700 XT" }
+      ]
+    },
+    {
+      "heading": "Known issues",
+      "paragraphs": [
+        "The victory gta 6 port remains unstable: surfaces render unlit, some geometry is missing or distorted, world load takes about 50 seconds, and in-world performance is around 1 FPS on the one tested machine. The developer reports controlled gameplay is reachable, but the README still describes the build as not playable.",
+        "Sustained sessions (the S5 stage) have not been reported, and no public release build exists — we host no files and link only to the public repository and dated sources."
+      ]
+    },
+    {
+      "heading": "Sources and update date",
+      "paragraphs": [
+        "This record was reviewed and imported by the editorial team on 2026-11-26. Its dated evidence comes from the original PortWatch VI tracker record and the developer's public status reports; the repository is the only place the maintainer publishes code and notes. The site does not host builds, leaked files or downloads.",
+        "To confirm Victory's latest progress, hardware results and source records, open the port tracker — every dated stage change and evidence grade is listed there and in the updates log."
+      ],
+      "links": [
+        { "href": "/", "label": "Open the port tracker to verify Victory's latest progress" },
+        { "href": "/updates/", "label": "Dated GTA VI PC port updates log" },
+        { "href": "https://github.com/Marvisak/VIctory", "label": "Marvisak/VIctory on GitHub", "external": true },
+        { "href": "https://portwatchvi.com/project-history#record-victory", "label": "PortWatch VI — VIctory record", "external": true }
+      ]
+    },
+    {
+      "heading": "View all projects",
+      "paragraphs": [
+        "Compare Victory's stage and evidence grade with every other port effort — including DexNom, Belobug and the other forks — in the full project list, or follow each dated change in the updates log."
+      ],
+      "links": [
+        { "href": "/projects/", "label": "All projects" },
+        { "href": "/updates/", "label": "latest gta 6 pc port updates" }
+      ]
+    }
+  ],
   "last_data_change": "2026-11-26"
 }
