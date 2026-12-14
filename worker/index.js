@@ -112,7 +112,29 @@ async function handleSettings(request, env) {
     if (!row || !row.value) {
       return json({ error: "not_stored" }, 503);
     }
-    const analyticsTags = JSON.parse(row.value);
+    const analyticsTags =
+      row.value && typeof JSON.parse(row.value) === "object" && !Array.isArray(JSON.parse(row.value))
+        ? JSON.parse(row.value)
+        : {};
+    // The Clarity project id is stored in site_settings (migrations/0004_clarity_settings.sql)
+    // and served inside analyticsTags as the raw id plus a ready-to-inject loader
+    // tag, so the live page loads Clarity from the site's own settings.
+    try {
+      const clarityRow = await env.DB.prepare(
+        "SELECT value FROM site_settings WHERE key = ?"
+      )
+          .bind("clarity")
+          .first();
+      if (clarityRow && clarityRow.value) {
+        const clarityId = String(JSON.parse(clarityRow.value)).replace(/[^a-z0-9]/gi, "");
+        if (clarityId) {
+          analyticsTags.clarity = clarityId;
+          analyticsTags.clarityTag = `<script type="text/javascript" src="https://www.clarity.ms/tag/${clarityId}"></script>`;
+        }
+      }
+    } catch {
+      // Optional: an older database without the clarity row still serves the tags.
+    }
     // Adsterra settings (Social Bar script URL, 728x90 banner key) are stored
     // the same way (migrations/0003_ads_settings.sql); optional so an older
     // database without that row still serves analytics tags.
