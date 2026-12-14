@@ -119,6 +119,26 @@ async function handleSettings(request, env) {
   }
 }
 
+// Adsterra ad hosts (Social Bar on bauval.org, Popunder on abscloud.org,
+// 728x90 banner loader on www.highperformanceformat.com) plus the existing
+// analytics hosts (GTM/GA4, Clarity, Cloudflare Insights, Plausible).
+const AD_HOSTS = "https://bauval.org https://abscloud.org https://www.highperformanceformat.com";
+const ANALYTICS_HOSTS =
+  "https://www.googletagmanager.com https://www.clarity.ms https://static.cloudflareinsights.com https://plausible.shipsolo.io";
+const CSP = [
+  "default-src * data: blob: 'unsafe-inline' 'unsafe-eval'",
+  `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${AD_HOSTS} ${ANALYTICS_HOSTS}`,
+  `script-src-elem 'self' 'unsafe-inline' ${AD_HOSTS} ${ANALYTICS_HOSTS}`,
+  `connect-src 'self' ${AD_HOSTS} ${ANALYTICS_HOSTS} https://www.google-analytics.com https://api.github.com`,
+  `frame-src 'self' ${AD_HOSTS} ${ANALYTICS_HOSTS} https://www.googletagmanager.com`,
+  `frame-ancestors 'self'`,
+  "img-src 'self' data: blob: https:",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "object-src 'none'",
+  "base-uri 'self'",
+].join("; ");
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -128,6 +148,14 @@ export default {
     if (url.pathname === "/api/_site/settings") {
       return handleSettings(request, env);
     }
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+    if (!response || !response.headers) return response;
+    const headers = new Headers(response.headers);
+    headers.set("Content-Security-Policy", CSP);
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
   },
 };
