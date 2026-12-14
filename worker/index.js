@@ -113,7 +113,21 @@ async function handleSettings(request, env) {
       return json({ error: "not_stored" }, 503);
     }
     const analyticsTags = JSON.parse(row.value);
-    return json({ analyticsTags }, 200);
+    // Adsterra settings (Social Bar script URL, 728x90 banner key) are stored
+    // the same way (migrations/0003_ads_settings.sql); optional so an older
+    // database without that row still serves analytics tags.
+    let adSettings = null;
+    try {
+      const adRow = await env.DB.prepare(
+        "SELECT value FROM site_settings WHERE key = ?"
+      )
+        .bind("adSettings")
+        .first();
+      if (adRow && adRow.value) adSettings = JSON.parse(adRow.value);
+    } catch {
+      adSettings = null;
+    }
+    return json({ analyticsTags, adSettings }, 200);
   } catch {
     return json({ error: "settings_failed" }, 500);
   }
