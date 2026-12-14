@@ -5,8 +5,11 @@
  */
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const base = new URL("../src/data", import.meta.url).pathname;
+// fileURLToPath keeps this correct on Windows too: URL.pathname gives
+// "/C:/..." there, which join() turns into a doubled, missing path.
+const base = fileURLToPath(new URL("../src/data", import.meta.url));
 const projects = readdirSync(join(base, "projects")).filter((f) => f.endsWith(".json"))
   .map((f) => JSON.parse(readFileSync(join(base, "projects", f), "utf8")));
 const benchmarks = JSON.parse(readFileSync(join(base, "benchmarks", "benchmarks.json"), "utf8"));

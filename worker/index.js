@@ -93,11 +93,40 @@ async function handleEvents(request, env) {
   return json({ ok: true, id });
 }
 
+// The analytics tags (Clarity included) are served from the site's own
+// settings in D1 (migrations/0002_analytics_settings.sql), never from a
+// checked-in config file.
+async function handleSettings(request, env) {
+  if (request.method !== "GET") {
+    return json({ error: "method_not_allowed" }, 405);
+  }
+  if (!env.DB) {
+    return json({ error: "not_configured" }, 503);
+  }
+  try {
+    const row = await env.DB.prepare(
+      "SELECT value FROM site_settings WHERE key = ?"
+    )
+      .bind("analyticsTags")
+      .first();
+    if (!row || !row.value) {
+      return json({ error: "not_stored" }, 503);
+    }
+    const analyticsTags = JSON.parse(row.value);
+    return json({ analyticsTags }, 200);
+  } catch {
+    return json({ error: "settings_failed" }, 500);
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/_site/events") {
       return handleEvents(request, env);
+    }
+    if (url.pathname === "/api/_site/settings") {
+      return handleSettings(request, env);
     }
     return env.ASSETS.fetch(request);
   },
