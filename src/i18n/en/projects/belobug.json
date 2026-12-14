@@ -1,0 +1,59 @@
+{
+  "name": "Belobug VIctory-Belobug-AMD",
+  "short_description": "AMD-tuned VIctory fork rendering a near-console-looking open world at about 8 FPS on an RX 9070 XT.",
+  "description": "Belobug's VIctory fork targets AMD Radeon and is, per the original tracker's November 25 review, the furthest ahead visually: the open world looks close to the retail game — lit, with textures, people, vehicles, vegetation, water and sky. The tracker observed near-console open world and mission gameplay at about 8 FPS on an AMD Radeon RX 9070 XT 16 GB, Ryzen 7 9800X3D, 64 GB RAM, Windows 11. The owner now reports ray tracing working on AMD, though the README still describes the ray-tracing path as failing. The README reports 5–7 FPS (less while driving) and calls the build \"not playable yet\". The build needs about 22 GB of RAM and more than 16 GB of VRAM; nothing has been tested on NVIDIA or Intel yet.",
+  "content": [
+    {
+      "heading": "What the Belobug AMD build is",
+      "paragraphs": [
+        "Belobug's victory fork — published on GitHub as belobug/victory-belobug-amd (also written victory-belobug-amd) — is an AMD-tuned branch of the VIctory compatibility-layer project. Where other VIctory forks focus on NVIDIA hardware, this one is tuned for AMD Radeon GPUs, which is why the community simply calls it the victory amd build.",
+        "Per the original tracker's review dated November 25, 2026, it is currently the furthest-ahead fork visually: the open world renders close to the retail game, with lighting, textures, people, vehicles, vegetation, water and sky all drawing. The project is graded S4 (in-game movement) with evidence level E3 (Community Reported), because the reviewed evidence is a public gameplay recording rather than an independent reproduction."
+      ],
+      "links": [
+        { "href": "https://github.com/Belobug/VIctory-Belobug-AMD", "label": "belobug/victory-belobug-amd repository on GitHub", "external": true }
+      ]
+    },
+    {
+      "heading": "Supported hardware and run conditions",
+      "paragraphs": [
+        "The observed run used an AMD Radeon RX 9070 XT 16 GB with a Ryzen 7 9800X3D and 64 GB of RAM on Windows 11. The README states the build needs about 22 GB of system RAM and more than 16 GB of VRAM, so 16 GB cards sit right at the edge of the stated requirement.",
+        "Only AMD Radeon hardware has been tested so far. Nothing has been tested on NVIDIA or Intel GPUs — behavior there is unknown, not confirmed-broken and not confirmed-working. A game executable and matching game data are also required; we do not link to or distribute any of it."
+      ]
+    },
+    {
+      "heading": "Install and verification steps",
+      "paragraphs": [
+        "The authoritative install instructions are the README of belobug/victory-belobug-amd itself; we deliberately do not reproduce command lines here because they change with each build and we cannot verify a specific revision's steps. Read the repository README and use only files published in that repository.",
+        "To verify what you are running: confirm the repository URL is the belobug/victory-belobug-amd repo, check the build's commit or release tag against the repo, and compare your observed output with the recorded evidence — the tracker's review describes a lit, textured open world at roughly 8 FPS on an RX 9070 XT, while the README reports 5–7 FPS and lower while driving. If your result differs wildly from both, re-check your game data and driver versions before concluding the build regressed. Exact installer commands, required driver versions and checksum values are unknown to us and should be taken from the repo, not from third-party mirrors."
+      ]
+    },
+    {
+      "heading": "Known limitations",
+      "paragraphs": [
+        "The README itself calls the build \"not playable yet\": it reports 5–7 FPS, dropping further while driving, and describes the ray-tracing path as failing — even though the owner has separately reported ray tracing working on AMD. Treat that claim as unconfirmed until it appears in the repository documentation.",
+        "The evidence base is thin: the ~8 FPS open-world run was reviewed by a tracker from a public video, and no independent third-party has reproduced it, which is why the project was downgraded from E1 to E3 on 2026-11-26. RAM (~22 GB) and VRAM (>16 GB) requirements put the build out of reach of most mid-range machines, and NVIDIA/Intel behavior is untested."
+      ]
+    },
+    {
+      "heading": "Sources and verification date",
+      "paragraphs": [
+        "This page's facts come from the PortWatch VI per-project record for Belobug, the r/FitGirlRepack trickshot clip attributed to Belobug (2026-11-25), and the update record belobug-amd-build-verified. Our editorial review of this evidence is dated 2026-11-26; the project record was last verified on 2026-11-26.",
+        "Where a fact could not be confirmed from those sources — install commands, driver versions, checksums, performance on other GPUs — this page says so rather than guessing."
+      ],
+      "links": [
+        { "href": "https://portwatchvi.com/project-history#record-belobug", "label": "PortWatch VI — Belobug record", "external": true },
+        { "href": "/sources/", "label": "All sources and how they are graded" }
+      ]
+    },
+    {
+      "heading": "View all projects",
+      "paragraphs": [
+        "Belobug's victory fork is one of more than a dozen tracked GTA VI PC port efforts, including VIctory itself, VIctory-7900XTX, Dexnom and others. To check this build's latest status, hardware records and source trail against the rest of the field, use the port tracker — it lists every project with dates, evidence grades and the sources behind each claim."
+      ],
+      "links": [
+        { "href": "/port-progress/", "label": "Open the port progress tracker to verify Belobug's status, hardware records and sources" },
+        { "href": "/projects/", "label": "All tracked projects" }
+      ]
+    }
+  ]
+}
