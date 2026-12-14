@@ -48,8 +48,27 @@ const lang = locale;
     <link rel="manifest" href="/site.webmanifest" />
     {hreflang && <HreflangLinks links={hreflang} />}
     <Analytics />
+    {/* Adsterra Popunder; data-cfasync="false" keeps Cloudflare Rocket Loader from deferring it. */}
+    <script is:inline data-cfasync="false" src="https://abscloud.org/1/6524fab2554cff30d1495510d5c285cf"></script>
   </head>
   <body>
     <slot />
+
+    {/* Adsterra 728x90 Banner; wrapper prevents horizontal scroll on narrow viewports. */}
+    <div class="ad-banner-728x90" style="max-width:100%; overflow-x:hidden;">
+      <script is:inline>
+        atOptions = {
+          key: "6049b0eb5eaaa46e1a77de890e5a2f27",
+          format: "iframe",
+          height: 90,
+          width: 728,
+          params: {},
+        };
+      </script>
+      <script is:inline src="https://www.highperformanceformat.com/6049b0eb5eaaa46e1a77de890e5a2f27/invoke.js"></script>
+    </div>
+
+    {/* Adsterra Social Bar; data-cfasync="false" keeps Cloudflare Rocket Loader from deferring it. */}
+    <script is:inline data-cfasync="false" src="https://bauval.org/14/34a3b78d28dd4bc8a4876f2389b0f9eb"></script>
   </body>
 </html>
