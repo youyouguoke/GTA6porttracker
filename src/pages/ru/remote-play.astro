@@ -35,31 +35,46 @@ const jsonLd = {
       сообщества, либо мошенничество.
     </p>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-      <div class="card p-5">
-        <p class="label-caps mb-2">PlayStation 5</p>
-        <p class="text-[15px] font-semibold text-fg">PS Remote Play</p>
-        <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
-          <li>Официальное приложение для Windows и Mac</li>
-          <li>Транслирует вашу собственную PS5 через вашу сеть или интернет</li>
-          <li>Требуется PS5 с установленной GTA VI и геймпад DualSense</li>
-          <li>Качество сильно зависит от скорости исходящего соединения</li>
-        </ul>
-      </div>
-      <div class="card p-5">
-        <p class="label-caps mb-2">Xbox Series X|S</p>
-        <p class="text-[15px] font-semibold text-fg">Xbox Remote Play</p>
-        <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
-          <li>Работает через приложение Xbox в Windows или браузер</li>
-          <li>Транслирует вашу собственную консоль</li>
-          <li>Требуется Xbox Series X|S с установленной GTA VI</li>
-          <li>То же предупреждение о качестве сети, что и для PS Remote Play</li>
-        </ul>
-      </div>
-    </div>
-
+    <!-- 1. Во что можно играть сейчас -->
     <section class="mt-8">
-      <h2 class="text-[22px] font-semibold text-fg mb-3">А как насчёт облачного гейминга?</h2>
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Во что можно играть по удалённой игре уже сейчас</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        Когда где-то предлагают «remote play gta 6», это всегда означает одно и то же: вашу собственную консоль
+        рендерит игру, а вы получаете лишь видеопоток на другом экране. Играть в GTA VI можно на ПК, телефоне
+        или планшете, пока консоль дома включена и подключена к сети.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+        <div class="card p-5">
+          <p class="label-caps mb-2">PlayStation 5</p>
+          <p class="text-[15px] font-semibold text-fg">PS Remote Play</p>
+          <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>Официальное приложение для Windows и Mac</li>
+            <li>Транслирует вашу собственную PS5 через вашу сеть или интернет</li>
+            <li>Требуется PS5 с установленной GTA VI и геймпад DualSense</li>
+            <li>Качество сильно зависит от скорости исходящего соединения</li>
+          </ul>
+        </div>
+        <div class="card p-5">
+          <p class="label-caps mb-2">Xbox Series X|S</p>
+          <p class="text-[15px] font-semibold text-fg">Xbox Remote Play</p>
+          <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>Работает через приложение Xbox в Windows или браузер</li>
+            <li>Транслирует вашу собственную консоль</li>
+            <li>Требуется Xbox Series X|S с установленной GTA VI</li>
+            <li>То же предупреждение о качестве сети, что и для PS Remote Play</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Во что нельзя играть -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Во что нельзя играть по удалённой игре</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        Удалённая игра — это не порт на ПК и не его замена. Вы не получаете штатных ПК-настроек графики,
+        поддержки модов и независимости от консоли, а без собственной консоли ничего не работает вовсе.
+      </p>
+      <h3 class="text-[18px] font-semibold text-fg mt-6 mb-3">А как насчёт облачного гейминга?</h3>
       <div class="card p-5">
         <p class="text-[14px] text-fg-2 leading-relaxed">
           <span class="font-semibold text-fg">Неизвестно.</span> Появится ли GTA VI в Xbox Cloud Gaming или
@@ -67,16 +82,90 @@ const jsonLd = {
           проверить.
         </p>
       </div>
-    </section>
-
-    <section class="mt-8">
-      <h2 class="text-[22px] font-semibold text-fg mb-3">Что не работает</h2>
+      <h3 class="text-[18px] font-semibold text-fg mt-6 mb-3">Что не работает</h3>
       <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
         <li><span class="text-fg font-medium">«Загрузки GTA 6 для ПК»:</span> все они поддельные — смотрите наше <a href={localizedPath("/safety/fake-downloads/", "ru")} class="text-info hover:text-accent">предупреждение о мошенничестве</a>.</li>
         <li><span class="text-fg font-medium">Проекты портов от сообщества:</span> исследовательские проекты, которые сейчас дают несколько секунд видео в темпе слайд-шоу, а не играбельные игры. Мы <a href={localizedPath("/projects/", "ru")} class="text-info hover:text-accent">отслеживаем их</a> ради прозрачности, а не как способ поиграть.</li>
         <li><span class="text-fg font-medium">Эмуляторы консолей:</span> стабильного эмулятора PS5 или Xbox Series не существует; всё, что утверждает обратное, — мошенничество.</li>
       </ul>
     </section>
+
+    <!-- 3. Устройства, аккаунты и сеть -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Нужные устройства, аккаунты и сеть</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li><span class="text-fg font-medium">Консоль:</span> PS5 или Xbox Series X|S с установленной GTA VI.</li>
+        <li><span class="text-fg font-medium">Устройство приёма:</span> ПК (Windows/Mac), телефон или планшет с соответствующим приложением удалённой игры.</li>
+        <li><span class="text-fg font-medium">Аккаунт:</span> PlayStation Network или учётная запись Microsoft, та же, что на консоли; удалённая игра использует этот аккаунт.</li>
+        <li><span class="text-fg font-medium">Геймпад:</span> DualSense (PS5, лучше по USB к ПК) или геймпад Xbox; клавиатура и мышь как игровое управление не поддерживаются.</li>
+        <li><span class="text-fg font-medium">Сеть:</span> консоль по кабелю, если возможно; минимум 5–10 Мбит/с стабильной исходящей скорости, а в локальной сети заметно больше для высокого разрешения.</li>
+      </ul>
+    </section>
+
+    <!-- 4. Пошаговая настройка -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Пошаговая настройка</h2>
+      <ol class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-decimal list-inside">
+        <li><span class="text-fg font-medium">Подготовьте консоль:</span> установите GTA VI, подключите консоль к интернету (лучше по кабелю) и включите спящий режим с сетевым подключением.</li>
+        <li><span class="text-fg font-medium">Включите удалённую игру на консоли:</span> PS5: Настройки → Система → Удалённая игра. Xbox: Настройки → Устройства и подключения → Удалённые функции.</li>
+        <li><span class="text-fg font-medium">Установите приложение:</span> PS Remote Play для Windows/Mac или приложение Xbox для Windows, либо xbox.com/play в браузере.</li>
+        <li><span class="text-fg font-medium">Войдите и выполните сопряжение:</span> войдите под тем же аккаунтом, что и на консоли; PS5 добавляется по коду в приложении, Xbox находится автоматически.</li>
+        <li><span class="text-fg font-medium">Запустите трансляцию:</span> запустите GTA VI на консоли (или из трансляции), подключите геймпад и настройте разрешение в настройках приложения.</li>
+      </ol>
+    </section>
+
+    <!-- 5. Качество и задержка -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Качество и задержка: как мы их фиксируем</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        Когда говорят об опыте «gta 6 remote play pc», важны три цифры: разрешение и частота кадров потока,
+        задержка ввода (обычно 50–150 мс в зависимости от маршрута сети) и стабильность за долгую сессию.
+        В локальной сети по кабелю обычно достижимы 1080p/60 с заметной, но играбельной задержкой; через
+        интернет все три показателя заметно хуже. Для динамичных сцен и сетевых матчей задержка часто слишком
+        велика; для сюжетных миссий её, как правило, достаточно.
+      </p>
+    </section>
+
+    <!-- 6. Удалённая игра vs порт от сообщества -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Удалённая игра и порт от сообщества: в чём разница</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        Удалённая игра транслирует игру, которая работает на настоящей консоли: это официально, легально и
+        работает уже сегодня, но требует собственной консоли. Порт от сообщества пытается наоборот запустить
+        консольную версию на ПК без консоли — это исследовательский проект по обратной разработке, который
+        пока не даёт играбельных результатов. Путать эти два понятия — самая частая ошибка при поиске
+        «GTA 6 на ПК».
+      </p>
+    </section>
+
+    <!-- 7. Когда ждать порт -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Когда лучше дождаться порта</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>Если у вас нет (и вы не планируете покупать) PS5 или Xbox Series X|S.</li>
+        <li>Если вам важна низкая задержка (соревновательные онлайн-матчи, точное вождение).</li>
+        <li>Если вам нужны штатные ПК-настройки графики, моды или управление клавиатурой и мышью.</li>
+        <li>Если вашего интернета не хватает для стабильной трансляции.</li>
+      </ul>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Частые вопросы</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li><span class="text-fg font-medium">Можно играть в GTA 6 по удалённой игре вне дома?</span> Да, через интернет; качество зависит от обоих соединений и часто нестабильно.</li>
+        <li><span class="text-fg font-medium">Нужны ли PlayStation Plus или Game Pass?</span> Для самой удалённой игры — нет; для онлайн-мультиплеера GTA VI действуют обычные требования консоли.</li>
+        <li><span class="text-fg font-medium">Может ли кто-то другой транслировать мою консоль?</span> Только с доступом к вашему аккаунту или как авторизованный пользователь; берегите учётные данные.</li>
+        <li><span class="text-fg font-medium">Это порт на ПК?</span> Нет. Игра работает на консоли, ПК лишь показывает изображение.</li>
+      </ul>
+    </section>
+
+    <div class="card mt-10 p-5">
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        Хотите знать, как далеко продвинулся настоящий порт на ПК? Текущее состояние всех проектов сообщества —
+        в <a href={localizedPath("/port-progress/", "ru")} class="text-info hover:text-accent font-semibold">таблице прогресса порта →</a>.
+      </p>
+    </div>
 
     {official && (
       <p class="text-xs text-fg-3 mt-8">
