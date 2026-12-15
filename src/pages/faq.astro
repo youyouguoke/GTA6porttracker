@@ -2,6 +2,11 @@
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import { faqs, fmtDateLong, sourceById } from "../lib/data";
+import { en } from "../i18n/en";
+
+// The homepage already answers the six `duplicate_of_home` questions — the FAQ
+// only renders what the homepage does not cover.
+const visibleFaqs = faqs.filter((f) => !(f as unknown as { duplicate_of_home?: boolean }).duplicate_of_home);
 
 const categoryMeta: Record<string, { label: string; desc: string }> = {
   release: { label: "Release Status", desc: "Official PC version, dates and Rockstar's position" },
@@ -13,17 +18,31 @@ const categoryMeta: Record<string, { label: string; desc: string }> = {
 };
 const categoryOrder = ["release", "projects", "methodology", "evidence", "safety", "sources"];
 const grouped = categoryOrder
-  .map((c) => ({ key: c, ...categoryMeta[c], items: faqs.filter((f) => f.category === c) }))
+  .map((c) => ({ key: c, ...categoryMeta[c], items: visibleFaqs.filter((f) => f.category === c) }))
   .filter((g) => g.items.length > 0);
+
+// The four tracker-reading sections, in the fixed order. Each points visitors
+// to the homepage port progress tracker or to the project pages.
+const readingSections = en.faqExtras.items.map((item) => ({
+  ...item,
+  linkHref: item.id === "faq-multiple-builds" ? "/projects/" : item.id === "faq-long-term-tracking" ? "/projects/" : item.linkHref,
+}));
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.question,
-    acceptedAnswer: { "@type": "Answer", text: f.answer },
-  })),
+  mainEntity: [
+    ...readingSections.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+    ...visibleFaqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  ],
 };
 ---
 
@@ -39,7 +58,10 @@ const jsonLd = {
       Frequently Asked Questions
     </h1>
     <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
-      {faqs.length} answers about the GTA VI PC situation, grouped by topic. Every answer is human-reviewed; key claims link to sources.
+      {en.faqExtras.intro}
+    </p>
+    <p class="mt-2 text-[15px] text-fg-2 leading-relaxed">
+      {visibleFaqs.length + readingSections.length} answers about the GTA VI PC situation, grouped by topic. Every answer is human-reviewed; key claims link to sources. Release status and the basics of what the projects are live on the homepage — start with the <a href="/#overview" class="text-info hover:text-accent">port progress tracker</a>.
     </p>
 
     <!-- Category nav -->
@@ -50,6 +72,30 @@ const jsonLd = {
         </a>
       ))}
     </nav>
+
+    <!-- Reading the tracker: the four questions the homepage does not answer -->
+    <section class="mt-10" aria-labelledby="reading-the-tracker">
+      <h2 id="reading-the-tracker" class="text-[20px] font-semibold text-fg">Reading the tracker</h2>
+      <p class="text-[13px] text-fg-3 mt-1 mb-4">How to interpret what the gta 6 port tracker shows you</p>
+      <div class="card divide-y divide-border-soft">
+        {readingSections.map((item) => (
+          <details class="group" id={item.id}>
+            <summary class="px-4 sm:px-6 py-4 cursor-pointer text-[15px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+              {item.question}
+              <span class="text-fg-3 group-open:rotate-45 transition-transform text-xl leading-none shrink-0">+</span>
+            </summary>
+            <div class="px-4 sm:px-6 pb-5">
+              <p class="text-[14px] text-fg-2 leading-relaxed">{item.answer}</p>
+              <p class="mt-3">
+                <a href={item.linkHref} class="text-[13px] font-medium text-info hover:text-accent no-underline hover:no-underline">
+                  {item.linkLabel}
+                </a>
+              </p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
 
     {grouped.map((g) => (
       <section class="mt-10" aria-labelledby={`cat-${g.key}`}>
