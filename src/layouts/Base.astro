@@ -1,6 +1,8 @@
 ---
 import Analytics from "../components/Analytics.astro";
 import HreflangLinks from "../components/HreflangLinks.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { LOCALES, stripLocalePrefix, type Locale } from "../i18n/routes";
 import "../styles/global.css";
 
 interface Props {
@@ -26,6 +28,13 @@ const {
 const site = Astro.site;
 const canonicalUrl = canonical ?? (site ? new URL(Astro.url.pathname, site).href : Astro.url.pathname);
 const lang = locale;
+
+// Derive the page's language and its EN (unprefixed) path for the header nav.
+const segments = Astro.url.pathname.split("/").filter(Boolean);
+const pathLocale = segments.length > 0 && (LOCALES as string[]).includes(segments[0]) ? (segments[0] as Locale) : "en";
+const headerLocale: Locale = locale !== "en" ? locale : pathLocale;
+const enPathname = stripLocalePrefix(Astro.url.pathname);
+const enPath = enPathname.endsWith("/") ? enPathname : `${enPathname}/`;
 ---
 
 <!doctype html>
@@ -50,6 +59,8 @@ const lang = locale;
     <Analytics />
   </head>
   <body>
+    <SiteHeader locale={headerLocale} enPath={enPath} />
+
     <slot />
 
     {/* Adsterra 728x90 Banner; wrapper prevents horizontal scroll on narrow viewports. */}
