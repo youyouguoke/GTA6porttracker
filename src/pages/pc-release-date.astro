@@ -1,7 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
-import { releaseStatus, sourceById, fmtDateLong } from "../lib/data";
+import { en } from "../i18n/en";
+import { releaseStatus, sourceById, fmtDateLong, projects, benchmarksForProject } from "../lib/data";
+
+const copy = en.pcReleaseDate;
 
 const officialStatusLabel: Record<string, string> = {
   not_announced: "Not Announced",
@@ -9,6 +12,8 @@ const officialStatusLabel: Record<string, string> = {
   released: "Released",
   unknown: "Unknown",
 };
+
+const activeProjects = projects.filter((p) => p.status === "active").slice(0, 3);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -31,18 +36,17 @@ const jsonLd = {
     <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
       GTA 6 PC Release Date
     </h1>
-    <!-- Direct answer first — quotable by AI assistants and featured snippets -->
-    <p class="mt-3 text-[16px] text-fg leading-relaxed font-medium">
-      There is no GTA 6 PC release date. As of{" "}
-      {new Date(releaseStatus.last_checked_at).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })},
-      Rockstar Games has not announced a PC version of GTA VI; the game is available only on PS5 and
-      Xbox Series X|S.
-    </p>
-    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
-      Below: what Rockstar and Take-Two have actually said, on the record — and how to read the rumors.
-    </p>
 
-    <!-- Status banner -->
+    <!-- 1. One-line answer first — quotable by AI assistants and featured snippets -->
+    <section aria-labelledby="one-line-answer" class="mt-4">
+      <h2 id="one-line-answer" class="text-[19px] font-semibold text-fg">{copy.oneLineAnswerHeading}</h2>
+      <p class="mt-2 text-[16px] text-fg leading-relaxed font-medium">
+        {copy.oneLineAnswer}
+      </p>
+      <p class="mt-2 text-[13px] text-fg-3 font-mono tnum">Last verified {fmtDateLong(releaseStatus.last_checked_at)}</p>
+    </section>
+
+    <!-- Status banner (existing content preserved) -->
     <div class="card mt-8">
       <div class="card-header">Current Official Status</div>
       <div class="p-5 sm:p-6">
@@ -65,6 +69,55 @@ const jsonLd = {
         </div>
       </div>
     </div>
+
+    <!-- 2. Why there is no date -->
+    <section aria-labelledby="why-no-date" class="mt-10">
+      <h2 id="why-no-date" class="text-[22px] font-semibold text-fg mb-4">{copy.whyNoDateHeading}</h2>
+      <p class="text-[15px] text-fg-2 leading-relaxed">{copy.whyNoDate}</p>
+    </section>
+
+    <!-- 3. Where the three active projects stand today (continued in the tracker) -->
+    <section aria-labelledby="active-projects" class="mt-10">
+      <h2 id="active-projects" class="text-[22px] font-semibold text-fg mb-4">{copy.activeProjectsHeading}</h2>
+      <p class="text-[15px] text-fg-2 leading-relaxed">{copy.activeProjects}</p>
+      <div class="card divide-y divide-border-soft mt-4">
+        {activeProjects.map((p) => (
+          <div class="px-4 sm:px-5 py-3.5 flex flex-wrap items-start justify-between gap-3">
+            <p class="text-[14px]">
+              <a href={`/projects/${p.slug}/`} class="text-fg font-medium hover:text-accent no-underline hover:no-underline">{p.name}</a>
+              <span class="text-fg-2"> · Stage {p.current_stage} · Evidence {p.evidence_level}</span>
+            </p>
+            <span class="text-xs text-fg-3 shrink-0 text-right font-mono tnum">
+              Updated {fmtDateLong(p.updated_at)} · {benchmarksForProject(p.id).length} GPU test records
+            </span>
+          </div>
+        ))}
+      </div>
+      <a href="/#activity" class="btn-secondary text-xs mt-4 inline-block no-underline">{copy.activeProjectsCta}</a>
+    </section>
+
+    <!-- 4. How this page will change once a date is announced -->
+    <section aria-labelledby="after-announcement" class="mt-10">
+      <h2 id="after-announcement" class="text-[22px] font-semibold text-fg mb-4">{copy.afterAnnouncementHeading}</h2>
+      <p class="text-[15px] text-fg-2 leading-relaxed">{copy.afterAnnouncement}</p>
+    </section>
+
+    <!-- 5. Next verification time and how updates work -->
+    <section aria-labelledby="next-check" class="mt-10">
+      <h2 id="next-check" class="text-[22px] font-semibold text-fg mb-4">{copy.nextCheckHeading}</h2>
+      <p class="text-[15px] text-fg-2 leading-relaxed">{copy.nextCheck}</p>
+      <p class="text-xs text-fg-3 mt-3">
+        This page is re-verified against official channels on every data update. Last checked
+        <span class="font-mono tnum"> {fmtDateLong(releaseStatus.last_checked_at)}</span>.
+      </p>
+    </section>
+
+    <!-- 6. How to recognize fake dates and fake download pages -->
+    <section aria-labelledby="fake-dates" class="mt-10">
+      <h2 id="fake-dates" class="text-[22px] font-semibold text-fg mb-4">{copy.fakeDatesHeading}</h2>
+      <p class="text-[15px] text-fg-2 leading-relaxed">{copy.fakeDates}</p>
+      <a href="/safety/fake-downloads/" class="btn-secondary text-xs mt-4 inline-block no-underline">{copy.fakeDatesCta}</a>
+    </section>
 
     <section class="mt-10">
       <h2 class="text-[22px] font-semibold text-fg mb-4">What Rockstar Has Officially Announced</h2>
@@ -130,10 +183,6 @@ const jsonLd = {
           );
         })}
       </div>
-      <p class="text-xs text-fg-3 mt-3">
-        This page is re-verified against official channels on every data update. Last checked
-        <span class="font-mono tnum"> {fmtDateLong(releaseStatus.last_checked_at)}</span>.
-      </p>
     </section>
   </div>
 </Base>
