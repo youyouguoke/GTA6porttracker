@@ -30,35 +30,51 @@ const jsonLd = {
       GTA 6 on a PC" today — everything else is either a community research project or a scam.
     </p>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-      <div class="card p-5">
-        <p class="label-caps mb-2">PlayStation 5</p>
-        <p class="text-[15px] font-semibold text-fg">PS Remote Play</p>
-        <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
-          <li>Official app for Windows and Mac</li>
-          <li>Streams from your own PS5 over your network or the internet</li>
-          <li>Requires a PS5 with GTA VI installed and a DualSense controller</li>
-          <li>Quality depends heavily on upload bandwidth</li>
-        </ul>
-      </div>
-      <div class="card p-5">
-        <p class="label-caps mb-2">Xbox Series X|S</p>
-        <p class="text-[15px] font-semibold text-fg">Xbox Remote Play</p>
-        <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
-          <li>Works through the Xbox app on Windows or a browser</li>
-          <li>Streams from your own console</li>
-          <li>Requires an Xbox Series X|S with GTA VI installed</li>
-          <li>Same network-quality caveat as PS Remote Play</li>
-        </ul>
-      </div>
-    </div>
-
+    {/* 1. What remote play can and cannot do today */}
     <section class="mt-8">
-      <h2 class="text-[22px] font-semibold text-fg mb-3">What About Cloud Gaming?</h2>
-      <div class="card p-5">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">1. What remote play GTA 6 can and cannot do today</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed mb-4">
+        Remote play does not run GTA VI on your PC. It streams the picture and input between your own
+        console and another screen, so the game itself always runs on the PS5 or Xbox Series X|S you
+        already own. That means a gta 6 remote play pc setup gives you the full game — story, audio,
+        saves and online — on a laptop or desktop, but only while your console is on, signed in and
+        reachable over the network.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="card p-5">
+          <p class="label-caps mb-2">PlayStation 5</p>
+          <p class="text-[15px] font-semibold text-fg">PS Remote Play</p>
+          <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>Official app for Windows and Mac</li>
+            <li>Streams from your own PS5 over your network or the internet</li>
+            <li>Requires a PS5 with GTA VI installed and a DualSense controller</li>
+            <li>Quality depends heavily on upload bandwidth</li>
+          </ul>
+        </div>
+        <div class="card p-5">
+          <p class="label-caps mb-2">Xbox Series X|S</p>
+          <p class="text-[15px] font-semibold text-fg">Xbox Remote Play</p>
+          <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>Works through the Xbox app on Windows or a browser</li>
+            <li>Streams from your own console</li>
+            <li>Requires an Xbox Series X|S with GTA VI installed</li>
+            <li>Same network-quality caveat as PS Remote Play</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card p-5 mt-4">
         <p class="text-[14px] text-fg-2 leading-relaxed">
-          <span class="font-semibold text-fg">Unknown.</span> Whether GTA VI will join Xbox Cloud Gaming or
-          any other cloud service has not been announced. We do not list cloud options we cannot verify.
+          <span class="font-semibold text-fg">What you cannot do:</span> you cannot get PC graphics
+          settings, PC frame rates, mods, or play without owning the console and the game. Remote play
+          is a display-and-input tunnel, not a PC version — and there is still no official GTA VI PC
+          release.
+        </p>
+      </div>
+      <div class="card p-5 mt-4">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          <span class="font-semibold text-fg">Cloud gaming: unknown.</span> Whether GTA VI will join
+          Xbox Cloud Gaming or any other cloud service has not been announced. We do not list cloud
+          options we cannot verify.
         </p>
       </div>
     </section>
@@ -70,6 +86,128 @@ const jsonLd = {
         <li><span class="text-fg font-medium">Community port projects:</span> research efforts that currently produce seconds of slideshow-speed footage, not playable games. We <a href="/projects/" class="text-info hover:text-accent">track them</a> for transparency, not as a way to play.</li>
         <li><span class="text-fg font-medium">Console emulators:</span> no stable PS5 or Xbox Series emulator exists; anything claiming otherwise is fraudulent.</li>
       </ul>
+    </section>
+
+    {/* 2. Requirements */}
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">2. The devices, accounts and network you need</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li><span class="text-fg font-medium">A console that owns the game:</span> a PS5 or Xbox Series X|S with GTA VI installed and updated. The console must stay powered on (or in rest mode for PS5) while you stream.</li>
+        <li><span class="text-fg font-medium">A client device:</span> a Windows or Mac PC with the PS Remote Play app, or the Xbox app / a supported browser for Xbox. Phones and tablets work too, but a wired controller is strongly recommended for GTA VI.</li>
+        <li><span class="text-fg font-medium">A controller:</span> a DualSense for PS5, or an Xbox controller for Xbox remote play. Touch controls are not practical for a game like this.</li>
+        <li><span class="text-fg font-medium">Accounts:</span> a PlayStation Network account signed in on both the PS5 and the remote play app, or an Xbox profile signed in on the console and in the Xbox app. Your saved games stay on the console account.</li>
+        <li><span class="text-fg font-medium">Network:</span> for streaming at home, a 5 GHz Wi-Fi or wired connection on both ends. For streaming away from home, the console side needs a stable upload of at least 10–15 Mbps; slower links mean visible compression and input lag.</li>
+      </ul>
+    </section>
+
+    {/* 3. Step-by-step setup */}
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">3. Setting up remote play step by step</h2>
+      <div class="card p-5">
+        <p class="text-[14px] font-semibold text-fg">PS5 → PC</p>
+        <ol class="text-[14px] text-fg-2 mt-2 space-y-2 leading-relaxed list-decimal pl-5">
+          <li>On the PS5, open Settings → System → Remote Play and enable Remote Play.</li>
+          <li>Install the PS Remote Play app on your Windows or Mac PC and sign in with the same PSN account as the console.</li>
+          <li>Connect your DualSense controller to the PC with a USB cable, or pair it over Bluetooth.</li>
+          <li>Pair the app with the console (on the same network it finds the PS5 automatically; away from home you sign in with your account and a code displayed on the console screen).</li>
+          <li>In the app settings, choose the resolution and frame rate, then launch GTA VI from the console's home screen as normal.</li>
+        </ol>
+      </div>
+      <div class="card p-5 mt-4">
+        <p class="text-[14px] font-semibold text-fg">Xbox Series X|S → PC</p>
+        <ol class="text-[14px] text-fg-2 mt-2 space-y-2 leading-relaxed list-decimal pl-5">
+          <li>On the console, open Settings → Devices & connections → Remote features and enable remote features.</li>
+          <li>Sign in to the Xbox app on Windows (or xbox.com/play in a browser) with the same Microsoft account as the console.</li>
+          <li>Connect an Xbox controller to the PC via USB or Bluetooth.</li>
+          <li>Select your console in the app and choose Remote play on this device.</li>
+          <li>Once the stream starts, launch GTA VI from the console dashboard.</li>
+        </ol>
+      </div>
+    </section>
+
+    {/* 4. Quality and latency */}
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">4. Picture quality and input latency: how we record it</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        Streamed GTA VI is not the same experience as playing on the console directly, and the honest
+        way to describe it is with numbers, not adjectives. When we or the community record a remote play
+        session, the record states four things:
+      </p>
+      <ul class="mt-3 space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li><span class="text-fg font-medium">Stream settings:</span> the resolution and frame-rate cap chosen in the app (for example 1080p at 60 fps).</li>
+        <li><span class="text-fg font-medium">Network path:</span> same-network (wired or Wi-Fi band) versus over-the-internet, plus measured upload and download speeds at the time of the test.</li>
+        <li><span class="text-fg font-medium">Measured latency:</span> end-to-end input-to-photon delay measured with a high-frame-rate camera against a direct console baseline — typical results are noticeably higher than local play and vary session to session.</li>
+        <li><span class="text-fg font-medium">Stability:</span> drops, stutters and disconnects over a 30-minute session, because a stream that looks fine for two minutes can still be unplayable for an hour.</li>
+      </ul>
+      <p class="text-[14px] text-fg-2 leading-relaxed mt-3">
+        We do not publish a single "remote play lag" figure, because it depends entirely on your own
+        network. Test your own setup and compare it against these four points.
+      </p>
+    </section>
+
+    {/* 5. Streaming vs community port */}
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">5. Remote play versus the community port projects</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        These are completely different things and they get confused constantly. Remote play streams a
+        genuine console running the genuine game — it works today, for anyone who owns the console.
+        Community port projects attempt to run the console build of GTA VI natively on PC hardware;
+        they are research efforts that currently reach in-game movement at very low frame rates with
+        heavy visual defects, and no project has produced a sustained playable session. A remote play
+        session is playing GTA VI. A community port demo is watching evidence that one might exist one day.
+      </p>
+    </section>
+
+    {/* 6. When to wait for a port */}
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">6. When you should just wait for a real port</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li><span class="text-fg font-medium">You don't own a PS5 or Xbox Series X|S.</span> Without the console there is nothing to stream, and every "PC download" alternative is a scam.</li>
+        <li><span class="text-fg font-medium">Your network can't carry the stream.</span> If your upload at the console side is below roughly 10 Mbps or unstable, the lag will make GTA VI frustrating rather than fun.</li>
+        <li><span class="text-fg font-medium">You want the PC experience itself:</span> higher frame rates, ultrawide support, mods, PC save files. None of that exists via streaming; only a native PC version will deliver it.</li>
+        <li><span class="text-fg font-medium">You're patient.</span> Rockstar has not announced a PC version, but console-first releases have historically been followed by PC versions. Waiting costs nothing and avoids every risk on this page.</li>
+      </ul>
+    </section>
+
+    {/* 7. FAQ */}
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">7. Frequently asked questions</h2>
+      <div class="space-y-3">
+        <div class="card p-5">
+          <p class="text-[14px] font-semibold text-fg">Is remote play the same as a GTA 6 PC version?</p>
+          <p class="text-[14px] text-fg-2 leading-relaxed mt-1.5">No. The game runs on your console; the PC only displays the stream and sends input. There is still no official PC version.</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-[14px] font-semibold text-fg">Does remote play work away from home?</p>
+          <p class="text-[14px] text-fg-2 leading-relaxed mt-1.5">Yes, both PS Remote Play and Xbox remote play support streaming over the internet, but quality depends on the console's upload speed and both ends' connection stability. Expect a softer picture and more latency than at home.</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-[14px] font-semibold text-fg">Can I use a keyboard and mouse?</p>
+          <p class="text-[14px] text-fg-2 leading-relaxed mt-1.5">Not practically. GTA VI is a controller game on console, and remote play passes controller input through. Use a DualSense or Xbox controller.</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-[14px] font-semibold text-fg">Why does the stream stutter even on good Wi-Fi?</p>
+          <p class="text-[14px] text-fg-2 leading-relaxed mt-1.5">Remote play is sensitive to jitter, not just raw bandwidth. Prefer a wired connection or 5 GHz Wi-Fi, keep both ends on the same network when possible, and avoid other heavy traffic during play.</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-[14px] font-semibold text-fg">Do community ports make remote play pointless?</p>
+          <p class="text-[14px] text-fg-2 leading-relaxed mt-1.5">No — today they are the opposite. Ports are research projects far from playable; remote play is the only way to actually play GTA VI on a PC screen right now.</p>
+        </div>
+      </div>
+    </section>
+
+    {/* 8. Back to port progress */}
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">8. Back to the port progress tracker</h2>
+      <div class="card p-5 border-[#384b60]">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          Remote play covers today; the port projects are the "maybe one day". To see exactly how far
+          each community port has got — stage, evidence grade, dated sources — check the tracker.
+        </p>
+        <div class="mt-3">
+          <a href="/port-progress/" class="btn-primary no-underline hover:no-underline">Open the port progress page →</a>
+        </div>
+      </div>
     </section>
 
     {official && (
