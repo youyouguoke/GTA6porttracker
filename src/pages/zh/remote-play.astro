@@ -33,42 +33,37 @@ const jsonLd = {
       你自己的主机画面串流到 PC、手机或平板。这是目前唯一合法的「在 PC 上玩 GTA 6」方式——
       其他一切都只是社区研究项目或骗局。
     </p>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      如果你正在搜索 remote play gta 6 或 gta 6 remote play pc，这篇文章会按顺序讲清楚：串流现在
+      能玩到什么、玩不到什么，需要什么设备、账号与网络，怎么一步步设置，我们如何记录画质与延迟，
+      串流和社区移植有什么区别，什么情况下你更适合等移植，以及最常见的几个问题。
+    </p>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-      <div class="card p-5">
-        <p class="label-caps mb-2">PlayStation 5</p>
-        <p class="text-[15px] font-semibold text-fg">PS Remote Play</p>
-        <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
-          <li>Windows 和 Mac 官方应用</li>
-          <li>通过你的本地网络或互联网，从你自己的 PS5 串流</li>
-          <li>需要一台已安装 GTA VI 的 PS5 和一个 DualSense 手柄</li>
-          <li>画质高度依赖上传带宽</li>
-        </ul>
-      </div>
-      <div class="card p-5">
-        <p class="label-caps mb-2">Xbox Series X|S</p>
-        <p class="text-[15px] font-semibold text-fg">Xbox Remote Play</p>
-        <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
-          <li>通过 Windows 上的 Xbox 应用或浏览器使用</li>
-          <li>从你自己的主机串流</li>
-          <li>需要一台已安装 GTA VI 的 Xbox Series X|S</li>
-          <li>与 PS Remote Play 相同的网络质量限制</li>
-        </ul>
-      </div>
-    </div>
-
+    <!-- 1. 串流现在能玩到什么、玩不到什么 -->
     <section class="mt-8">
-      <h2 class="text-[22px] font-semibold text-fg mb-3">云游戏呢？</h2>
-      <div class="card p-5">
-        <p class="text-[14px] text-fg-2 leading-relaxed">
-          <span class="font-semibold text-fg">未知。</span> GTA VI 是否会登陆 Xbox Cloud Gaming
-          或任何其他云服务尚未公布。我们不会列出无法核实的云游戏选项。
-        </p>
+      <h2 class="text-[22px] font-semibold text-fg mb-3">串流现在能玩到什么、玩不到什么</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="card p-5">
+          <p class="label-caps mb-2">能玩到什么</p>
+          <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>你自己主机上已安装的完整 GTA VI，存档与进度和主机端完全同步</li>
+            <li>画面和声音由 PS5 或 Xbox Series X|S 实时渲染，串流到 PC、手机或平板的屏幕上</li>
+            <li>用 DualSense 或 Xbox 手柄操作，体验与坐在主机前基本一致</li>
+            <li>在家里可以走本地网络，出门在外也可以通过互联网连回自己的主机</li>
+          </ul>
+        </div>
+        <div class="card p-5">
+          <p class="label-caps mb-2">玩不到什么</p>
+          <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>这不是 PC 版本：游戏仍然运行在你的主机上，PC 只是「显示器 + 手柄」</li>
+            <li>没有 PC 版的画面选项：分辨率、帧率上限、画质档位全部由主机端决定</li>
+            <li>不支持键鼠原生操作、超宽屏、模组或任何 PC 端专属功能</li>
+            <li>不能脱离主机：主机必须保持开机并联网，关机后串流无从谈起</li>
+          </ul>
+        </div>
       </div>
-    </section>
 
-    <section class="mt-8">
-      <h2 class="text-[22px] font-semibold text-fg mb-3">什么行不通</h2>
+      <h3 class="text-[18px] font-semibold text-fg mt-6 mb-3">什么行不通</h3>
       <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
         <li><span class="text-fg font-medium">「GTA 6 PC 版下载」：</span>全部是假的——请参阅我们的<a href={localizedPath("/safety/fake-downloads/", "zh")} class="text-info hover:text-accent">诈骗警示</a>。</li>
         <li><span class="text-fg font-medium">社区移植项目：</span>目前只能产出几秒钟幻灯片速度画面的研究性项目，并非可玩的游戏。我们<a href={localizedPath("/projects/", "zh")} class="text-info hover:text-accent">持续追踪</a>这些项目是为了透明，而不是作为游玩方式。</li>
@@ -76,10 +71,198 @@ const jsonLd = {
       </ul>
     </section>
 
+    <!-- 2. 需要的设备、账号与网络 -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">需要的设备、账号与网络</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="card p-5">
+          <p class="label-caps mb-2">PlayStation 5</p>
+          <p class="text-[15px] font-semibold text-fg">PS Remote Play</p>
+          <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>Windows 和 Mac 官方应用</li>
+            <li>通过你的本地网络或互联网，从你自己的 PS5 串流</li>
+            <li>需要一台已安装 GTA VI 的 PS5 和一个 DualSense 手柄</li>
+            <li>画质高度依赖上传带宽</li>
+          </ul>
+        </div>
+        <div class="card p-5">
+          <p class="label-caps mb-2">Xbox Series X|S</p>
+          <p class="text-[15px] font-semibold text-fg">Xbox Remote Play</p>
+          <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>通过 Windows 上的 Xbox 应用或浏览器使用</li>
+            <li>从你自己的主机串流</li>
+            <li>需要一台已安装 GTA VI 的 Xbox Series X|S</li>
+            <li>与 PS Remote Play 相同的网络质量限制</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card p-5 mt-4">
+        <p class="label-caps mb-2">账号与网络</p>
+        <ul class="text-[13px] text-fg-2 space-y-1.5 list-disc list-inside leading-relaxed">
+          <li>PS5：需要 PlayStation Network 账号，PC 端应用用同一个账号登录即可找到你的主机</li>
+          <li>Xbox：需要 Xbox Network 账号，并确保主机上的远程功能已启用</li>
+          <li>主机端建议使用有线网络；走 Wi-Fi 时优先 5GHz 频段</li>
+          <li>互联网串流时，主机所在网络的上行带宽是主要瓶颈；本地串流对带宽要求低得多，但对路由器稳定性更敏感</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. 一步步设置 -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">一步步设置</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="card p-5">
+          <p class="label-caps mb-2">PS5</p>
+          <ol class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-decimal list-inside leading-relaxed">
+            <li>在 PC 上安装官方 PS Remote Play 应用（Windows 或 Mac）</li>
+            <li>在 PS5 上打开「设置 → 系统 → 远程游玩」，启用远程游玩</li>
+            <li>在「设置 → 主机 → HDMI」中启用待机模式下通过网络保持开机，方便远程唤醒</li>
+            <li>用 USB 线或蓝牙连接 DualSense 手柄到 PC</li>
+            <li>打开应用，登录同一个 PSN 账号，选择你的 PS5 并等待连接</li>
+            <li>连接成功后，在主机主界面启动 GTA VI 即可开始游玩</li>
+          </ol>
+        </div>
+        <div class="card p-5">
+          <p class="label-caps mb-2">Xbox Series X|S</p>
+          <ol class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-decimal list-inside leading-relaxed">
+            <li>在 Windows 上打开 Xbox 应用，或在浏览器中访问 Xbox 远程游玩页面</li>
+            <li>在主机上打开「设置 → 设备与连接 → 远程功能」，启用远程功能并完成网络检测</li>
+            <li>确认主机电源模式允许通过网络唤醒</li>
+            <li>用 USB 线或蓝牙连接 Xbox 手柄到 PC</li>
+            <li>登录同一个 Xbox 账号，在设备列表中选择你的主机</li>
+            <li>选择「远程玩到这台设备」，连接后在主机主界面启动 GTA VI</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 画质与延迟：记录口径 -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">画质与延迟：记录口径</h2>
+      <div class="card p-5">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          本站不自己发布串流测试数字，只记录公开、可追溯的报告。每条记录都会注明：串流分辨率与码率设置、
+          输入延迟的测量方式、测试时的网络条件（本地还是互联网、上下行带宽）、测试日期和来源链接。
+          主机端的渲染帧率与串流链路引入的额外延迟分开记录，绝不把两者混为一个「体验分数」。
+        </p>
+        <p class="text-[14px] text-fg-2 leading-relaxed mt-3">
+          我们也不会给出「预计画质」或「预计延迟」这类无法核实的数字。由于目前不存在 PC 版本，
+          串流表现没有原生 PC 端可作对照——所有数据都按「主机 + 串流链路」这一组合如实记录。
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. 串流和社区移植的区别 -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">串流和社区移植的区别</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="card p-5">
+          <p class="text-[15px] font-semibold text-fg">远程游玩（串流）</p>
+          <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>游戏运行在你的主机上，PC 只接收画面、回传手柄输入</li>
+            <li>索尼和微软的官方功能，合法、现在就能用</li>
+            <li>体验上限由主机性能和网络质量共同决定</li>
+          </ul>
+        </div>
+        <div class="card p-5">
+          <p class="text-[15px] font-semibold text-fg">社区移植</p>
+          <ul class="text-[13px] text-fg-2 mt-3 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>目标是让游戏代码直接在 PC 硬件上原生运行，不需要主机</li>
+            <li>由社区研究人员推进，与 Rockstar 无关，目前仍处于早期研究阶段</li>
+            <li>现在还不能玩：现有项目只能输出几秒钟幻灯片速度的画面</li>
+          </ul>
+        </div>
+      </div>
+      <p class="mt-4 text-[14px] text-fg-2 leading-relaxed">
+        一句话概括：串流解决的是「今天就玩上」，移植追踪的是「将来某天在 PC 上原生运行」。
+        两者互不替代，也不会互相影响——移植项目的进展不会改善串流体验，串流的存在也不代表 PC 版本已经到来。
+      </p>
+    </section>
+
+    <!-- 6. 什么情况该等移植 -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">什么情况该等移植</h2>
+      <div class="card p-5">
+        <p class="text-[14px] text-fg-2 leading-relaxed mb-3">
+          如果你有主机、网络条件也不错，串流就是今天唯一可行的游玩方式，不必等任何东西。
+          但在以下情况，串流帮不了你，你能做的只有关注移植（或官方 PC 版）的进展：
+        </p>
+        <ul class="text-[14px] text-fg-2 leading-relaxed space-y-2.5 list-disc list-inside">
+          <li>你没有 PS5 或 Xbox Series X|S——串流必须从你自己的主机发起，没有主机就没有画面</li>
+          <li>你的网络无法稳定串流：上行带宽不足，或互联网链路延迟、抖动过高</li>
+          <li>你需要键鼠、模组、超宽屏或更高的帧率上限——这些只有原生 PC 版本才可能提供</li>
+          <li>你不想依赖主机常开机，只想在 PC 上独立运行游戏</li>
+        </ul>
+        <p class="text-[14px] text-fg-2 leading-relaxed mt-3">
+          需要提醒的是：社区移植目前远未达到可玩状态，官方 PC 版也尚未公布。
+          「等移植」在当下意味着持续关注，而不是等待一个确定的发售日。
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. 常见问题 -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">常见问题</h2>
+      <div class="space-y-4">
+        <div class="card p-5">
+          <h3 class="text-[15px] font-semibold text-fg mb-2">云游戏呢？</h3>
+          <p class="text-[14px] text-fg-2 leading-relaxed">
+            <span class="font-semibold text-fg">未知。</span> GTA VI 是否会登陆 Xbox Cloud Gaming
+            或任何其他云服务尚未公布。我们不会列出无法核实的云游戏选项。
+          </p>
+        </div>
+        <div class="card p-5">
+          <h3 class="text-[15px] font-semibold text-fg mb-2">串流算「在 PC 上玩 GTA 6」吗？</h3>
+          <p class="text-[14px] text-fg-2 leading-relaxed">
+            严格来说不算。游戏运行在你的主机上，PC 只是显示和输入终端。但如果你搜索 gta 6 remote play pc
+            想要的是「用 PC 的屏幕和手柄玩 GTA 6」，那么串流正是目前唯一合法可行的答案。
+          </p>
+        </div>
+        <div class="card p-5">
+          <h3 class="text-[15px] font-semibold text-fg mb-2">用官方远程游玩会被封号吗？</h3>
+          <p class="text-[14px] text-fg-2 leading-relaxed">
+            不会。PS Remote Play 和 Xbox Remote Play 都是平台方提供的官方功能，正常使用不违反任何服务条款。
+          </p>
+        </div>
+        <div class="card p-5">
+          <h3 class="text-[15px] font-semibold text-fg mb-2">手机或平板能玩吗？</h3>
+          <p class="text-[14px] text-fg-2 leading-relaxed">
+            可以。PS Remote Play 提供 iOS 和 Android 应用；Xbox 远程游玩可以通过移动端浏览器使用。
+            但 GTA VI 这类游戏在移动设备上的体验受屏幕尺寸和网络影响很大，建议搭配手柄使用。
+          </p>
+        </div>
+        <div class="card p-5">
+          <h3 class="text-[15px] font-semibold text-fg mb-2">串流画面卡顿，先检查什么？</h3>
+          <p class="text-[14px] text-fg-2 leading-relaxed">
+            按顺序检查：主机是否使用有线网络、PC 与路由器之间是否走 5GHz 或有线、互联网串流时主机网络的上行带宽是否足够、
+            应用内的串流画质设置是否超出当前网络能力。逐项排除比盲目升级设备更有效。
+          </p>
+        </div>
+      </div>
+    </section>
+
     {official && (
       <p class="text-xs text-fg-3 mt-8">
         官方平台列表：<a href={official.url} target="_blank" rel="nofollow noopener" class="text-info hover:text-accent">{official.name} ↗</a>
       </p>
     )}
+
+    <!-- 8. 回到移植进度表 -->
+    <section class="mt-8">
+      <div class="card p-5">
+        <p class="label-caps mb-2">下一步</p>
+        <h2 class="text-[22px] font-semibold text-fg">回到移植进度表</h2>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          远程游玩解决的是「今天怎么玩」；社区移植追踪的是「PC 原生版本走到了哪一步」。
+          想看每个移植项目当前所处的阶段、附带来源的证据和验证日期，请前往移植进展页。
+        </p>
+        <a
+          href={localizedPath("/port-progress/", "zh")}
+          class="inline-block mt-4 text-[15px] font-semibold text-info hover:text-accent no-underline hover:no-underline"
+        >
+          查看 GTA VI PC 移植进展 →
+        </a>
+      </div>
+    </section>
   </div>
 </Base>
