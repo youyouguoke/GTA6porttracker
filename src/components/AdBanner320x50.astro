@@ -1,0 +1,18 @@
+---
+// Adsterra 320x50 Banner (mobile-visible). Same pattern as the 728x90 banner
+// in Base.astro: a scoped atOptions object followed by the invoke script.
+const KEY = "e4672b99ea393636b0447db5f783abb0";
+---
+
+<div class="ad-banner-320x50" style="max-width:100%; overflow-x:hidden; display:block;">
+  <script is:inline define:vars={{ KEY }}>
+    atOptions = {
+      key: KEY,
+      format: "iframe",
+      height: 50,
+      width: 320,
+      params: {},
+    };
+  </script>
+  <script is:inline async src={`https://bauval.org/22/${KEY}/invoke.js`}></script>
+</div>

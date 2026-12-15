@@ -1,0 +1,16 @@
+---
+// Adsterra Smartlink as a plain, clearly labelled hyperlink.
+const {
+  href = "https://araplhn.org/4/99034cde3df8ebbc330cd697ea769c01",
+  label = "Sponsored",
+} = Astro.props;
+---
+
+<a
+  class="smart-link btn-secondary"
+  href={href}
+  rel="nofollow sponsored"
+  target="_blank"
+>
+  {label}
+</a>
