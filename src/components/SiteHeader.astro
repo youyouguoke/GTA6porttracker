@@ -1,0 +1,105 @@
+---
+// Top navigation bar: site name, section links, language switcher.
+// Links use localizedPath() so a locale never links at a 404.
+import {
+  type Locale,
+  LOCALE_NAMES,
+  availableLocales,
+  localizedPath,
+  switcherHref,
+} from "../i18n/routes";
+
+interface Props {
+  locale?: Locale;
+  /** EN path of the current page, trailing-slash form (e.g. "/projects/cgbj/"). */
+  enPath?: string;
+}
+
+const { locale = "en", enPath = "/" } = Astro.props;
+
+const NAV_LABELS: Record<Locale, { projects: string; gpu: string; updates: string; timeline: string; faq: string; release: string; menu: string; lang: string }> = {
+  en: { projects: "Projects", gpu: "GPU", updates: "Updates", timeline: "Timeline", faq: "FAQ", release: "Release Date", menu: "Menu", lang: "Language" },
+  es: { projects: "Proyectos", gpu: "GPU", updates: "Novedades", timeline: "Cronología", faq: "FAQ", release: "Fecha de salida", menu: "Menú", lang: "Idioma" },
+  ru: { projects: "Проекты", gpu: "GPU", updates: "Обновления", timeline: "Хронология", faq: "FAQ", release: "Дата выхода", menu: "Меню", lang: "Язык" },
+  zh: { projects: "项目", gpu: "GPU", updates: "更新", timeline: "时间线", faq: "FAQ", release: "发布日", menu: "菜单", lang: "语言" },
+  de: { projects: "Projekte", gpu: "GPU", updates: "Updates", timeline: "Zeitleiste", faq: "FAQ", release: "Release-Termin", menu: "Menü", lang: "Sprache" },
+  fr: { projects: "Projets", gpu: "GPU", updates: "Mises à jour", timeline: "Chronologie", faq: "FAQ", release: "Date de sortie", menu: "Menu", lang: "Langue" },
+};
+
+const t = NAV_LABELS[locale] ?? NAV_LABELS.en;
+
+const items = [
+  { en: "/projects/", label: t.projects },
+  { en: "/gpu/", label: t.gpu },
+  { en: "/updates/", label: t.updates },
+  { en: "/port-progress/", label: t.timeline },
+  { en: "/faq/", label: t.faq },
+  { en: "/pc-release-date/", label: t.release },
+].map((item) => ({ ...item, href: localizedPath(item.en, locale), isCurrent: enPath === item.en }));
+
+const homeHref = localizedPath("/", locale);
+const langs = availableLocales();
+---
+
+<header class="site-header">
+  <nav class="site-header-inner" aria-label="Main">
+    <a class="site-brand" href={homeHref}>GTA VI Port Tracker</a>
+
+    <ul class="site-nav-links">
+      {items.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={item.isCurrent ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <details class="site-lang">
+      <summary aria-label={t.lang}>{LOCALE_NAMES[locale]}</summary>
+      <ul>
+        {langs.map((l) => (
+          <li>
+            <a
+              href={switcherHref(enPath, l)}
+              hreflang={l}
+              lang={l}
+              aria-current={l === locale ? "true" : undefined}
+            >
+              {LOCALE_NAMES[l]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+
+    <details class="site-mobile-menu">
+      <summary aria-label={t.menu} role="button">
+        <span class="site-burger" aria-hidden="true"></span>
+        <span class="sr-only">{t.menu}</span>
+      </summary>
+      <ul>
+        {items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={item.isCurrent ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+        {langs.map((l) => (
+          <li class="site-mobile-lang">
+            <a href={switcherHref(enPath, l)} hreflang={l} lang={l}>
+              {LOCALE_NAMES[l]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  </nav>
+</header>
