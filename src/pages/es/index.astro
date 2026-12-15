@@ -4,6 +4,8 @@ import Chips from "../../components/Chips.astro";
 import Donut from "../../components/Donut.astro";
 import AreaChart from "../../components/AreaChart.astro";
 import RangeBars from "../../components/RangeBars.astro";
+import SmartLink from "../../components/SmartLink.astro";
+import AdBanner320x50 from "../../components/AdBanner320x50.astro";
 import {
   benchmarks,
   trackerStats, projectById, gpuById, fmtDateLong,
@@ -214,6 +216,14 @@ const jsonLd = [
           <p class="label-caps mb-3">Distribución por evidencia</p>
           <Donut segments={evidenceDist} size={130} thickness={16} centerValue={String(stats.tracked)} centerLabel="CLASIFICADOS" />
         </div>
+      </div>
+    </section>
+
+    <!-- Sponsored: Smartlink + 320x50 banner (mobile-visible) -->
+    <section aria-label="Patrocinado">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <SmartLink label="Patrocinado →" />
+        <AdBanner320x50 />
       </div>
     </section>
 
