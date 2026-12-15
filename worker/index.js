@@ -155,10 +155,10 @@ async function handleSettings(request, env) {
   }
 }
 
-// Adsterra ad hosts (Social Bar on bauval.org, Popunder on abscloud.org,
-// 728x90 banner loader on www.highperformanceformat.com) plus the existing
-// analytics hosts (GTM/GA4, Clarity, Cloudflare Insights, Plausible).
-const AD_HOSTS = "https://bauval.org https://abscloud.org https://www.highperformanceformat.com";
+// Adsterra ad hosts (Social Bar and 320x50 banner on bauval.org, Smartlink on
+// araplhn.org, 728x90 banner loader on www.highperformanceformat.com) plus the
+// existing analytics hosts (GTM/GA4, Clarity, Cloudflare Insights, Plausible).
+const AD_HOSTS = "https://bauval.org https://araplhn.org https://www.highperformanceformat.com";
 const ANALYTICS_HOSTS =
   "https://www.googletagmanager.com https://www.clarity.ms https://static.cloudflareinsights.com https://plausible.shipsolo.io";
 const CSP = [
