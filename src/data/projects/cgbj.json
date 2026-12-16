@@ -4,7 +4,7 @@
   "slug": "cgbj",
   "name": "CGBJ",
   "short_description": "Private VIctory/XCL-based build: character movement and NPC interaction reported, but not publicly reproducible.",
-  "description": "CGBJ is a private build combining work from VIctory and XCL. On November 24 the original tracker reported from a private test session: a character could move, interact with NPCs and access the in-game menu. The owner rates story progress at 80%, rendering 0.85 and stability 0.85, and reports an average of 20 FPS on an NVIDIA card with 10 GB RAM and 16 GB VRAM. A public clip shows an unlit scene from a separate run. Because the code is private, nobody outside the group can test or reproduce it — the movement run had a black screen, and the public clip does not identify its build. Gameplay does not sustain 30 FPS.",
+  "description": "CGBJ is a private build combining work from VIctory and XCL. On November 24 the original tracker reported from a private test session: a character could move, interact with NPCs and access the in-game menu. The owner rates story progress at 80%, rendering 0.85 and stability 0.85, and reports an average of 20 FPS on an NVIDIA card with 10 GB RAM and 16 GB VRAM. A public clip shows an unlit scene from a separate run. Because the code is private, nobody outside the group can test or reproduce it — the movement run had a black screen, and the public clip does not identify its build. Gameplay is far from smooth.",
   "status": "active",
   "current_stage": "S4",
   "evidence_level": "E2",
@@ -50,7 +50,7 @@
     "original_evidence": "Private demonstration reviewed by the original tracker; public clip does not name the project",
     "reviewer": "Editorial team (editor)",
     "verified_date": "2026-11-26",
-    "verified_milestone": "S4 — In-Game Movement (character movement + NPC interaction, ~4 FPS)",
+    "verified_milestone": "S4 — In-Game Movement (character movement + NPC interaction, ~20 FPS)",
     "reproduction": "Not reproducible — the build is private and was not released.",
     "note": "Graded E2 despite the tracker's private viewing because no public artifact allows independent checking. Two separate runs are documented and must not be conflated: (1) a private test where the tracker observed character movement and NPC interaction; (2) a public clip showing visual output from a different run with unlit rendering. The public video does NOT prove the movement claims. Reproduction is not independently available for either run."
   },
