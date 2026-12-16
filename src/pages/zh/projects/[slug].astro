@@ -10,6 +10,7 @@ import {
 import { localizedProjects, localizedProject, localizedUpdates } from "../../../lib/i18n";
 import { getUi } from "../../../i18n";
 import { localizedPath } from "../../../i18n/routes";
+import victory7900xtxSections from "../../../i18n/zh/projects/victory-7900xtx.json";
 
 export function getStaticPaths() {
   return localizedProjects("zh").map((p) => ({ params: { slug: p.slug } }));
@@ -40,6 +41,12 @@ const capabilities = [
 ];
 
 const related = localizedProjects("zh").filter((p) => p.id !== project.id && p.current_stage === project.current_stage).slice(0, 3);
+
+// Extra long-form sections exist only for the victory-7900xtx zh overlay;
+// other project pages are unaffected.
+const extraSections = slug === "victory-7900xtx"
+  ? ((victory7900xtxSections as { sections?: { heading: string; html: string }[] }).sections ?? [])
+  : [];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -225,6 +232,13 @@ const jsonLd = {
           <h2 class="text-[22px] font-semibold text-fg mb-3">关于此项目</h2>
           <p class="text-[15px] text-fg-2 leading-relaxed">{project.description}</p>
         </section>
+
+        {extraSections.length > 0 && extraSections.map((sec) => (
+          <section class="mt-8">
+            <h2 class="text-[22px] font-semibold text-fg mb-3">{sec.heading}</h2>
+            <div class="text-[15px] text-fg-2 leading-relaxed space-y-3" set:html={sec.html} />
+          </section>
+        ))}
 
         {project.takedown && (
           <section class="mt-8">
