@@ -4,5 +4,71 @@
   "seo": {
     "title": "VitoriaBR (vitoriabr github) — GTA VI VIctory Fork at ~4 FPS",
     "description": "VitoriaBR by uiliannn: the vitoriabr github fork of VIctory reported in-world at ~4 FPS. Stage S4, evidence E3, sources and timeline."
-  }
+  },
+  "content": [
+    {
+      "heading": "VitoriaBR Latest Progress",
+      "paragraphs": [
+        "VitoriaBR is uiliannn's Portuguese-language fork of the VIctory compatibility effort for GTA VI on PC. On this site it currently sits at stage S4 (In-Game Movement) with evidence grade E3 (Community-Reported), last verified on 2026-11-26.",
+        "The latest dated record we hold comes from the PortWatch VI community tracker on 2026-11-25: the fork reportedly reaches the menus, the game world and basic playable movement at roughly 4 FPS, with early story progress. On 2026-11-26 our editors collected this record and mapped it to S4/E3. No later data change has been recorded.",
+        "Public documentation is limited and nothing has been independently reproduced, so treat every capability here as a community report until the evidence improves. Any future stage movement will be logged on this page and in the site-wide updates feed."
+      ]
+    },
+    {
+      "heading": "GitHub Repository and Release History",
+      "paragraphs": [
+        "The upstream vitoriabr github repository is github.com/uiliannn/VItoriaBr. It is one of the few Portuguese-language projects in the GTA VI PC port scene, and it is the only place the maintainer publishes code and notes. This site does not host, mirror or link to builds, downloads or leaks — we link only to the source pages so you can check the claims yourself.",
+        "GitHub stars for the repository stand at 203, as recorded by the original tracker on 2026-11-26 — this is a snapshot, not a live count.",
+        "No tagged release, versioned build or dated release history is recorded in our data. We do not invent release dates or download links; when a versioned release appears in the repository or the tracker record, it will be added here with its source."
+      ],
+      "links": [
+        { "href": "https://github.com/uiliannn/VItoriaBr", "label": "uiliannn/VItoriaBr — the vitoriabr github repository", "external": true },
+        { "href": "https://portwatch-vi.xyz/", "label": "PortWatch VI — original community tracker", "external": true }
+      ]
+    },
+    {
+      "heading": "Verified Runtime Performance",
+      "paragraphs": [
+        "The only dated performance record we hold is the tracker's 2026-11-25 entry: in-world movement at about 4 FPS, graded E3 (community-reported). That figure is a community report, not a measurement — no independent party has reproduced it, and it does not come from a structured benchmark run.",
+        "The reporter published no GPU model, CPU, RAM, resolution, graphics settings or session duration, so those details are unknown to us. We hold no structured benchmark row for this project and will not fill the gaps with guesses; when a tester publishes hardware details we will add one.",
+        "In plain terms: the reported ~4 FPS is enough for basic in-world movement (stage S4), but it is far below playable frame rates and does not approach the sustained-session bar for stage S5."
+      ]
+    },
+    {
+      "heading": "Differences from Other Victory Branches",
+      "paragraphs": [
+        "VitoriaBR differs from the other VIctory forks tracked on this site mainly in audience and evidence base. VIctory itself (by Marvis) is the upstream Rust compatibility layer, graded E2 with developer-reported results such as menus at about 30 FPS on an RX 6700 XT. VIctory-7900XTX (AvatarManz) is speed-tuned for AMD Radeon hardware with README-reported ranges of 11–17 FPS on foot on an RX 7900 XTX, and victory-fork (hyphennn) carries its own rendering and speed fixes, graded E2.",
+        "VitoriaBR is instead a Portuguese-language entry: the original tracker records it reaching menus, the world and basic playable movement at about 4 FPS with early story progress, graded E3 because nothing has been independently reproduced. It has the thinnest public record of these branches — no named test hardware and no release version are documented.",
+        "Reported results are not comparable across forks; the tracker keeps each fork's stage and evidence grade separate, so check the other fork pages before drawing conclusions."
+      ],
+      "links": [
+        { "href": "/projects/victory/", "label": "VIctory (Marvis) — upstream project record" },
+        { "href": "/projects/victory-7900xtx/", "label": "VIctory-7900XTX (AvatarManz) — AMD-tuned fork record" },
+        { "href": "/projects/", "label": "All tracked projects" }
+      ]
+    },
+    {
+      "heading": "How to Track Updates on This Site",
+      "paragraphs": [
+        "To follow VitoriaBR's latest progress, use the site's own port-progress tracker: it lists every project's current stage, evidence grade, GPU records and dated sources in one place, including the latest reading for VitoriaBR. Each reading carries a link to the source it came from, so you can verify it yourself.",
+        "The dated feed on the updates page records every human-reviewed stage change and evidence re-grade across all projects; VitoriaBR's record was last collected and reviewed on 2026-11-26, and any movement from the current S4/E3 reading will appear there first."
+      ],
+      "links": [
+        { "href": "/port-progress/", "label": "Open the port progress tracker — VitoriaBR's latest status, GPU records and sources" },
+        { "href": "/updates/", "label": "Dated GTA VI PC port updates feed" },
+        { "href": "/sources/", "label": "Full source list and how sources are graded" }
+      ]
+    },
+    {
+      "heading": "FAQ",
+      "paragraphs": [
+        "Is there a VitoriaBR download? Not from us — this site only records status and sources and never hosts or links builds, downloads or leaks. Is the 4 FPS figure verified? No: it is community-reported (E3) via the PortWatch VI tracker on 2026-11-25 and has not been independently reproduced.",
+        "Is there a release version? No tagged release or versioned build is recorded in our data as of our 2026-11-26 review. Is it safe to run random GTA VI PC builds? Be careful: ESET has documented malware posing as GTA VI installers and early builds, and this site does not endorse any download.",
+        "Where do the facts on this page come from? From the PortWatch VI community tracker record for VitoriaBR (the stage, ~4 FPS figure and 203-star snapshot) and ESET's scam reporting for the safety answer — nothing here is invented, and anything we could not confirm is stated as unknown."
+      ],
+      "links": [
+        { "href": "/corrections/", "label": "Report an error or submit a test result" }
+      ]
+    }
+  ]
 }
