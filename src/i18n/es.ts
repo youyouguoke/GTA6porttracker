@@ -65,5 +65,6 @@ export const es: UiDict = {
     mainNav: "Principal",
     mobileNav: "Móvil",
     language: "Idioma",
+    portProgressLink: "progreso gta 6 pc",
   },
 };

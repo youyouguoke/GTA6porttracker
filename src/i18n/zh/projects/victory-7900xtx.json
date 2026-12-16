@@ -4,5 +4,27 @@
   "seo": {
     "title": "VIctory-7900XTX（AvatarManz）— RX 7900 XTX 上 11–17 FPS 运行 GTA VI",
     "description": "AvatarManz 的速度调优版 VIctory 分支，运行于 RX 7900 XTX：步行 11–17 FPS，追逐场景 6–10 FPS。测试环境与证据。"
-  }
+  },
+  "sections": [
+    {
+      "heading": "avatarmanz/victory-7900xtx 仓库是什么",
+      "html": "<p><a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">avatarmanz/VIctory-7900XTX</a>（即 avatarmanz/victory-7900xtx）是 AvatarManz 维护的 VIctory 速度调优分支。它在 VIctory 的基础之上整合了 victory-fork、DexNom 和 Belobug 的成果，并加入了自身的加速优化——游戏的绘制调用被分配到八个线程进行转换（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">GitHub 仓库 README</a>）。截至 2026-11-26 核验时，该仓库记录到 1,057 个 GitHub Stars（来源：<a href=\"https://portwatch-vi.xyz/\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI 原始追踪器记录</a>）。</p>"
+    },
+    {
+      "heading": "构建来源与适用显卡",
+      "html": "<p>该构建面向 Windows 平台，技术路线为兼容层（Compatibility layer）+ VIctory fork + AMD Radeon，公开测试数据全部来自 AMD Radeon RX 7900 XTX（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">GitHub 仓库</a>；<a href=\"https://portwatchvi.com/project-history#record-avatarmanz\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI — VIctory-7900XTX 记录</a>）。目前没有其他显卡上的公开测试记录，我们不推测其在其他硬件上的表现。</p>"
+    },
+    {
+      "heading": "安装与运行要点",
+      "html": "<p>具体的构建与运行步骤以仓库 README 为准，本页不做转述以免与上游脱节（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">avatarmanz/VIctory-7900XTX README</a>）。请仅从上述官方仓库获取信息；本站不托管、不链接任何游戏文件，也不提供任何付费下载或升级服务。任何声称提供 \"GTA VI PC 版下载\" 的来源都是假的（来源：<a href=\"https://portwatch-vi.xyz/\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI</a>）。</p>"
+    },
+    {
+      "heading": "当前进度与帧数（带来源）",
+      "html": "<p>阶段判定：S4 — 游戏内移动，证据等级 E3（社区报告），项目状态为活跃；最近核验日期 2026-11-26（来源：<a href=\"https://portwatchvi.com/project-history#record-avatarmanz\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI — VIctory-7900XTX 记录</a>）。</p><p>帧数：在 AMD Radeon RX 7900 XTX 上，户外步行约 11–17 FPS，繁忙街道追逐场景降至 6–10 FPS 并偶有长帧——均为 README 报告数字（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">仓库 README</a>）。一段标题为“Actually playable”的公开 Reddit 片段记录了该构建的运行（来源：<a href=\"https://www.reddit.com/r/FitGirlRepack/comments/1y5k8xu/actually_playable/\" target=\"_blank\" rel=\"nofollow noopener\">r/FitGirlRepack 视频帖</a>）。注意：视频公开可见，但尚无第三方在独立硬件上复现，因此证据等级为 E3 而非 E1（来源：<a href=\"https://portwatch-vi.xyz/\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI 原始追踪器</a>）。</p><p>已知遗留问题：户外树木、植被和远处建筑闪烁，室内画面偏暗（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">仓库 README</a>）。</p>"
+    },
+    {
+      "heading": "在追踪器里看它的最新状态",
+      "html": "<p>本页数字会随核验更新而过时。想看 avatarmanz/victory-7900xtx（VIctory-7900XTX）在站内追踪器中的最新进度与帧数记录，请前往 <a href=\"/zh/port-progress\">GTA VI PC 移植进度追踪器</a>，那里按阶段与证据等级实时汇总所有公开构建的状态。</p>"
+    }
+  ]
 }
