@@ -155,6 +155,34 @@ async function handleSettings(request, env) {
   }
 }
 
+// The analytics tags (GA4, GTM, Clarity, Cloudflare, Plausible) read from D1
+// (migrations/0006_analytics_tags.sql) for the page script to fetch.
+async function handleSiteConfig(request, env) {
+  if (request.method !== "GET") {
+    return json({ error: "method_not_allowed" }, 405);
+  }
+  if (!env.DB) {
+    return json({ error: "not_configured" }, 503);
+  }
+  try {
+    const row = await env.DB.prepare(
+      "SELECT value FROM site_settings WHERE key = ?"
+    )
+      .bind("analyticsTags")
+      .first();
+    if (!row || !row.value) {
+      return json({ error: "not_stored" }, 503);
+    }
+    const analyticsTags = JSON.parse(row.value);
+    if (!analyticsTags || typeof analyticsTags !== "object" || Array.isArray(analyticsTags)) {
+      return json({ error: "not_stored" }, 503);
+    }
+    return json({ analyticsTags }, 200);
+  } catch {
+    return json({ error: "settings_failed" }, 500);
+  }
+}
+
 // Adsterra ad hosts (Social Bar and 320x50 banner on bauval.org, Smartlink on
 // araplhn.org, 728x90 banner loader on www.highperformanceformat.com) plus the
 // existing analytics hosts (GTM/GA4, Clarity, Cloudflare Insights, Plausible).
@@ -164,7 +192,7 @@ const ANALYTICS_HOSTS =
 const CSP = [
   "default-src * data: blob: 'unsafe-inline' 'unsafe-eval'",
   `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${AD_HOSTS} ${ANALYTICS_HOSTS}`,
-  `script-src-elem 'self' 'unsafe-inline' ${AD_HOSTS} ${ANALYTICS_HOSTS}`,
+  `script-src-elem 'self' 'unsafe-inline' ${AD_HOSTS} ${ANALYTICS_HOSTS} https://www.google-analytics.com`,
   `connect-src 'self' ${AD_HOSTS} ${ANALYTICS_HOSTS} https://www.google-analytics.com https://api.github.com`,
   `frame-src 'self' ${AD_HOSTS} ${ANALYTICS_HOSTS} https://www.googletagmanager.com`,
   `frame-ancestors 'self'`,
@@ -183,6 +211,9 @@ export default {
     }
     if (url.pathname === "/api/_site/settings") {
       return handleSettings(request, env);
+    }
+    if (url.pathname === "/api/_site/config") {
+      return handleSiteConfig(request, env);
     }
     const response = await env.ASSETS.fetch(request);
     if (!response || !response.headers) return response;
