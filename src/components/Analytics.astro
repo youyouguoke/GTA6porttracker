@@ -1,9 +1,9 @@
 ---
 // Analytics tags are managed by the site's own settings, served by the
-// Worker at /api/_site/settings (D1 table site_settings, key "analyticsTags").
-// No checked-in lib/site-config.json exists, so the page fetches the tags at
-// runtime and injects the vendor scripts (GA4, Clarity, GTM, Cloudflare
-// Insights, Plausible) into every page via the shared Base layout.
+// Worker at /api/_site/config (D1 table site_settings, key "analyticsTags").
+// The page fetches the tags at runtime and injects the vendor scripts
+// (GA4, Clarity, GTM, Cloudflare Insights, Plausible) into every page via
+// the shared Base layout.
 
 // Production build only: never on dev or preview.
 const enabled = import.meta.env.PROD;
@@ -23,7 +23,7 @@ const enabled = import.meta.env.PROD;
         document.head.appendChild(s);
       }
 
-      fetch("/api/_site/settings", { credentials: "same-origin" })
+      fetch("/api/_site/config", { credentials: "same-origin" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (settings) {
           var tags = settings && settings.analyticsTags;
