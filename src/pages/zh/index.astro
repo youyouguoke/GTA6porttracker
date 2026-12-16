@@ -117,6 +117,7 @@ const jsonLd = [
         追踪 GTA VI PC 移植社区项目、兼容性进展和各 GPU 上的性能表现。
         每条说法都按证据等级分类，并链接到其来源。
       </p>
+      <h2 class="mt-8 text-[20px] font-semibold text-fg">一句话答：GTA 6 上 PC 了吗</h2>
       <!-- Direct answer — written to be quotable by AI assistants and featured snippets -->
       <div class="mt-5 max-w-2xl card p-4 border-l-2 border-l-accent">
         <p class="text-[15px] text-fg leading-relaxed">
@@ -176,9 +177,48 @@ const jsonLd = [
       </div>
     </section>
 
+    <!-- How to read the tracker -->
+    <section aria-labelledby="how-to-read">
+      <h2 id="how-to-read" class="label-caps mb-3">追踪器怎么读：阶段 S0–S4 与证据等级 E2–E4</h2>
+      <div class="card p-4 sm:p-5">
+        <p class="text-[13px] text-fg-2 leading-relaxed mb-3">
+          这个 gta 6 port tracker 只记录有来源的进展。每个项目有两个坐标：阶段（它实际走到了哪一步）和证据等级（这个说法有多可靠）。两者都不是完成度百分比，也都可能倒退。
+        </p>
+        <p class="label-caps mb-2">阶段 S0–S4</p>
+        <div class="flex flex-wrap gap-1.5">
+          {["S0", "S1", "S2", "S3", "S4"].map((code) => (
+            <span class="chip chip-neutral" title={ui.stages[code].desc}>{code} {ui.stages[code].name}</span>
+          ))}
+        </div>
+        <p class="label-caps mb-2 mt-4">证据等级 E2–E4</p>
+        <div class="flex flex-wrap gap-1.5">
+          {["E2", "E3", "E4"].map((code) => (
+            <span class="chip chip-neutral" title={ui.evidence[code].desc}>{code} {ui.evidence[code].name}</span>
+          ))}
+        </div>
+        <p class="text-xs text-fg-3 mt-3 leading-relaxed">
+          E2 是开发者可追溯的报告，E3 是社区报告，E4 是暂时无法核实的线索。目前还没有项目达到 S5（公开 30 分钟以上的无崩溃会话）。
+        </p>
+      </div>
+    </section>
+
+    <!-- Sourced example record -->
+    <section aria-labelledby="example-record">
+      <h2 id="example-record" class="label-caps mb-3">带来源的例子：一条项目记录怎么读</h2>
+      <div class="card p-4 sm:p-5">
+        <p class="text-[13px] text-fg-2 leading-relaxed">
+          以 ztrx 在 RTX 3050 上的记录为例：2026-11-25 的一次带来源会话从 Lucia 的序章玩到 Jason 的第一个任务，
+          世界内 1–3 FPS，总时长超过 90 分钟无崩溃，证据等级 E3（社区报告，片段经原始追踪者查看但未独立复现）。
+          读法是三步：先看阶段（S4 游戏内移动），再看证据等级（E3，尚待他人复现），最后点开
+          <a href={localizedPath("/projects/ztrx/", "zh")} class="text-info hover:text-accent">项目页</a>
+          核对来源与测试环境。同一个数字只有连同这三项一起看才有意义。
+        </p>
+      </div>
+    </section>
+
     <!-- Tracker Overview -->
     <section aria-labelledby="overview">
-      <h2 id="overview" class="label-caps mb-3">追踪概览</h2>
+      <h2 id="overview" class="label-caps mb-3">当前项目总览</h2>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="card p-4 sm:p-5">
           <p class="label-caps">追踪的项目数</p>
@@ -297,7 +337,7 @@ const jsonLd = [
     <!-- GPU Performance Preview -->
     <section aria-labelledby="gpu-preview">
       <div class="flex items-center justify-between mb-3">
-        <h2 id="gpu-preview" class="label-caps">GPU 性能 — 带来源的记录</h2>
+        <h2 id="gpu-preview" class="label-caps">GPU 帧数记录</h2>
         <a href={localizedPath("/gpu/", "zh")} class="text-xs text-info hover:text-accent no-underline hover:no-underline">GPU 数据库 →</a>
       </div>
       <div class="card p-4 sm:p-5 mb-4">
@@ -348,6 +388,20 @@ const jsonLd = [
       </p>
     </section>
 
+    <!-- Search variants this page answers -->
+    <section aria-labelledby="search-variants">
+      <h2 id="search-variants" class="label-caps mb-3">这些英文搜索都落到本页</h2>
+      <div class="card p-4 sm:p-5">
+        <p class="text-[13px] text-fg-2 leading-relaxed">
+          无论你搜的是 gta 6 pc port tracker、gta port tracker、gta6 port tracker、gta vi pc port tracker、
+          porttracker gta 6 还是 gtavi port tracker——你想要的都是同一件事：GTA 6 在 PC 上现在到底走到哪一步了。
+          本页就是这个追踪器的中文入口，也是 gta 6 pc status 的实时快照：上方的一句话答、阶段与证据等级的读法、
+          项目总览和 GPU 帧数记录覆盖了全部问题。完整的按阶段分组的追踪表在
+          <a href={localizedPath("/port-progress/", "zh")} class="text-info hover:text-accent">移植进展页</a>。
+        </p>
+      </div>
+    </section>
+
     <!-- Latest Updates -->
     <section aria-labelledby="latest-updates">
       <div class="flex items-center justify-between mb-3">
@@ -384,6 +438,15 @@ const jsonLd = [
             <p class="px-4 sm:px-5 pb-4 text-[13px] text-fg-2 leading-relaxed">{f.answer}</p>
           </details>
         ))}
+      </div>
+    </section>
+
+    <!-- Back to the tracker -->
+    <section aria-labelledby="back-to-tracker">
+      <h2 id="back-to-tracker" class="label-caps mb-3">回到追踪器</h2>
+      <div class="card p-4 sm:p-5 text-center">
+        <p class="text-[14px] text-fg-2 leading-relaxed mb-4">想看每个项目按阶段排列的完整记录、证据等级与验证时间？追踪表只有一页，免费且全部带来源。</p>
+        <a href={localizedPath("/port-progress/", "zh")} class="btn-secondary">打开 GTA VI PC 移植追踪表 →</a>
       </div>
     </section>
   </div>
