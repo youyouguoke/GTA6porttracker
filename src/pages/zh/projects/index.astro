@@ -4,13 +4,29 @@ import Breadcrumb from "../../../components/Breadcrumb.astro";
 import ProjectCard from "../../../components/ProjectCard.astro";
 import Donut from "../../../components/Donut.astro";
 import AreaChart from "../../../components/AreaChart.astro";
-import { projects, updates, STAGES, EVIDENCE, stageDistribution, evidenceDistribution } from "../../../lib/data";
+import { projects, updates, STAGES, EVIDENCE, stageDistribution, evidenceDistribution, benchmarks, sourceById, gpuById, projectById } from "../../../lib/data";
+import type { Benchmark } from "../../../lib/types";
 import { localizedProjects } from "../../../lib/i18n";
 import { getUi } from "../../../i18n";
 import { localizedPath } from "../../../i18n/routes";
 
 const ui = getUi("zh");
 const projectsZh = localizedProjects("zh");
+
+// 12 月扩写辅助：按构建分组的实测条目，逐条带证据等级、来源与测试日期。
+const zhPath = (p: string) => localizedPath(p, "zh");
+const benchesByProject: { projectId: string; rows: Benchmark[] }[] = (() => {
+  const m = new Map<string, Benchmark[]>();
+  for (const b of benchmarks) {
+    const rows = m.get(b.project_id) ?? [];
+    rows.push(b);
+    m.set(b.project_id, rows);
+  }
+  return [...m.entries()].map(([projectId, rows]) => ({ projectId, rows }));
+})();
+const figureOf = (b: Benchmark) =>
+  b.average_fps ?? b.fps_reported
+  ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : null);
 
 const stageDist = stageDistribution().map((s) => {
   const code = s.label.split(" ")[0];
@@ -170,6 +186,268 @@ const jsonLd = {
       ))}
     </div>
     <p id="no-results" class="hidden text-sm text-fg-3 mt-6">没有项目符合所选筛选条件。</p>
+
+    <!-- 12 月承接面板：逐项目核验 + S0–S5 阶段 + E1–E5 证据分级 -->
+    <section class="card mt-10 p-5 sm:p-6" aria-labelledby="december-panel-zh">
+      <h2 id="december-panel-zh" class="text-[20px] font-semibold text-fg leading-snug">
+        12 月事件承接面板：S0–S5 阶段 + E1–E5 证据分级
+      </h2>
+      <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+        本站按逐项目核验：一个构建只有在日期来源经过审阅后才会持有阶段（S0–S5），每条说法都带证据等级（E1–E5）。
+        下面的 12 月事件逐条列出，附来源与核验日期；12 月条目目前为社区/追踪站报告，尚未导入结构化来源，
+        因此按证据实际支撑的等级标注，而非上调。
+      </p>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
+        <div>
+          <p class="label-caps mb-2">阶段 S0–S5（已验证能力）</p>
+          <ul class="space-y-1 text-fg-2">
+            {Object.entries(STAGES).map(([code, s]) => (
+              <li><span class="font-mono font-semibold text-fg">{code}</span> — {ui.stages[code]?.name ?? s.name}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="label-caps mb-2">证据分级 E1–E5</p>
+          <ul class="space-y-1 text-fg-2">
+            {Object.entries(EVIDENCE).map(([code, e]) => (
+              <li><span class="font-mono font-semibold text-fg">{code}</span> — {ui.evidence[code]?.name ?? e.name}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div class="mt-5 pt-4 border-t border-border-soft">
+        <p class="label-caps mb-2">12 月事件逐条（来源 + 核验日期）</p>
+        <ul class="mt-2 space-y-2 text-[14px] text-fg-2">
+          <li>
+            <span class="font-mono tnum text-fg">2026-12-01</span> — 报告称 VIctory 主仓库因下架通知被移除。证据：E3（社区/追踪站报告，尚未导入结构化来源）。核验日期：2026-12-18。
+          </li>
+          <li>
+            <span class="font-mono tnum text-fg">2026-12-16</span> — 报告称 GitHub DMCA 通知覆盖 LarpCity 仓库网络。证据：E3（通知本体尚未导入本站下架记录）。核验日期：2026-12-18。
+          </li>
+          <li>
+            <span class="font-mono tnum text-fg">2026 年 12 月</span> — 外部流传进度估计：vodka 93.8%、LarpCity 90.4%。证据：E4（外部报告数字，非本站实测）。核验日期：2026-12-18。
+          </li>
+          <li>
+            <span class="font-mono tnum text-fg">截至 2026-11-26</span> — 全部已追踪项目最后一次结构化核验：逐项目阶段、证据等级与日期来源（last_data_change 2026-11-26，按项目分级 E1–E3）。核验日期：2026-11-26。
+          </li>
+        </ul>
+      </div>
+      <p class="mt-3 text-[13px] text-fg-2 leading-relaxed">
+        在站点工具中逐项对比各构建的阶段、证据等级与来源：<a href={zhPath("/port-progress/")} class="text-info hover:text-accent">项目追踪器工具</a>；
+        日期里程碑见<a href={zhPath("/timeline/")} class="text-info hover:text-accent">时间线</a>。
+      </p>
+    </section>
+
+    <!-- 1) 12 月新增项目：vodka 与 LarpCity -->
+    <section class="card mt-6 p-5 sm:p-6" aria-labelledby="december-new-projects-zh">
+      <h2 id="december-new-projects-zh" class="text-[20px] font-semibold text-fg leading-snug">
+        12 月新增项目：vodka 与 LarpCity（当前阶段、首次来源与核验日期）
+      </h2>
+      <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+        vodka gta 6 port 与 larpcity gta 6 是 12 月讨论中最新出现的两个名字。两者在本站均尚无项目记录，
+        因此均未持有已验证阶段：阶段只有在日期来源经过审阅后才会授予。下表记录我们今天能够支撑的内容——
+        每个名字的首次报告来源、证据等级与首次核验日期。
+      </p>
+      <div class="mt-4 overflow-x-auto">
+        <table class="ttable min-w-[720px]">
+          <thead>
+            <tr><th>项目</th><th>当前阶段</th><th>首次来源</th><th>证据等级</th><th>首次核验</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-fg">vodka</td>
+              <td class="text-fg-2">未授予阶段——尚无已入库的日期来源</td>
+              <td class="text-fg-2 text-xs">2026 年 12 月追踪站/社区报告（93.8% 为报告数字，非实测）</td>
+              <td class="text-fg-2">E4 — 未核实</td>
+              <td class="font-mono tnum text-fg-2">2026-12-18</td>
+            </tr>
+            <tr>
+              <td class="text-fg">LarpCity</td>
+              <td class="text-fg-2">未授予阶段——尚无已入库的日期来源</td>
+              <td class="text-fg-2 text-xs">2026 年 12 月追踪站/社区报告（90.4% 为 E4；报告的 2026-12-16 DMCA 通知为 E3）</td>
+              <td class="text-fg-2">E3 / E4（逐条）</td>
+              <td class="font-mono tnum text-fg-2">2026-12-18</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-[13px] text-fg-2 leading-relaxed">
+        对比之下，下方目录中每个已追踪项目的阶段与等级均有截至 2026-11-26 的日期来源支撑。
+      </p>
+    </section>
+
+    <!-- 2) LarpCity DMCA 下架时间线与后续状态 -->
+    <section class="card mt-6 p-5 sm:p-6" aria-labelledby="larpcity-dmca-timeline-zh">
+      <h2 id="larpcity-dmca-timeline-zh" class="text-[20px] font-semibold text-fg leading-snug">
+        LarpCity GitHub DMCA 下架时间线与后续状态
+      </h2>
+      <ol class="mt-3 space-y-2 text-[14px] text-fg-2 list-decimal list-inside">
+        <li>
+          <span class="font-mono tnum text-fg">2026-12（月初）</span> — larpcity gta 6 在 12 月追踪站/社区报告中被报 90.4% 进度。证据：E4（外部报告数字）。核验日期：2026-12-18。
+        </li>
+        <li>
+          <span class="font-mono tnum text-fg">2026-12-16</span> — 报告称一份覆盖 LarpCity 仓库网络的 GitHub DMCA 通知已发布（即 gta 6 larpcity dmca）。证据：E3；通知本体尚未导入本站下架记录，其确切范围是报告而非独立核验。核验日期：2026-12-18。
+        </li>
+        <li>
+          <span class="font-mono tnum text-fg">2026-12-16 之后</span> — 后续状态：本站尚无 LarpCity 项目记录；只有在日期通知或仓库记录可核验时才会建立记录。与 Leonida 一致，我们不链接任何残留副本或镜像。
+        </li>
+      </ol>
+      <p class="mt-3 text-[14px] text-fg-2 leading-relaxed">
+        有完整记录的先例：Take-Two 2026-11-24 的通知使 Leonida 及 3,007 个分叉仓库被停用——E1 已确认，
+        因为通知公开于 GitHub 公共 DMCA 仓库（核验日期 2026-11-26）。LarpCity 通知一旦导入审阅，将按同一标准分级。
+      </p>
+      <div class="mt-4 flex flex-wrap gap-4 text-[13px]">
+        <a href={zhPath("/projects/leonida/")} class="text-info hover:text-accent">Leonida — 已记录的 11 月 24 日 DMCA 下架记录 →</a>
+        <a href={zhPath("/timeline/")} class="text-info hover:text-accent">时间线中的全部下架与里程碑日期 →</a>
+      </div>
+    </section>
+
+    <!-- 3) 12 月 1 日 VIctory 封禁潮对在测构建的影响 -->
+    <section class="card mt-6 p-5 sm:p-6" aria-labelledby="victory-ban-wave-zh">
+      <h2 id="victory-ban-wave-zh" class="text-[20px] font-semibold text-fg leading-snug">
+        12 月 1 日 VIctory 封禁潮对在测构建的影响
+      </h2>
+      <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+        2026-12-01，12 月报告称 VIctory 主仓库在下架通知后已被移除（E3 社区报告，核验日期 2026-12-18；尚未导入结构化来源）。
+        代码线在本站已记录的公共分叉中延续。需要注意：以下每条分叉记录的最后核验日期均为 2026-11-26——早于 12 月报告——
+        因此该报告对这些构建的影响本身尚未核验。
+      </p>
+      <ul class="mt-3 space-y-1.5 text-[14px]">
+        <li><a href={zhPath("/projects/belobug/")} class="text-info hover:text-accent">Belobug VIctory-Belobug-AMD</a> <span class="text-fg-2">— S4，RX 9070 XT 约 8 FPS（E3；PortWatch VI 记录 + Reddit 片段，核验 2026-11-26）</span></li>
+        <li><a href={zhPath("/projects/victory-7900xtx/")} class="text-info hover:text-accent">VIctory-7900XTX（AvatarManz）</a> <span class="text-fg-2">— S4，户外步行 11–17 FPS，街头追逐 6–10 FPS（RX 7900 XTX，E3；Reddit + PortWatch VI，核验 2026-11-26）</span></li>
+        <li><a href={zhPath("/projects/victory-fork/")} class="text-info hover:text-accent">victory-fork（hyphennn）</a> <span class="text-fg-2">— S4，更正后开场房间约 7–8 FPS（RTX 4070，E2 开发者报告；PortWatch VI 记录，核验 2026-11-26）</span></li>
+        <li><a href={zhPath("/projects/dexnom-victory/")} class="text-info hover:text-accent">DexNom/VIctory</a> <span class="text-fg-2">— S4，游戏内约 3 FPS（E3；PortWatch VI 记录，核验 2026-11-26）</span></li>
+        <li><a href={zhPath("/projects/vitoriabr/")} class="text-info hover:text-accent">VItoriaBr</a> <span class="text-fg-2">— S4，游戏内约 4 FPS（E3；PortWatch VI 记录，核验 2026-11-26）</span></li>
+        <li><a href={zhPath("/projects/victory/")} class="text-info hover:text-accent">上游 VIctory</a> <span class="text-fg-2">— S4/E2，菜单约 30 FPS、首任务过场约 1–2 秒/帧（RX 6700 XT，开发者报告，核验 2026-11-26；为 12 月下架报告之前的状态）</span></li>
+      </ul>
+    </section>
+
+    <!-- 4) 已测 Mod 兼容条目按构建分类 -->
+    <section class="card mt-6 p-5 sm:p-6" aria-labelledby="compat-by-build-zh">
+      <h2 id="compat-by-build-zh" class="text-[20px] font-semibold text-fg leading-snug">
+        已测 Mod 兼容条目按构建分类（逐条带证据等级）
+      </h2>
+      <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+        实测记录中的每一条条目，按构建分组。每行自带证据等级、来源链接与测试日期。仅菜单的记录保留在表中并标注，
+        因为菜单帧率永远不是游戏帧率。vodka 与 LarpCity 没有任何已测条目：两者尚无可支撑的来源，因此缺席而非编造。
+      </p>
+      <div class="mt-4 space-y-5">
+        {benchesByProject.map(({ projectId, rows }) => {
+          const proj = projectById.get(projectId);
+          return (
+            <div>
+              <h3 class="text-[15px] font-semibold text-fg mb-2">
+                {proj ? <a href={zhPath(`/projects/${proj.slug}/`)} class="text-fg hover:text-accent">{proj.name}</a> : projectId}
+              </h3>
+              <div class="overflow-x-auto">
+                <table class="ttable min-w-[720px]">
+                  <thead>
+                    <tr><th>场景</th><th>GPU</th><th class="num">报告数值</th><th>证据等级</th><th>来源</th><th>测试日期</th></tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((b) => {
+                      const g = gpuById.get(b.gpu_id);
+                      const srcs = (b.source_ids ?? []).map((id) => sourceById.get(id)).filter(Boolean);
+                      return (
+                        <tr>
+                          <td class="text-fg-2 text-xs">{b.test_scenario ?? "—"}{b.menu_only ? "（仅菜单）" : ""}</td>
+                          <td class="text-fg-2">{g?.name ?? b.gpu_id}</td>
+                          <td class="num text-accent font-medium">{figureOf(b) ?? "无报告数值"}</td>
+                          <td class="text-fg-2">{b.evidence_level} — {ui.evidence[b.evidence_level]?.name ?? EVIDENCE[b.evidence_level]?.name ?? b.evidence_level}</td>
+                          <td class="text-xs">
+                            {srcs.length
+                              ? srcs.map((s, i) => (
+                                  <span>{i > 0 && " · "}<a href={s!.url} target="_blank" rel="nofollow noopener" class="text-info hover:text-accent">{s!.name} ↗</a></span>
+                                ))
+                              : "—"}
+                          </td>
+                          <td class="font-mono tnum text-fg-3 text-xs">{b.tested_at?.slice(0, 10) ?? "—"}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <p class="mt-3 text-[13px] text-fg-2 leading-relaxed">
+        全部数值均为单机单次运行，绝不跨设备平均。完整场景、驱动与构建号见 <a href={zhPath("/fps/")} class="text-info hover:text-accent">FPS 页</a>。
+      </p>
+    </section>
+
+    <!-- 5) 与 /timeline 的日期对照 -->
+    <section class="card mt-6 p-5 sm:p-6" aria-labelledby="timeline-crosscheck-zh">
+      <h2 id="timeline-crosscheck-zh" class="text-[20px] font-semibold text-fg leading-snug">
+        与 /timeline 的日期对照
+      </h2>
+      <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+        12 月日期与本站既有日期记录的对照。11 月日期来自已审阅的项目记录与已发布的 DMCA 通知；
+        12 月日期仅为报告，尚未进入 <a href={zhPath("/timeline/")} class="text-info hover:text-accent">时间线</a> 所依赖的更新日志。
+      </p>
+      <div class="mt-4 overflow-x-auto">
+        <table class="ttable min-w-[760px]">
+          <thead>
+            <tr><th>日期</th><th>事件</th><th>证据等级</th><th>来源（核验日期）</th><th>/timeline 状态</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono tnum text-fg-2">2026-11-23</td>
+              <td class="text-fg-2">Leonida 下线：仓库删除、Discord 消失、开发者退出</td>
+              <td class="text-fg-2">E2 — 开发者报告</td>
+              <td class="text-xs text-fg-2">项目记录（核验 2026-11-26）</td>
+              <td class="text-fg-2"><a href={zhPath("/projects/leonida/")} class="text-info hover:text-accent">项目页</a></td>
+            </tr>
+            <tr>
+              <td class="font-mono tnum text-fg-2">2026-11-24</td>
+              <td class="text-fg-2">Take-Two DMCA 通知使 Leonida 与 3,007 个分叉停用</td>
+              <td class="text-fg-2">E1 — 已确认（已发布通知）</td>
+              <td class="text-xs text-fg-2">GitHub DMCA 仓库（核验 2026-11-26）</td>
+              <td class="text-fg-2"><a href={zhPath("/projects/leonida/")} class="text-info hover:text-accent">项目页</a></td>
+            </tr>
+            <tr>
+              <td class="font-mono tnum text-fg-2">2026-11-24</td>
+              <td class="text-fg-2">XCL issue #646：语言选择画面约 30 FPS（RTX 3060，Windows 10）</td>
+              <td class="text-fg-2">E3 — 社区报告</td>
+              <td class="text-xs text-fg-2">XCL issue #646（核验 2026-11-26）</td>
+              <td class="text-fg-2"><a href={zhPath("/projects/xcl/")} class="text-info hover:text-accent">项目页</a></td>
+            </tr>
+            <tr>
+              <td class="font-mono tnum text-fg-2">2026-11-25</td>
+              <td class="text-fg-2">社区测试报告：Belobug RX 9070 XT 约 8 FPS；ztrx 首个任务内击杀；VIctory-7900XTX 11–17 FPS</td>
+              <td class="text-fg-2">E3 — 社区报告</td>
+              <td class="text-xs text-fg-2">Reddit 片段 + PortWatch VI 记录（核验 2026-11-26）</td>
+              <td class="text-fg-2"><a href={zhPath("/projects/belobug/")} class="text-info hover:text-accent">Belobug</a> · <a href={zhPath("/projects/ztrx/")} class="text-info hover:text-accent">ztrx</a> · <a href={zhPath("/projects/victory-7900xtx/")} class="text-info hover:text-accent">7900XTX</a></td>
+            </tr>
+            <tr>
+              <td class="font-mono tnum text-fg-2">2026-11-26</td>
+              <td class="text-fg-2">证据审计：Belobug 与 ztrx 由 E1 降级为 E3</td>
+              <td class="text-fg-2">E3 — 基于日期记录的编辑审计</td>
+              <td class="text-xs text-fg-2">项目阶段历史（核验 2026-11-26）</td>
+              <td class="text-fg-2"><a href={zhPath("/projects/belobug/")} class="text-info hover:text-accent">Belobug</a> · <a href={zhPath("/projects/ztrx/")} class="text-info hover:text-accent">ztrx</a></td>
+            </tr>
+            <tr>
+              <td class="font-mono tnum text-fg-2">2026-12-01</td>
+              <td class="text-fg-2">报告称 VIctory 主仓库在下架通知后被移除</td>
+              <td class="text-fg-2">E3 — 社区报告</td>
+              <td class="text-xs text-fg-2">12 月追踪站/社区报告（核验 2026-12-18）</td>
+              <td class="text-fg-2">尚未收录——无已导入的结构化来源</td>
+            </tr>
+            <tr>
+              <td class="font-mono tnum text-fg-2">2026-12-16</td>
+              <td class="text-fg-2">报告称 GitHub DMCA 通知覆盖 LarpCity 仓库网络</td>
+              <td class="text-fg-2">E3 — 社区报告</td>
+              <td class="text-xs text-fg-2">12 月追踪站/社区报告（核验 2026-12-18）</td>
+              <td class="text-fg-2">尚未收录——无已导入的结构化来源</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-xs text-fg-3 leading-relaxed">
+        12 月条目只有在日期来源经过审阅并导入后才会进入时间线——与既有条目通过的是同一标准。
+      </p>
+    </section>
 
     <div class="card mt-10 p-5">
       <p class="label-caps mb-2">如何阅读本目录</p>

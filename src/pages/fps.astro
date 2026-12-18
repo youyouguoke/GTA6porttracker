@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import Chips from "../components/Chips.astro";
 import RangeBars from "../components/RangeBars.astro";
-import { benchmarks, gpuById, projectById, gpuFpsRows, fmtDateLong } from "../lib/data";
+import { benchmarks, gpuById, projectById, gpuFpsRows, fmtDateLong, EVIDENCE, sourceById } from "../lib/data";
 
 const sorted = benchmarks.slice().sort((a, b) => (b.tested_at ?? "").localeCompare(a.tested_at ?? ""));
 const gameplayRows = gpuFpsRows();
@@ -132,102 +132,111 @@ const jsonLd = {
 
     <!-- December FPS at a glance -->
     <section class="mt-8">
-      <h2 class="text-[22px] font-semibold text-fg mb-3">December Measured FPS at a Glance — by Build and Scenario</h2>
+      <h2 class="text-[22px] font-semibold text-fg mb-3">December Measured FPS at a Glance — by GPU, Build and Scenario</h2>
       <div class="card p-5">
         <p class="text-[14px] text-fg-2 leading-relaxed">
-          Our dataset currently ends with records verified on 2026-11-26, and every measured gta 6 pc port fps
-          figure in it comes from the November 24–25, 2026 test sessions listed above. As of the latest verified
-          data, <strong>no December 2026 FPS measurement has been recorded for any build in our dataset</strong> —
-          including the vodka and LarpCity builds that are widely discussed this month. We publish only what a
-          source actually reported, so every December figure you may see quoted elsewhere is, for our purposes,
-          unmeasured until a dated, graded record exists.
+          Every dated gta 6 pc fps measurement in our dataset comes from the November 24–25, 2026 test sessions
+          below, listed per build, GPU and scenario. As of the latest verified data, <strong>no December 2026
+          FPS measurement has been recorded for any build</strong> — including the vodka and LarpCity builds that
+          are widely discussed this month — so their December status stays "Unmeasured" instead of an estimate.
+          Where a source never stated a driver version or build number, the cell says "not recorded"; we never
+          fill those gaps by inference.
         </p>
         <div class="overflow-x-auto mt-4">
-          <table class="ttable min-w-[720px]">
+          <table class="ttable min-w-[1100px]">
             <thead>
               <tr>
-                <th>Build</th><th>Scenario</th><th>GPU</th><th class="num">Measured FPS</th><th class="num">Tested</th><th class="num">December status</th>
+                <th>Build</th><th>Scenario</th><th>GPU</th><th>Driver</th><th>Build No.</th>
+                <th class="num">Measured FPS</th><th>Evidence</th><th class="num">Tested</th><th class="num">Verified</th><th>Source</th><th class="num">December status</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Belobug VIctory-Belobug-AMD</td><td class="text-fg-2 text-xs">Open world + mission gameplay</td>
-                <td><a href="/gpu/rx-9070-xt/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RX 9070 XT</a></td>
-                <td class="num text-accent font-medium">5–8 (≈8 reported)</td>
-                <td class="num text-fg-3">Nov 25, 2026</td>
-                <td class="num text-fg-3">Unmeasured</td>
-              </tr>
-              <tr>
-                <td>VIctory-7900XTX (AvatarManz)</td><td class="text-fg-2 text-xs">On foot outdoors</td>
-                <td><a href="/gpu/rx-7900-xtx/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RX 7900 XTX</a></td>
-                <td class="num text-accent font-medium">11–17</td>
-                <td class="num text-fg-3">Nov 25, 2026</td>
-                <td class="num text-fg-3">Unmeasured</td>
-              </tr>
-              <tr>
-                <td>VIctory-7900XTX (AvatarManz)</td><td class="text-fg-2 text-xs">Busy street chases</td>
-                <td><a href="/gpu/rx-7900-xtx/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RX 7900 XTX</a></td>
-                <td class="num text-accent font-medium">6–10</td>
-                <td class="num text-fg-3">Nov 25, 2026</td>
-                <td class="num text-fg-3">Unmeasured</td>
-              </tr>
-              <tr>
-                <td>ztrx</td><td class="text-fg-2 text-xs">Lucia prologue into Jason's first mission</td>
-                <td><a href="/gpu/rtx-3050/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RTX 3050</a></td>
-                <td class="num text-accent font-medium">1–3 (2 reported)</td>
-                <td class="num text-fg-3">Nov 25, 2026</td>
-                <td class="num text-fg-3">Unmeasured</td>
-              </tr>
-              <tr>
-                <td>victory-fork</td><td class="text-fg-2 text-xs">Opening room rendering</td>
-                <td><a href="/gpu/rtx-4070/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RTX 4070</a></td>
-                <td class="num text-accent font-medium">7–8</td>
-                <td class="num text-fg-3">Nov 25, 2026</td>
-                <td class="num text-fg-3">Unmeasured</td>
-              </tr>
-              <tr>
-                <td>VIctory</td><td class="text-fg-2 text-xs">Menus + first-mission intro cinematic</td>
-                <td><a href="/gpu/rx-6700-xt/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RX 6700 XT</a></td>
-                <td class="num text-accent font-medium">30 (menu only)</td>
-                <td class="num text-fg-3">Nov 24, 2026</td>
-                <td class="num text-fg-3">Unmeasured</td>
-              </tr>
-              <tr>
-                <td>XCL</td><td class="text-fg-2 text-xs">Language selection screen</td>
-                <td><a href="/gpu/rtx-3060/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RTX 3060</a></td>
-                <td class="num text-accent font-medium">30 (menu only)</td>
-                <td class="num text-fg-3">Nov 24, 2026</td>
-                <td class="num text-fg-3">Unmeasured</td>
-              </tr>
-              <tr>
-                <td>TuxBox</td><td class="text-fg-2 text-xs">Story intro under Proton (Linux)</td>
-                <td><a href="/gpu/rtx-4070-ti-super/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RTX 4070 Ti SUPER</a></td>
-                <td class="num text-fg-2">No FPS reported</td>
-                <td class="num text-fg-3">Nov 25, 2026</td>
-                <td class="num text-fg-3">Unmeasured</td>
-              </tr>
+              {sorted.map((b) => {
+                const g = gpuById.get(b.gpu_id);
+                const p = projectById.get(b.project_id);
+                const src = sourceById.get(b.source_ids?.[0] ?? "");
+                const fps = b.average_fps ?? b.fps_reported ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : "No FPS reported");
+                const range = b.minimum_fps != null && b.maximum_fps != null && (b.average_fps != null || b.fps_reported != null) && b.minimum_fps !== b.fps_reported ? ` (${b.minimum_fps}–${b.maximum_fps})` : "";
+                return (
+                  <tr>
+                    <td>{p?.name ?? b.project_id}</td>
+                    <td class="text-fg-2 text-xs">
+                      {b.test_scenario}
+                      {b.menu_only && <span class="chip chip-neutral ml-2">menu/screen only</span>}
+                    </td>
+                    <td>
+                      {g ? <a href={`/gpu/${g.slug}/`} class="text-fg-2 hover:text-accent no-underline hover:no-underline">{g.name}</a> : <span class="text-fg-2">—</span>}
+                    </td>
+                    <td class="text-fg-3 text-xs">{b.driver_version ?? "not recorded"}</td>
+                    <td class="text-fg-3 text-xs">not recorded</td>
+                    <td class="num text-accent font-medium">{fps}{range}</td>
+                    <td><Chips evidence={b.evidence_level} withName={false} /></td>
+                    <td class="num text-fg-3">{fmtDateLong(b.tested_at)}</td>
+                    <td class="num text-fg-3">{fmtDateLong(b.collected_at)}</td>
+                    <td>
+                      {src ? (
+                        <a href={src.url} target="_blank" rel="nofollow noopener" class="text-fg-3 hover:text-fg-2 text-xs">{src.publisher ?? src.name} ↗</a>
+                      ) : (
+                        <span class="text-fg-3 text-xs">—</span>
+                      )}
+                    </td>
+                    <td class="num text-fg-3">Unmeasured</td>
+                  </tr>
+                );
+              })}
               <tr>
                 <td>vodka</td><td class="text-fg-2 text-xs">Any scenario</td>
-                <td class="text-fg-2">—</td>
+                <td class="text-fg-2">—</td><td class="text-fg-3 text-xs">—</td><td class="text-fg-3 text-xs">—</td>
                 <td class="num text-fg-2">Unmeasured</td>
-                <td class="num text-fg-3">—</td>
+                <td class="text-fg-3 text-xs">—</td><td class="num text-fg-3">—</td><td class="num text-fg-3">—</td><td class="text-fg-3 text-xs">—</td>
                 <td class="num text-fg-3">Unmeasured</td>
               </tr>
               <tr>
                 <td>LarpCity</td><td class="text-fg-2 text-xs">Any scenario</td>
-                <td class="text-fg-2">—</td>
+                <td class="text-fg-2">—</td><td class="text-fg-3 text-xs">—</td><td class="text-fg-3 text-xs">—</td>
                 <td class="num text-fg-2">Unmeasured</td>
-                <td class="num text-fg-3">—</td>
+                <td class="text-fg-3 text-xs">—</td><td class="num text-fg-3">—</td><td class="num text-fg-3">—</td><td class="text-fg-3 text-xs">—</td>
                 <td class="num text-fg-3">Unmeasured</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="text-[11px] text-fg-3 mt-3 leading-relaxed">
-          Every dated gta 6 pc benchmark record above links to its GPU page with the full environment. The two
-          "30" figures are the only gta 6 30 fps values on record — both apply to menus or selection screens,
-          never to gameplay. When a December measurement is published with a checkable source, it will be added
-          to the table with its own evidence grade; until then, the December column stays "Unmeasured".
+          Each dated row links to its GPU page (full environment), its original source, and carries its evidence
+          grade, test date and the date the record was last verified. The two "30" figures are the only gta 6
+          30 fps values on record — both apply to menus or selection screens, never to gameplay. When a December
+          measurement is published with a checkable source, it will be added with its own evidence grade; until
+          then, the December column stays "Unmeasured". Dated build progress — including any new December
+          entries — is in the <a href="/timeline/" class="text-info hover:text-accent">port timeline</a>, with
+          per-build detail on each <a href="/projects/" class="text-info hover:text-accent">project page</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Evidence grading panel -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Evidence Grades for Every Measured GPU Record (E1–E5)</h2>
+      <div class="card p-5">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          Every measured record on this page carries one of five evidence grades, plus the date its record was
+          last verified (shown per row in the tables above and on each project page). Nothing here is
+          lab-measured by us; the grade describes how publicly checkable each figure is.
+        </p>
+        <ul class="mt-4 space-y-3">
+          {Object.entries(EVIDENCE).map(([code, e]) => (
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 mt-0.5"><Chips evidence={code} withName={false} /></span>
+              <span>
+                <span class="block text-[14px] text-fg font-medium">{code} {e.name}</span>
+                <span class="block text-[13px] text-fg-2 leading-relaxed">{e.desc}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="text-[13px] text-fg-2 mt-4 leading-relaxed">
+          For the dated stage and evidence history behind each build — including any new December entries — see
+          the <a href="/timeline/" class="text-info hover:text-accent">port timeline</a> and each build's
+          <a href="/projects/" class="text-info hover:text-accent">project verification page</a>.
         </p>
       </div>
     </section>
