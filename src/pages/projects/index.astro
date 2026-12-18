@@ -4,6 +4,7 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import Chips from "../../components/Chips.astro";
 import {
   projects, STAGES, EVIDENCE, PROJECT_STATUS, fmtDateLong, sourceById,
+  benchmarks, gpuById, projectById,
 } from "../../lib/data";
 
 // Last-updated: the newest recorded data change across all tracked projects.
@@ -14,6 +15,10 @@ const lastUpdated = projects
   .pop()!;
 
 const lastUpdatedLong = fmtDateLong(lastUpdated);
+
+// December expansion: gameplay benchmark rows only (menu-only records are
+// explained separately in the copy). Derived strictly from the benchmark data.
+const gameplayBenches = benchmarks.filter((b) => !b.menu_only);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -49,6 +54,200 @@ const jsonLd = {
         Last updated: <time datetime={lastUpdated}>{lastUpdatedLong}</time> ·
         <a href="/timeline/" class="text-info hover:text-accent">See the dated milestone timeline →</a>
       </p>
+    </div>
+
+    <!-- December 2026 progress expansion -->
+    <div class="mt-10 space-y-6">
+      <!-- 1) December progress at a glance -->
+      <section class="card p-5 sm:p-6" aria-labelledby="december-glance">
+        <h2 id="december-glance" class="text-[20px] font-semibold text-fg leading-snug">
+          December project progress at a glance
+        </h2>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          The gta 6 pc port mods scene kept moving through December 2026, and the December
+          conversation now centers on three storylines: the vodka gta 6 port, reported at
+          93.8% progress; larpcity gta 6, reported at 90.4% before a GitHub DMCA notice was
+          published on December 16, 2026; and a takedown reported against the main VIctory
+          repository on December 1, 2026, after which active work continued on its public
+          forks.
+        </p>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          This gta 6 port tracker keeps two things deliberately separate: the December progress
+          percentages circulating in community and tracker reports, and our own verified record —
+          stages (S0–S5) and evidence grades (E1–E5) checked against dated sources, currently as
+          of November 26, 2026. The percentages above are externally reported estimates, not our
+          measurements, which is why the project directory below still records verified stages.
+          Every dated milestone sits in the
+          <a href="/timeline/" class="text-info hover:text-accent">port timeline</a>, and the
+          <a href="/port-progress/" class="text-info hover:text-accent">project tracker</a>
+          lists each build's latest status, stage and sources in one place.
+        </p>
+      </section>
+
+      <!-- 2) vodka: 93.8% reported progress, tested environment and sources -->
+      <section class="card p-5 sm:p-6" aria-labelledby="vodka-december">
+        <h2 id="vodka-december" class="text-[20px] font-semibold text-fg leading-snug">
+          vodka: reported 93.8% progress, tested environment and sources
+        </h2>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          The vodka gta 6 port is the most-discussed December build: December tracker and
+          community reports credit the vodka gta 6 port with 93.8% progress.
+        </p>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          What this site can support today is narrower. As of our last verification
+          (November 26, 2026) we hold no structured benchmark, hardware record or
+          independently reproduced run for the vodka build, so we cannot quote its tested
+          environment without inventing data. The 93.8% figure is reported, not verified;
+          when a dated, sourced run is published we will grade it like every other project.
+        </p>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          For contrast, the best hardware-documented build in our records is Belobug's
+          VIctory-Belobug-AMD fork: an AMD Radeon RX 9070 XT (16 GB) with a Ryzen 7 9800X3D
+          and 64 GB of RAM on Windows 11, at about 8 FPS reported (the project README says
+          5–7 FPS) — a tested environment documented source by source on its project page.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 text-[13px]">
+          <a href="/projects/belobug/" class="text-info hover:text-accent">Belobug AMD — the documented tested environment and sources →</a>
+          <a href="/port-progress/" class="text-info hover:text-accent">Track vodka's status in the project tracker →</a>
+        </div>
+      </section>
+
+      <!-- 3) LarpCity: 90.4% reported progress and the December 16 GitHub DMCA -->
+      <section class="card p-5 sm:p-6" aria-labelledby="larpcity-december">
+        <h2 id="larpcity-december" class="text-[20px] font-semibold text-fg leading-snug">
+          LarpCity: reported 90.4% progress and the December 16 GitHub DMCA
+        </h2>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          LarpCity — often searched as larpcity gta 6 — was reported at 90.4% progress in
+          December before enforcement caught up with it: according to December reports, a
+          GitHub DMCA notice covering the LarpCity repository network was published on
+          December 16, 2026 (2026-12-16) — the gta 6 larpcity dmca. We have not yet imported
+          that notice into our own takedown records, so its exact scope is reported rather
+          than independently verified here.
+        </p>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          The precedent on this site is fully documented: Take-Two's November 24, 2026 notice
+          disabled Leonida and 3,007 forked repositories, and GitHub publishes every notice
+          in its public DMCA repository. As with Leonida, we will not link to remaining
+          copies or mirrors.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 text-[13px]">
+          <a href="/projects/leonida/" class="text-info hover:text-accent">Leonida — the documented November 24 DMCA takedown record →</a>
+          <a href="/timeline/" class="text-info hover:text-accent">Every dated takedown and milestone in the timeline →</a>
+        </div>
+      </section>
+
+      <!-- 4) VIctory after the December 1 takedown -->
+      <section class="card p-5 sm:p-6" aria-labelledby="victory-december">
+        <h2 id="victory-december" class="text-[20px] font-semibold text-fg leading-snug">
+          VIctory after the December 1 takedown: branches and build status
+        </h2>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          Per December reports, the main VIctory repository was removed following a takedown
+          reported on December 1, 2026 (2026-12-01). The code line did not stop: active work
+          continued in the public forks this tracker already records, each with its own
+          verified build status as of November 26, 2026:
+        </p>
+        <ul class="mt-3 space-y-1.5 text-[14px]">
+          <li><a href="/projects/belobug/" class="text-info hover:text-accent">Belobug VIctory-Belobug-AMD</a> <span class="text-fg-2">— S4, ~8 FPS reported on RX 9070 XT</span></li>
+          <li><a href="/projects/victory-7900xtx/" class="text-info hover:text-accent">VIctory-7900XTX (AvatarManz)</a> <span class="text-fg-2">— S4, 11–17 FPS on foot, 6–10 in street chases on RX 7900 XTX</span></li>
+          <li><a href="/projects/victory-fork/" class="text-info hover:text-accent">victory-fork (hyphennn)</a> <span class="text-fg-2">— S4, corrected ~7–8 FPS in the opening rooms on RTX 4070</span></li>
+          <li><a href="/projects/dexnom-victory/" class="text-info hover:text-accent">DexNom/VIctory</a> <span class="text-fg-2">— S4, ~3 FPS reported in-world</span></li>
+          <li><a href="/projects/vitoriabr/" class="text-info hover:text-accent">VItoriaBr</a> <span class="text-fg-2">— S4, ~4 FPS reported in-world</span></li>
+        </ul>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          The upstream <a href="/projects/victory/" class="text-info hover:text-accent">VIctory</a>
+          record documents the state before the December takedown report: menus at 30 FPS and
+          a first-mission intro at roughly one to two seconds per frame on RX 6700 XT —
+          single-machine and developer-reported, like everything else on that page.
+        </p>
+      </section>
+
+      <!-- 5) Evidence grades and last-verified dates for all projects -->
+      <section class="card p-5 sm:p-6" aria-labelledby="evidence-dates">
+        <h2 id="evidence-dates" class="text-[20px] font-semibold text-fg leading-snug">
+          Evidence grades and last-verified dates for every project
+        </h2>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          Every project this gta 6 port tracker carries has an evidence grade and a
+          last-verified date. Grades follow our Methodology: E1 means independently reproduced
+          public evidence, E2 developer-reported, E3 community-reported, E4 unverified, E5
+          disputed. The dates below are when we last checked the underlying sources — not
+          when the project last moved.
+        </p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="ttable min-w-[620px]">
+            <thead>
+              <tr><th>Project</th><th>Stage</th><th>Evidence grade</th><th>Last verified</th></tr>
+            </thead>
+            <tbody>
+              {projects.map((p) => (
+                <tr>
+                  <td><a href={`/projects/${p.slug}/`} class="text-info hover:text-accent">{p.name}</a></td>
+                  <td class="text-fg-2">{p.current_stage} — {STAGES[p.current_stage].name}</td>
+                  <td class="text-fg-2">{p.evidence_level} — {EVIDENCE[p.evidence_level].name}</td>
+                  <td class="font-mono tnum text-fg-2">{fmtDateLong(p.verified_at)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-2 text-xs text-fg-3 leading-relaxed">
+          The December developments summarized above are not yet reflected in these grades; a
+          project only moves when a dated source has been reviewed. Full grading rules and
+          how to submit evidence are on each project page.
+        </p>
+      </section>
+
+      <!-- 6) Measured FPS by GPU and port progress -->
+      <section class="card p-5 sm:p-6" aria-labelledby="fps-by-gpu">
+        <h2 id="fps-by-gpu" class="text-[20px] font-semibold text-fg leading-snug">
+          Measured FPS by GPU and port progress
+        </h2>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          Reported frame rates from our benchmark records, one row per recorded run. These
+          are single runs on single machines, never averages across setups — and vodka and
+          LarpCity have no measured FPS in our records yet, so they are marked unmeasured
+          rather than filled with guesses.
+        </p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="ttable min-w-[680px]">
+            <thead>
+              <tr><th>GPU</th><th>Project</th><th>Scenario</th><th class="num">Reported figure</th><th>Evidence</th></tr>
+            </thead>
+            <tbody>
+              {gameplayBenches.map((b) => {
+                const g = gpuById.get(b.gpu_id);
+                const proj = projectById.get(b.project_id);
+                const figure = b.average_fps ?? b.fps_reported
+                  ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : null);
+                return (
+                  <tr>
+                    <td>{g ? <a href={`/gpu/${g.slug}/`} class="text-info hover:text-accent">{g.name}</a> : b.gpu_id}</td>
+                    <td>{proj ? <a href={`/projects/${proj.slug}/`} class="text-fg hover:text-accent">{proj.name}</a> : b.project_id}</td>
+                    <td class="text-fg-2 text-xs">{b.test_scenario}</td>
+                    <td class="num text-accent font-medium">{figure ?? "No figure reported"}</td>
+                    <td class="text-fg-2">{b.evidence_level} — {EVIDENCE[b.evidence_level].name}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-2 text-[13px] text-fg-2 leading-relaxed">
+          Two menu-only records exist and are excluded from the table: VIctory's
+          first-mission intro run and XCL's language-selection screen both reported roughly
+          30 FPS on menus — a gta 6 30 fps claim that applies to menus only, never gameplay —
+          and TuxBox's Proton test logged the story intro at 9m41s without any FPS figure.
+          vodka and LarpCity remain unmeasured: no sourced, reproducible FPS record exists
+          for either build in our data.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 text-[13px]">
+          <a href="/fps/" class="text-info hover:text-accent">All measured GTA 6 PC port FPS by build and scenario →</a>
+          <a href="/timeline/" class="text-info hover:text-accent">Dated port timeline →</a>
+          <a href="/port-progress/" class="text-info hover:text-accent">Project tracker — compare completion, stage and evidence grade →</a>
+        </div>
+      </section>
     </div>
 
     <!-- One section per project -->

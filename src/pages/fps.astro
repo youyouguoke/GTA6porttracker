@@ -129,5 +129,251 @@ const jsonLd = {
         <li>Each record links to its GPU page, where the full environment (CPU, RAM, OS) is preserved.</li>
       </ul>
     </section>
+
+    <!-- December FPS at a glance -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">December Measured FPS at a Glance — by Build and Scenario</h2>
+      <div class="card p-5">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          Our dataset currently ends with records verified on 2026-11-26, and every measured gta 6 pc port fps
+          figure in it comes from the November 24–25, 2026 test sessions listed above. As of the latest verified
+          data, <strong>no December 2026 FPS measurement has been recorded for any build in our dataset</strong> —
+          including the vodka and LarpCity builds that are widely discussed this month. We publish only what a
+          source actually reported, so every December figure you may see quoted elsewhere is, for our purposes,
+          unmeasured until a dated, graded record exists.
+        </p>
+        <div class="overflow-x-auto mt-4">
+          <table class="ttable min-w-[720px]">
+            <thead>
+              <tr>
+                <th>Build</th><th>Scenario</th><th>GPU</th><th class="num">Measured FPS</th><th class="num">Tested</th><th class="num">December status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Belobug VIctory-Belobug-AMD</td><td class="text-fg-2 text-xs">Open world + mission gameplay</td>
+                <td><a href="/gpu/rx-9070-xt/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RX 9070 XT</a></td>
+                <td class="num text-accent font-medium">5–8 (≈8 reported)</td>
+                <td class="num text-fg-3">Nov 25, 2026</td>
+                <td class="num text-fg-3">Unmeasured</td>
+              </tr>
+              <tr>
+                <td>VIctory-7900XTX (AvatarManz)</td><td class="text-fg-2 text-xs">On foot outdoors</td>
+                <td><a href="/gpu/rx-7900-xtx/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RX 7900 XTX</a></td>
+                <td class="num text-accent font-medium">11–17</td>
+                <td class="num text-fg-3">Nov 25, 2026</td>
+                <td class="num text-fg-3">Unmeasured</td>
+              </tr>
+              <tr>
+                <td>VIctory-7900XTX (AvatarManz)</td><td class="text-fg-2 text-xs">Busy street chases</td>
+                <td><a href="/gpu/rx-7900-xtx/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RX 7900 XTX</a></td>
+                <td class="num text-accent font-medium">6–10</td>
+                <td class="num text-fg-3">Nov 25, 2026</td>
+                <td class="num text-fg-3">Unmeasured</td>
+              </tr>
+              <tr>
+                <td>ztrx</td><td class="text-fg-2 text-xs">Lucia prologue into Jason's first mission</td>
+                <td><a href="/gpu/rtx-3050/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RTX 3050</a></td>
+                <td class="num text-accent font-medium">1–3 (2 reported)</td>
+                <td class="num text-fg-3">Nov 25, 2026</td>
+                <td class="num text-fg-3">Unmeasured</td>
+              </tr>
+              <tr>
+                <td>victory-fork</td><td class="text-fg-2 text-xs">Opening room rendering</td>
+                <td><a href="/gpu/rtx-4070/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RTX 4070</a></td>
+                <td class="num text-accent font-medium">7–8</td>
+                <td class="num text-fg-3">Nov 25, 2026</td>
+                <td class="num text-fg-3">Unmeasured</td>
+              </tr>
+              <tr>
+                <td>VIctory</td><td class="text-fg-2 text-xs">Menus + first-mission intro cinematic</td>
+                <td><a href="/gpu/rx-6700-xt/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RX 6700 XT</a></td>
+                <td class="num text-accent font-medium">30 (menu only)</td>
+                <td class="num text-fg-3">Nov 24, 2026</td>
+                <td class="num text-fg-3">Unmeasured</td>
+              </tr>
+              <tr>
+                <td>XCL</td><td class="text-fg-2 text-xs">Language selection screen</td>
+                <td><a href="/gpu/rtx-3060/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RTX 3060</a></td>
+                <td class="num text-accent font-medium">30 (menu only)</td>
+                <td class="num text-fg-3">Nov 24, 2026</td>
+                <td class="num text-fg-3">Unmeasured</td>
+              </tr>
+              <tr>
+                <td>TuxBox</td><td class="text-fg-2 text-xs">Story intro under Proton (Linux)</td>
+                <td><a href="/gpu/rtx-4070-ti-super/" class="text-fg-2 hover:text-accent no-underline hover:no-underline">RTX 4070 Ti SUPER</a></td>
+                <td class="num text-fg-2">No FPS reported</td>
+                <td class="num text-fg-3">Nov 25, 2026</td>
+                <td class="num text-fg-3">Unmeasured</td>
+              </tr>
+              <tr>
+                <td>vodka</td><td class="text-fg-2 text-xs">Any scenario</td>
+                <td class="text-fg-2">—</td>
+                <td class="num text-fg-2">Unmeasured</td>
+                <td class="num text-fg-3">—</td>
+                <td class="num text-fg-3">Unmeasured</td>
+              </tr>
+              <tr>
+                <td>LarpCity</td><td class="text-fg-2 text-xs">Any scenario</td>
+                <td class="text-fg-2">—</td>
+                <td class="num text-fg-2">Unmeasured</td>
+                <td class="num text-fg-3">—</td>
+                <td class="num text-fg-3">Unmeasured</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-fg-3 mt-3 leading-relaxed">
+          Every dated gta 6 pc benchmark record above links to its GPU page with the full environment. The two
+          "30" figures are the only gta 6 30 fps values on record — both apply to menus or selection screens,
+          never to gameplay. When a December measurement is published with a checkable source, it will be added
+          to the table with its own evidence grade; until then, the December column stays "Unmeasured".
+        </p>
+      </div>
+    </section>
+
+    <!-- Test conditions -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Test Conditions: What Each Record States (and What It Doesn't)</h2>
+      <div class="card p-5">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          A frame-rate figure is only as useful as the conditions around it. Here is exactly what the sourced
+          records provide — and where the evidence is missing, we say so instead of filling the gap.
+        </p>
+        <ul class="mt-3 space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+          <li>
+            <span class="text-fg font-medium">Resolution:</span> unreported for every record in the dataset.
+            None of the sources states the rendering resolution used, so no resolution-controlled comparison is
+            possible.
+          </li>
+          <li>
+            <span class="text-fg font-medium">Graphics settings:</span> unreported for every record. Preset,
+            quality and draw-distance settings are unknown, which is one more reason these figures must not be
+            ranked against each other.
+          </li>
+          <li>
+            <span class="text-fg font-medium">Build version:</span> not recorded for any benchmark. The sources
+            describe builds by project and date rather than by commit or release tag, so a figure cannot be tied
+            to an exact build revision.
+          </li>
+          <li>
+            <span class="text-fg font-medium">Sampling duration:</span> stated for only two records — the ztrx
+            session ran 90+ minutes without a crash on an RTX 3050, and the TuxBox Proton test on an RTX 4070 Ti
+            SUPER ran roughly 10 minutes (the story intro logged at 9m41s before the crash). Every other record
+            has no reported duration.
+          </li>
+          <li>
+            <span class="text-fg font-medium">Reported vs. measured:</span> where a source states a single
+            figure (Belobug's ≈8 FPS, ztrx's 2 FPS, the two 30 FPS menu values), it is a reported figure reviewed
+            from public video or documentation — not an average we measured ourselves. Ranges (5–8, 11–17, 6–10,
+            7–8, 1–3) are the source's reported ranges.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Belobug / ztrx / TuxBox records -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Belobug AMD, ztrx and TuxBox Linux: The Measured Records</h2>
+      <div class="space-y-3">
+        <div class="card p-5">
+          <p class="text-[15px] text-fg font-medium">Belobug AMD fps — RX 9070 XT, open world + mission</p>
+          <p class="text-[14px] text-fg-2 mt-2 leading-relaxed">
+            The belobug amd fps record is the deepest visual result on file: near-console-looking open world and
+            mission gameplay on an AMD Radeon RX 9070 XT 16 GB (Ryzen 7 9800X3D, 64 GB RAM, Windows 11), tested
+            2026-11-25. The tracker's reviewed recording shows roughly 8 FPS; the project README reports 5–7 FPS,
+            dropping lower while driving. The dataset stores the combined reported range as 5–8 FPS with 8 as the
+            reported figure. The build is graded S4 with evidence E3 (community reported — reviewed video, no
+            independent reproduction), and requires about 22 GB RAM and more than 16 GB VRAM. Nothing has been
+            tested on NVIDIA or Intel with this fork.
+            <a href="/projects/belobug/" class="text-info hover:text-accent">Full Belobug verification record →</a>
+          </p>
+        </div>
+        <div class="card p-5">
+          <p class="text-[15px] text-fg font-medium">ztrx fps — RTX 3050, prologue into the first mission</p>
+          <p class="text-[14px] text-fg-2 mt-2 leading-relaxed">
+            The ztrx fps record covers a single developer session of 90+ minutes without a crash on a GeForce
+            RTX 3050 (Windows 11), tested 2026-11-25, playing from Lucia's prologue into Jason's first mission,
+            "Gone Fishing". In-world performance is 1–3 FPS with 2 FPS as the reported figure from the reviewed
+            kill clip. Rendering quality is poor: anything in shadow draws black and bright scenes overexpose.
+            The 90-minute stability session is developer-reported and kept as a separate record.
+            <a href="/projects/ztrx/" class="text-info hover:text-accent">Full ztrx verification record →</a>
+          </p>
+        </div>
+        <div class="card p-5">
+          <p class="text-[15px] text-fg font-medium">TuxBox Linux fps — RTX 4070 Ti SUPER, story intro under Proton</p>
+          <p class="text-[14px] text-fg-2 mt-2 leading-relaxed">
+            The TuxBox Linux record is a progression data point, not a performance one: under Proton on a
+            GeForce RTX 4070 Ti SUPER, the story intro was logged at 9 minutes 41 seconds on 2026-11-25 and then
+            the run crashed, after roughly 10 minutes of testing. <strong>No FPS figure was reported</strong>, and
+            output quality, player control and frame pacing remain unverified — so this row shows "no FPS
+            reported" in every table above rather than an invented number.
+            <a href="/projects/tuxbox/" class="text-info hover:text-accent">Full TuxBox verification record →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- vodka and LarpCity: measured data and gaps -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Vodka and LarpCity Builds: Measured Data and Gaps</h2>
+      <div class="card p-5">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          Both builds are frequently searched this month, so we state the position plainly:
+          <strong>there is no measured vodka fps record and no measured larpcity fps record in our dataset.</strong>
+          No source available to us reports a dated, scenario-specific frame-rate figure for either build, and we
+          do not publish estimates, so both appear as "Unmeasured" in the December table above rather than with a
+          borrowed or inferred number.
+        </p>
+        <p class="text-[14px] text-fg-2 mt-3 leading-relaxed">
+          What would change that: a public run report or recording with a stated scenario, GPU and environment,
+          and a checkable date. When such a source exists, it gets a benchmark record with its own evidence grade
+          and appears here and in the tracker. For the latest verified progress on every build — including any
+          new December entries — use the dated log and the tracker below rather than secondhand FPS quotes.
+        </p>
+        <p class="text-[13px] mt-3">
+          <a href="/timeline/" class="text-info hover:text-accent">Port timeline — every dated stage change →</a>
+          <span class="text-fg-3 mx-2">·</span>
+          <a href="/port-progress/" class="text-info hover:text-accent">Port progress tracker — completion, stage and evidence by build →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Community measurements vs official requirements -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Why Community Measured FPS Is Not Official PC System Requirements</h2>
+      <div class="card p-5">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          Every figure on this page comes from compatibility-research runs of the console build through community
+          layers — single machines, single sessions, unreported settings, tiny samples. That makes them evidence
+          of what one researcher's PC did, not requirements for the game. Rockstar has not announced a PC version
+          of GTA VI, and no official PC system requirements exist; any minimum or recommended GPU, CPU or RAM
+          figure published anywhere today is speculation.
+        </p>
+        <p class="text-[14px] text-fg-2 mt-3 leading-relaxed">
+          Concretely: an 8 FPS open-world run on an RX 9070 XT does not mean the game needs an RX 9070 XT, and a
+          1–3 FPS run on an RTX 3050 does not mean an RTX 3050 is below some threshold. Until Rockstar publishes
+          official specifications, the only honest framing is the one on our
+          <a href="/system-requirements/" class="text-info hover:text-accent">GTA 6 PC system requirements page</a>:
+          official status unknown, community environments documented as data points, nothing extrapolated.
+        </p>
+      </div>
+    </section>
+
+    <!-- Where to verify next -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Verify the Figures Yourself</h2>
+      <div class="card p-5">
+        <ul class="space-y-2 text-[14px]">
+          <li><a href="/gpu/" class="text-info hover:text-accent">GPU database</a> <span class="text-fg-3">— every tested card with its full per-record environment</span></li>
+          <li><a href="/system-requirements/" class="text-info hover:text-accent">GTA 6 PC system requirements</a> <span class="text-fg-3">— the official status and what can actually be measured</span></li>
+          <li><a href="/projects/belobug/" class="text-info hover:text-accent">Belobug project verification</a> <span class="text-fg-3">— evidence grade, reproduction status and source trail for the RX 9070 XT record</span></li>
+          <li><a href="/projects/ztrx/" class="text-info hover:text-accent">ztrx project verification</a> <span class="text-fg-3">— the 90-minute session and first-kill evidence, graded</span></li>
+          <li><a href="/projects/tuxbox/" class="text-info hover:text-accent">TuxBox project verification</a> <span class="text-fg-3">— the Proton story-intro run and its provisional stage</span></li>
+          <li><a href="/timeline/" class="text-info hover:text-accent">Port timeline</a> <span class="text-fg-3">— every dated milestone in order, so you can check what has moved since these records</span></li>
+          <li><a href="/port-progress/" class="text-info hover:text-accent">Port progress tracker</a> <span class="text-fg-3">— compare completion, stage and evidence grade across all tracked builds</span></li>
+        </ul>
+      </div>
+    </section>
   </div>
 </Base>
