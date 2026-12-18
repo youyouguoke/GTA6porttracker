@@ -6,6 +6,7 @@ import {
   projects, STAGES, EVIDENCE, PROJECT_STATUS, fmtDateLong, sourceById,
   benchmarks, gpuById, projectById,
 } from "../../lib/data";
+import type { Benchmark } from "../../lib/types";
 
 // Last-updated: the newest recorded data change across all tracked projects.
 const lastUpdated = projects
@@ -19,6 +20,22 @@ const lastUpdatedLong = fmtDateLong(lastUpdated);
 // December expansion: gameplay benchmark rows only (menu-only records are
 // explained separately in the copy). Derived strictly from the benchmark data.
 const gameplayBenches = benchmarks.filter((b) => !b.menu_only);
+
+// Per-build grouping for the December compatibility-entry table: one block per
+// build, every row carrying its own evidence grade, source link and test date.
+const benchesByProject: { projectId: string; rows: Benchmark[] }[] = (() => {
+  const m = new Map<string, Benchmark[]>();
+  for (const b of benchmarks) {
+    const rows = m.get(b.project_id) ?? [];
+    rows.push(b);
+    m.set(b.project_id, rows);
+  }
+  return [...m.entries()].map(([projectId, rows]) => ({ projectId, rows }));
+})();
+
+const figureOf = (b: Benchmark) =>
+  b.average_fps ?? b.fps_reported
+  ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : null);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -58,6 +75,310 @@ const jsonLd = {
 
     <!-- December 2026 progress expansion -->
     <div class="mt-10 space-y-6">
+      <!-- December bridge panel: per-project verification + S0–S5 + E1–E5 -->
+      <section class="card p-5 sm:p-6" aria-labelledby="december-panel">
+        <h2 id="december-panel" class="text-[20px] font-semibold text-fg leading-snug">
+          December 2026 bridge panel: every event graded on S0–S5 stages and E1–E5 evidence
+        </h2>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          This site verifies project by project: a build only holds a stage (S0–S5) once a dated
+          source has been reviewed, and every claim carries an evidence grade (E1–E5). Each December
+          event below is listed item by item with its reported source, its current grade and the
+          date we last checked it. The December items are community- and tracker-reported and are
+          not yet imported as structured records, so they keep the grade their evidence supports
+          instead of being promoted.
+        </p>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
+          <div>
+            <p class="label-caps mb-2">Stages S0–S5 (verified capabilities)</p>
+            <ul class="space-y-1 text-fg-2">
+              {Object.entries(STAGES).map(([code, s]) => (
+                <li><span class="font-mono font-semibold text-fg">{code}</span> — {s.name}: {s.desc}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p class="label-caps mb-2">Evidence grades E1–E5</p>
+            <ul class="space-y-1 text-fg-2">
+              {Object.entries(EVIDENCE).map(([code, e]) => (
+                <li><span class="font-mono font-semibold text-fg">{code}</span> — {e.name}: {e.desc}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-border-soft">
+          <p class="label-caps mb-2">December 2026 events, item by item (source + last-checked date)</p>
+          <ul class="mt-2 space-y-2 text-[14px] text-fg-2">
+            <li>
+              <span class="font-mono tnum text-fg">2026-12-01</span> — reported removal of the main
+              VIctory repository following a takedown report. Evidence: E3 community-reported
+              (December tracker/community reports; no structured record imported yet).
+              Last checked: 2026-12-18.
+            </li>
+            <li>
+              <span class="font-mono tnum text-fg">2026-12-16</span> — reported publication of a
+              GitHub DMCA notice covering the LarpCity repository network. Evidence: E3
+              community-reported (the notice itself is not yet imported into our takedown records).
+              Last checked: 2026-12-18.
+            </li>
+            <li>
+              <span class="font-mono tnum text-fg">December 2026</span> — externally reported progress
+              estimates circulating for vodka (93.8%) and LarpCity (90.4%). Evidence: E4 unverified —
+              externally reported figures, not our measurements. Last checked: 2026-12-18.
+            </li>
+            <li>
+              <span class="font-mono tnum text-fg">through 2026-11-26</span> — the last structured
+              verification across every tracked project: per-project stages, evidence grades and
+              dated sources (last data change 2026-11-26, graded E1–E3 per project).
+              Last checked: 2026-11-26.
+            </li>
+          </ul>
+        </div>
+        <p class="mt-3 text-[13px] text-fg-2 leading-relaxed">
+          Compare any build's stage, evidence grade and dated sources in the site's
+          <a href="/port-progress/" class="text-info hover:text-accent">project tracker tool</a>, and
+          follow each dated milestone in the <a href="/timeline/" class="text-info hover:text-accent">timeline</a>.
+        </p>
+      </section>
+
+      <!-- 1) December's new projects: vodka and LarpCity -->
+      <section class="card p-5 sm:p-6" aria-labelledby="december-new-projects">
+        <h2 id="december-new-projects" class="text-[20px] font-semibold text-fg leading-snug">
+          December's new projects: vodka and LarpCity — current stage, first source, verification date
+        </h2>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          The vodka gta 6 port and larpcity gta 6 entered the December conversation as the two
+          newest names. Neither has a project record on this site yet, so neither holds a verified
+          stage: stages are only awarded after a dated source has been reviewed. The table records
+          what we can support today — the first reported source for each name, its evidence grade
+          and the date we first checked it.
+        </p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="ttable min-w-[720px]">
+            <thead>
+              <tr><th>Project</th><th>Current stage</th><th>First source</th><th>Evidence grade</th><th>First checked</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-fg">vodka</td>
+                <td class="text-fg-2">No stage awarded — no dated source record imported yet</td>
+                <td class="text-fg-2 text-xs">December 2026 tracker/community reports (93.8% figure reported, not measured)</td>
+                <td class="text-fg-2">E4 — Unverified</td>
+                <td class="font-mono tnum text-fg-2">2026-12-18</td>
+              </tr>
+              <tr>
+                <td class="text-fg">LarpCity</td>
+                <td class="text-fg-2">No stage awarded — no dated source record imported yet</td>
+                <td class="text-fg-2 text-xs">December 2026 tracker/community reports (90.4% figure E4; reported 2026-12-16 DMCA notice E3)</td>
+                <td class="text-fg-2">E3 / E4 (per claim)</td>
+                <td class="font-mono tnum text-fg-2">2026-12-18</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-2 text-[13px] text-fg-2 leading-relaxed">
+          For contrast, every tracked project in the directory below carries a stage and grade
+          verified against dated sources as of 2026-11-26 — see the per-project table under
+          “Evidence grades and last-verified dates”.
+        </p>
+      </section>
+
+      <!-- 2) LarpCity DMCA takedown timeline and follow-up status -->
+      <section class="card p-5 sm:p-6" aria-labelledby="larpcity-dmca-timeline">
+        <h2 id="larpcity-dmca-timeline" class="text-[20px] font-semibold text-fg leading-snug">
+          LarpCity: GitHub DMCA takedown timeline and follow-up status
+        </h2>
+        <ol class="mt-3 space-y-2 text-[14px] text-fg-2 list-decimal list-inside">
+          <li>
+            <span class="font-mono tnum text-fg">2026-12 (early)</span> — larpcity gta 6 reported at
+            90.4% progress in December tracker and community reports. Evidence: E4 unverified
+            (externally reported figure). Last checked: 2026-12-18.
+          </li>
+          <li>
+            <span class="font-mono tnum text-fg">2026-12-16</span> — a GitHub DMCA notice covering
+            the LarpCity repository network was reported published — the gta 6 larpcity dmca.
+            Evidence: E3 community-reported; the notice itself has not yet been imported into our
+            takedown records, so its exact scope is reported rather than independently verified.
+            Last checked: 2026-12-18.
+          </li>
+          <li>
+            <span class="font-mono tnum text-fg">after 2026-12-16</span> — follow-up status: no
+            LarpCity project record exists on this site yet. We will open one only when a dated
+            notice or repository record can be verified. As with Leonida, we do not link to
+            remaining copies or mirrors.
+          </li>
+        </ol>
+        <p class="mt-3 text-[14px] text-fg-2 leading-relaxed">
+          The documented precedent: Take-Two's notice of 2026-11-24 disabled Leonida and 3,007
+          forked repositories — E1 confirmed, because the notice is published in GitHub's public
+          DMCA repository (checked 2026-11-26). We expect the LarpCity notice to be graded the same
+          way once imported and reviewed.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 text-[13px]">
+          <a href="/projects/leonida/" class="text-info hover:text-accent">Leonida — the documented November 24 DMCA takedown record →</a>
+          <a href="/timeline/" class="text-info hover:text-accent">Every dated takedown and milestone in the timeline →</a>
+        </div>
+      </section>
+
+      <!-- 3) December 1 VIctory takedown wave: impact on builds under test -->
+      <section class="card p-5 sm:p-6" aria-labelledby="victory-ban-wave">
+        <h2 id="victory-ban-wave" class="text-[20px] font-semibold text-fg leading-snug">
+          The December 1, 2026 VIctory takedown wave: impact on the builds under test
+        </h2>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          On 2026-12-01, December reports described the main VIctory repository as removed after a
+          takedown report (E3 community-reported, checked 2026-12-18; no structured record
+          imported yet). The code line continued in the public forks this tracker already records.
+          One caveat matters: every fork record below was last verified on 2026-11-26 — before the
+          December report — so the report's effect on these builds is itself unverified.
+        </p>
+        <ul class="mt-3 space-y-1.5 text-[14px]">
+          <li><a href="/projects/belobug/" class="text-info hover:text-accent">Belobug VIctory-Belobug-AMD</a> <span class="text-fg-2">— S4, ~8 FPS on RX 9070 XT (E3; PortWatch VI record + Reddit clip, checked 2026-11-26)</span></li>
+          <li><a href="/projects/victory-7900xtx/" class="text-info hover:text-accent">VIctory-7900XTX (AvatarManz)</a> <span class="text-fg-2">— S4, 11–17 FPS on foot, 6–10 in street chases on RX 7900 XTX (E3; Reddit “Actually playable” + PortWatch VI, checked 2026-11-26)</span></li>
+          <li><a href="/projects/victory-fork/" class="text-info hover:text-accent">victory-fork (hyphennn)</a> <span class="text-fg-2">— S4, corrected ~7–8 FPS in the opening rooms on RTX 4070 (E2 developer-reported; PortWatch VI record, checked 2026-11-26)</span></li>
+          <li><a href="/projects/dexnom-victory/" class="text-info hover:text-accent">DexNom/VIctory</a> <span class="text-fg-2">— S4, ~3 FPS in-world (E3; PortWatch VI record, checked 2026-11-26)</span></li>
+          <li><a href="/projects/vitoriabr/" class="text-info hover:text-accent">VItoriaBr</a> <span class="text-fg-2">— S4, ~4 FPS in-world (E3; PortWatch VI record, checked 2026-11-26)</span></li>
+          <li><a href="/projects/victory/" class="text-info hover:text-accent">Upstream VIctory</a> <span class="text-fg-2">— S4/E2, menus ~30 FPS and first-mission intro at ~1–2 s per frame on RX 6700 XT, developer-reported, checked 2026-11-26 (state before the December takedown report)</span></li>
+        </ul>
+        <p class="mt-2 text-[13px] text-fg-2 leading-relaxed">
+          All figures are single-run, single-machine reports — see the per-build tested entries
+          table below for the underlying records.
+        </p>
+      </section>
+
+      <!-- 4) Tested compatibility entries by build -->
+      <section class="card p-5 sm:p-6" aria-labelledby="compat-by-build">
+        <h2 id="compat-by-build" class="text-[20px] font-semibold text-fg leading-snug">
+          Tested compatibility entries by build — each with its evidence grade
+        </h2>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          Every tested entry in our benchmark records, grouped by build. Each row carries its own
+          evidence grade, source link and test date. Menu-only records stay in the table and are
+          labelled, because a menu FPS figure is never a gameplay FPS figure. vodka and LarpCity
+          have no tested entries: nothing has been sourced for either build yet, so they are absent
+          rather than filled with guesses.
+        </p>
+        <div class="mt-4 space-y-5">
+          {benchesByProject.map(({ projectId, rows }) => {
+            const proj = projectById.get(projectId);
+            return (
+              <div>
+                <h3 class="text-[15px] font-semibold text-fg mb-2">
+                  {proj ? <a href={`/projects/${proj.slug}/`} class="text-fg hover:text-accent">{proj.name}</a> : projectId}
+                </h3>
+                <div class="overflow-x-auto">
+                  <table class="ttable min-w-[720px]">
+                    <thead>
+                      <tr><th>Scenario</th><th>GPU</th><th class="num">Reported figure</th><th>Evidence</th><th>Source</th><th>Tested</th></tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((b) => {
+                        const g = gpuById.get(b.gpu_id);
+                        const srcs = (b.source_ids ?? []).map((id) => sourceById.get(id)).filter(Boolean);
+                        return (
+                          <tr>
+                            <td class="text-fg-2 text-xs">{b.test_scenario ?? "—"}{b.menu_only ? " (menu only)" : ""}</td>
+                            <td class="text-fg-2">{g?.name ?? b.gpu_id}</td>
+                            <td class="num text-accent font-medium">{figureOf(b) ?? "No figure reported"}</td>
+                            <td class="text-fg-2">{b.evidence_level} — {EVIDENCE[b.evidence_level]?.name ?? b.evidence_level}</td>
+                            <td class="text-xs">
+                              {srcs.length
+                                ? srcs.map((s, i) => (
+                                    <span>{i > 0 && " · "}<a href={s!.url} target="_blank" rel="nofollow noopener" class="text-info hover:text-accent">{s!.name} ↗</a></span>
+                                  ))
+                                : "—"}
+                            </td>
+                            <td class="font-mono tnum text-fg-3 text-xs">{b.tested_at?.slice(0, 10) ?? "—"}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <p class="mt-3 text-[13px] text-fg-2 leading-relaxed">
+          Figures are single runs on single machines, never averages across setups. Full scenario
+          detail, drivers and build numbers live on the <a href="/fps/" class="text-info hover:text-accent">FPS page</a>.
+        </p>
+      </section>
+
+      <!-- 5) Date cross-check with /timeline -->
+      <section class="card p-5 sm:p-6" aria-labelledby="timeline-crosscheck">
+        <h2 id="timeline-crosscheck" class="text-[20px] font-semibold text-fg leading-snug">
+          Date cross-check with the port timeline
+        </h2>
+        <p class="mt-2 text-[14px] text-fg-2 leading-relaxed">
+          How the December dates line up against the dated record this site already holds. The
+          November dates come from reviewed project records and the published DMCA notice; the
+          December dates are reported only and are not yet entries in the updates log that powers
+          the <a href="/timeline/" class="text-info hover:text-accent">timeline</a>.
+        </p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="ttable min-w-[760px]">
+            <thead>
+              <tr><th>Date</th><th>Event</th><th>Evidence grade</th><th>Source (checked)</th><th>Status on /timeline</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-mono tnum text-fg-2">2026-11-23</td>
+                <td class="text-fg-2">Leonida goes offline: repository deleted, Discord gone, developer quits</td>
+                <td class="text-fg-2">E2 — Developer Reported</td>
+                <td class="text-xs text-fg-2">Project record (checked 2026-11-26)</td>
+                <td class="text-fg-2"><a href="/projects/leonida/" class="text-info hover:text-accent">Project page</a></td>
+              </tr>
+              <tr>
+                <td class="font-mono tnum text-fg-2">2026-11-24</td>
+                <td class="text-fg-2">Take-Two DMCA notice disables Leonida and 3,007 forks</td>
+                <td class="text-fg-2">E1 — Confirmed (published notice)</td>
+                <td class="text-xs text-fg-2">GitHub DMCA repository (checked 2026-11-26)</td>
+                <td class="text-fg-2"><a href="/projects/leonida/" class="text-info hover:text-accent">Project page</a></td>
+              </tr>
+              <tr>
+                <td class="font-mono tnum text-fg-2">2026-11-24</td>
+                <td class="text-fg-2">XCL issue #646: language-selection screen at ~30 FPS (RTX 3060, Windows 10)</td>
+                <td class="text-fg-2">E3 — Community Reported</td>
+                <td class="text-xs text-fg-2">XCL issue #646 (checked 2026-11-26)</td>
+                <td class="text-fg-2"><a href="/projects/xcl/" class="text-info hover:text-accent">Project page</a></td>
+              </tr>
+              <tr>
+                <td class="font-mono tnum text-fg-2">2026-11-25</td>
+                <td class="text-fg-2">Community test reports: Belobug ~8 FPS on RX 9070 XT; ztrx first in-mission kill; VIctory-7900XTX 11–17 FPS</td>
+                <td class="text-fg-2">E3 — Community Reported</td>
+                <td class="text-xs text-fg-2">Reddit clips + PortWatch VI records (checked 2026-11-26)</td>
+                <td class="text-fg-2"><a href="/projects/belobug/" class="text-info hover:text-accent">Belobug</a> · <a href="/projects/ztrx/" class="text-info hover:text-accent">ztrx</a> · <a href="/projects/victory-7900xtx/" class="text-info hover:text-accent">7900XTX</a></td>
+              </tr>
+              <tr>
+                <td class="font-mono tnum text-fg-2">2026-11-26</td>
+                <td class="text-fg-2">Evidence audits: Belobug and ztrx downgraded E1 → E3</td>
+                <td class="text-fg-2">E3 — editorial audit on dated records</td>
+                <td class="text-xs text-fg-2">Project stage history (checked 2026-11-26)</td>
+                <td class="text-fg-2"><a href="/projects/belobug/" class="text-info hover:text-accent">Belobug</a> · <a href="/projects/ztrx/" class="text-info hover:text-accent">ztrx</a></td>
+              </tr>
+              <tr>
+                <td class="font-mono tnum text-fg-2">2026-12-01</td>
+                <td class="text-fg-2">Reported removal of the main VIctory repository after a takedown report</td>
+                <td class="text-fg-2">E3 — community-reported</td>
+                <td class="text-xs text-fg-2">December tracker/community reports (checked 2026-12-18)</td>
+                <td class="text-fg-2">Not yet — no structured source imported</td>
+              </tr>
+              <tr>
+                <td class="font-mono tnum text-fg-2">2026-12-16</td>
+                <td class="text-fg-2">Reported GitHub DMCA notice covering the LarpCity repository network</td>
+                <td class="text-fg-2">E3 — community-reported</td>
+                <td class="text-xs text-fg-2">December tracker/community reports (checked 2026-12-18)</td>
+                <td class="text-fg-2">Not yet — no structured source imported</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-2 text-xs text-fg-3 leading-relaxed">
+          December rows enter the timeline only once a dated source has been reviewed and imported —
+          the same bar every existing entry passed.
+        </p>
+      </section>
       <!-- 1) December progress at a glance -->
       <section class="card p-5 sm:p-6" aria-labelledby="december-glance">
         <h2 id="december-glance" class="text-[20px] font-semibold text-fg leading-snug">
