@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import Chips from "../../components/Chips.astro";
 import RangeBars from "../../components/RangeBars.astro";
-import { benchmarks, gpuById, projectById, gpuFpsRows, fmtDateLong } from "../../lib/data";
+import { benchmarks, gpuById, projectById, gpuFpsRows, fmtDateLong, EVIDENCE, sourceById } from "../../lib/data";
 import { getUi } from "../../i18n";
 import { localizedPath } from "../../i18n/routes";
 
@@ -126,6 +126,117 @@ const jsonLd = {
         </div>
       </section>
     )}
+
+    <!-- 12 月帧率总览 -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">12 月各构建按 GPU 的实测帧率总览（含 vodka 与 LarpCity 构建）</h2>
+      <div class="card p-5">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          数据集中所有带日期的 GTA 6 PC FPS 实测记录均来自下方 2026 年 11 月 24–25 日的测试，逐条按构建、GPU 与场景列出。
+          截至最近一次核验，<strong>所有构建（包括本月热议的 vodka 与 LarpCity 构建）均没有 2026 年 12 月的实测帧率记录</strong>，
+          因此它们的 12 月状态标注为「缺测」，绝不以估算填充。来源未提供的驱动版本与构建号一律标注「未记录」。
+        </p>
+        <div class="overflow-x-auto mt-4">
+          <table class="ttable min-w-[1100px]">
+            <thead>
+              <tr>
+                <th>构建</th><th>场景</th><th>GPU</th><th>驱动</th><th>构建号</th>
+                <th class="num">实测 FPS</th><th>证据</th><th class="num">测试日期</th><th class="num">核验日期</th><th>来源</th><th class="num">12 月状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sorted.map((b) => {
+                const g = gpuById.get(b.gpu_id);
+                const p = projectById.get(b.project_id);
+                const src = sourceById.get(b.source_ids?.[0] ?? "");
+                const fps = b.average_fps ?? b.fps_reported ?? (b.minimum_fps != null && b.maximum_fps != null ? `${b.minimum_fps}–${b.maximum_fps}` : "未报告 FPS");
+                const range = b.minimum_fps != null && b.maximum_fps != null && (b.average_fps != null || b.fps_reported != null) && b.minimum_fps !== b.fps_reported ? `（${b.minimum_fps}–${b.maximum_fps}）` : "";
+                return (
+                  <tr>
+                    <td>{p?.name ?? b.project_id}</td>
+                    <td class="text-fg-2 text-xs">
+                      {b.test_scenario}
+                      {b.menu_only && <span class="chip chip-neutral ml-2">仅菜单/画面</span>}
+                    </td>
+                    <td>
+                      {g ? <a href={localizedPath(`/gpu/${g.slug}/`, "zh")} class="text-fg-2 hover:text-accent no-underline hover:no-underline">{g.name}</a> : <span class="text-fg-2">—</span>}
+                    </td>
+                    <td class="text-fg-3 text-xs">{b.driver_version ?? "未记录"}</td>
+                    <td class="text-fg-3 text-xs">未记录</td>
+                    <td class="num text-accent font-medium">{fps}{range}</td>
+                    <td><Chips evidence={b.evidence_level} withName={false} lang="zh" /></td>
+                    <td class="num text-fg-3">{fmtDateLong(b.tested_at, "zh-CN")}</td>
+                    <td class="num text-fg-3">{fmtDateLong(b.collected_at, "zh-CN")}</td>
+                    <td>
+                      {src ? <a href={src.url} target="_blank" rel="nofollow noopener" class="text-fg-3 hover:text-fg-2 text-xs">{src.publisher ?? src.name} ↗</a> : <span class="text-fg-3 text-xs">—</span>}
+                    </td>
+                    <td class="num text-fg-3">缺测</td>
+                  </tr>
+                );
+              })}
+              <tr>
+                <td>vodka</td><td class="text-fg-2 text-xs">任意场景</td>
+                <td class="text-fg-2">—</td><td class="text-fg-3 text-xs">—</td><td class="text-fg-3 text-xs">—</td>
+                <td class="num text-fg-2">缺测</td>
+                <td class="text-fg-3 text-xs">—</td><td class="num text-fg-3">—</td><td class="num text-fg-3">—</td><td class="text-fg-3 text-xs">—</td>
+                <td class="num text-fg-3">缺测</td>
+              </tr>
+              <tr>
+                <td>LarpCity</td><td class="text-fg-2 text-xs">任意场景</td>
+                <td class="text-fg-2">—</td><td class="text-fg-3 text-xs">—</td><td class="text-fg-3 text-xs">—</td>
+                <td class="num text-fg-2">缺测</td>
+                <td class="text-fg-3 text-xs">—</td><td class="num text-fg-3">—</td><td class="num text-fg-3">—</td><td class="text-fg-3 text-xs">—</td>
+                <td class="num text-fg-3">缺测</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-fg-3 mt-3 leading-relaxed">
+          表中的「30」是仅有的两条 30 FPS 记录，均只适用于菜单或选择画面，绝不代表游戏内表现。
+          一旦有带可核查来源的 12 月实测数据发布，将连同其证据等级加入本表。各构建带日期的进展（含 12 月新增条目）见
+          <a href={localizedPath("/timeline/", "zh")} class="text-info hover:text-accent">移植时间线</a>，逐项目核验详情见
+          <a href={localizedPath("/projects/", "zh")} class="text-info hover:text-accent">项目页</a>。
+        </p>
+      </div>
+    </section>
+
+    <!-- 证据分级承接面板 -->
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">每条实测 GPU 记录的证据分级（E1–E5）</h2>
+      <div class="card p-5">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          本页每条实测记录都带有一个 E1–E5 证据等级与记录的上次核验日期（逐条见上方表格与对应项目页）。
+          本站不做实验室自测；分级只描述每条数据可公开核查的程度。
+        </p>
+        <ul class="mt-4 space-y-3">
+          <li class="flex items-start gap-3">
+            <span class="shrink-0 mt-0.5"><Chips evidence="E1" withName={false} lang="zh" /></span>
+            <span><span class="block text-[14px] text-fg font-medium">E1 已确认</span><span class="block text-[13px] text-fg-2 leading-relaxed">公开证据已被独立复现，并经人工核对</span></span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="shrink-0 mt-0.5"><Chips evidence="E2" withName={false} lang="zh" /></span>
+            <span><span class="block text-[14px] text-fg font-medium">E2 开发者报告</span><span class="block text-[13px] text-fg-2 leading-relaxed">来自开发者、可追溯的测试或演示</span></span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="shrink-0 mt-0.5"><Chips evidence="E3" withName={false} lang="zh" /></span>
+            <span><span class="block text-[14px] text-fg font-medium">E3 社区报告</span><span class="block text-[13px] text-fg-2 leading-relaxed">社区用户的公开测试报告</span></span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="shrink-0 mt-0.5"><Chips evidence="E4" withName={false} lang="zh" /></span>
+            <span><span class="block text-[14px] text-fg font-medium">E4 未验证</span><span class="block text-[13px] text-fg-2 leading-relaxed">目前无法核实的说法或线索</span></span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="shrink-0 mt-0.5"><Chips evidence="E5" withName={false} lang="zh" /></span>
+            <span><span class="block text-[14px] text-fg font-medium">E5 有争议</span><span class="block text-[13px] text-fg-2 leading-relaxed">来源相互冲突或证据存在争议</span></span>
+          </li>
+        </ul>
+        <p class="text-[13px] text-fg-2 mt-4 leading-relaxed">
+          各构建带日期的阶段与证据历史（含 12 月新增条目）见
+          <a href={localizedPath("/timeline/", "zh")} class="text-info hover:text-accent">移植时间线</a>与各
+          <a href={localizedPath("/projects/", "zh")} class="text-info hover:text-accent">项目核验页</a>。
+        </p>
+      </div>
+    </section>
 
     <section class="mt-8">
       <h2 class="text-[22px] font-semibold text-fg mb-3">阅读规则</h2>
