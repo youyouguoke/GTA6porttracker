@@ -39,10 +39,25 @@ const jsonLd = {
       GTA VI PC Port Progress
     </h1>
     <p class="mt-3 text-[15px] text-fg-2 max-w-2xl leading-relaxed">
-      Where community PC port efforts actually stand — grouped by reported stage, never by guessed
-      completion percentages. Each entry links to its full evidence record, and the
-      <a href="/timeline/" class="text-info hover:text-accent">full port timeline</a> shows how each stage was reached.
+      This gta 6 pc port progress tracker grades every build on the site's S0–S5 stages, E1–E5 evidence levels and a last-checked date, so you can compare port progress without trusting guessed completion percentages.
     </p>
+
+    <!-- On-page tracker tool: filter builds by name; visible at 320×568 and on desktop -->
+    <div class="card mt-6 p-4 sm:p-5">
+      <p class="label-caps mb-2">Search this tracker</p>
+      <input
+        id="port-filter"
+        type="search"
+        class="input-dark"
+        placeholder="Filter builds — e.g. victory, ztrx, vodka..."
+        autocomplete="off"
+        aria-label="Filter tracked builds by name"
+      />
+      <p id="port-filter-empty" class="hidden text-xs text-fg-3 mt-2">
+        No tracked build matches that name — try the full
+        <a href="/projects/" class="text-info hover:text-accent">project directory</a>.
+      </p>
+    </div>
 
     <!-- Prominent tracker entry -->
     <div class="card mt-6 p-4 sm:p-5 border-[#384b60]">
@@ -81,7 +96,7 @@ const jsonLd = {
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {group.items.map((p) => (
-              <article class="card p-4 hover:border-[#384b60] transition-colors">
+              <article class="card p-4 hover:border-[#384b60] transition-colors" data-port-build={p.name.toLowerCase()}>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                   <a href={`/projects/${p.slug}/`} class="text-[15px] font-semibold text-fg hover:text-accent no-underline hover:no-underline">
                     {p.name}
@@ -104,6 +119,194 @@ const jsonLd = {
         too — if a repository goes offline or a claim is disputed, we record that. For the full event
         timeline see the <a href="/timeline/" class="text-info hover:text-accent">gta 6 pc port timeline</a> and <a href="/updates/">Updates</a>; for how stages are verified see <a href="/methodology/">Methodology</a>.
       </p>
+    </div>
+
+    <!-- December progress expansion: required sections in order -->
+    <div class="mt-10 space-y-8">
+      <section aria-labelledby="dec-at-a-glance">
+        <h2 id="dec-at-a-glance" class="text-[20px] font-semibold text-fg mb-3">December 2026 progress at a glance: stage + evidence + date</h2>
+        <div class="card overflow-x-auto">
+          <table class="ttable min-w-[640px]">
+            <thead>
+              <tr><th>Build</th><th>Stage</th><th>Evidence</th><th>Last checked</th></tr>
+            </thead>
+            <tbody>
+              {projects.map((p) => (
+                <tr>
+                  <td><a href={`/projects/${p.slug}/`} class="text-fg font-medium hover:text-accent no-underline hover:no-underline">{p.name}</a></td>
+                  <td class="text-fg-2">{p.current_stage} — {STAGES[p.current_stage].name}</td>
+                  <td class="text-fg-2">{p.evidence_level}</td>
+                  <td class="font-mono tnum text-fg-3">{fmtDateLong(p.verified_at)}</td>
+                </tr>
+              ))}
+              <tr>
+                <td class="text-fg">vodka</td>
+                <td class="text-fg-2">No stage awarded — no dated source imported yet</td>
+                <td class="text-fg-2">E4 — Unverified</td>
+                <td class="font-mono tnum text-fg-3">2026-12-18</td>
+              </tr>
+              <tr>
+                <td class="text-fg">LarpCity</td>
+                <td class="text-fg-2">No stage awarded — no dated source imported yet</td>
+                <td class="text-fg-2">E4 / E3 (per claim)</td>
+                <td class="font-mono tnum text-fg-3">2026-12-18</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="vodka-larpcity">
+        <h2 id="vodka-larpcity" class="text-[20px] font-semibold text-fg mb-3">Latest progress: vodka and LarpCity</h2>
+        <div class="card p-5">
+          <p class="text-[13px] text-fg-2 leading-relaxed">\            December tracker and community reports circulate 93.8% progress for the vodka build and 90.4% for
+            LarpCity. Those are externally reported estimates, graded E4 (unverified) — neither build has a dated,
+            sourced run we can review, so neither holds a stage on this tracker. For LarpCity, a GitHub DMCA notice
+            covering its repository network was reported published on December 16, 2026 (E3, community-reported;
+            the notice is not yet imported into our takedown records). Last checked: 2026-12-18.
+          </p>
+          <p class="text-[13px] text-fg-2 leading-relaxed mt-3">
+            As with Leonida, we do not link to remaining copies or mirrors. When a dated, sourced run is published
+            for either build, it will be graded like every other project here.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="victory-branches">
+        <h2 id="victory-branches" class="text-[20px] font-semibold text-fg mb-3">VIctory branches after the December 1, 2026 takedown report</h2>
+        <div class="card p-5">
+          <p class="text-[13px] text-fg-2 leading-relaxed">
+            On December 1, 2026, December reports described the main VIctory repository as removed after a takedown
+            report (E3, community-reported, checked 2026-12-18; no structured record imported yet). The code line
+            continued in the public forks this tracker already records — each verified against dated sources on
+            2026-11-26, i.e. before the December report:
+          </p>
+          <ul class="mt-3 space-y-1.5 text-[13px] text-fg-2 list-disc pl-5">
+            <li><a href="/projects/belobug/" class="text-info hover:text-accent">Belobug VIctory-Belobug-AMD</a> — S4, ~8 FPS reported on RX 9070 XT (E3)</li>
+            <li><a href="/projects/victory-7900xtx/" class="text-info hover:text-accent">VIctory-7900XTX (AvatarManz)</a> — S4, 11–17 FPS on foot on RX 7900 XTX (E3)</li>
+            <li><a href="/projects/victory-fork/" class="text-info hover:text-accent">victory-fork (hyphennn)</a> — S4, corrected ~7–8 FPS in the opening rooms on RTX 4070 (E2)</li>
+            <li><a href="/projects/dexnom-victory/" class="text-info hover:text-accent">DexNom/VIctory</a> — S4, ~3 FPS reported in-world (E3)</li>
+            <li><a href="/projects/vitoriabr/" class="text-info hover:text-accent">VItoriaBr</a> — S4, ~4 FPS reported in-world (E3)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="fps-vs-progress">
+        <h2 id="fps-vs-progress" class="text-[20px] font-semibold text-fg mb-3">FPS vs progress by build</h2>
+        <div class="card overflow-x-auto">
+          <table class="ttable min-w-[680px]">
+            <thead>
+              <tr><th>Build</th><th>Stage</th><th>Reported figure</th><th>Evidence</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="text-fg">Belobug VIctory-Belobug-AMD</td><td class="text-fg-2">S4</td><td class="num text-accent">~8 FPS (README: 5–7)</td><td class="text-fg-2">E3</td></tr>
+              <tr><td class="text-fg">VIctory-7900XTX</td><td class="text-fg-2">S4</td><td class="num text-accent">11–17 on foot / 6–10 in chases</td><td class="text-fg-2">E3</td></tr>
+              <tr><td class="text-fg">victory-fork</td><td class="text-fg-2">S4</td><td class="num text-accent">~7–8 FPS opening rooms</td><td class="text-fg-2">E2</td></tr>
+              <tr><td class="text-fg">ztrx</td><td class="text-fg-2">S4</td><td class="num text-accent">1–3 FPS in-world</td><td class="text-fg-2">E3 (kill clip) / E2 (90-min session)</td></tr>
+              <tr><td class="text-fg">DexNom/VIctory</td><td class="text-fg-2">S4</td><td class="num text-accent">~3 FPS in-world</td><td class="text-fg-2">E3</td></tr>
+              <tr><td class="text-fg">VItoriaBr</td><td class="text-fg-2">S4</td><td class="num text-accent">~4 FPS in-world</td><td class="text-fg-2">E3</td></tr>
+              <tr><td class="text-fg">VIctory</td><td class="text-fg-2">S4</td><td class="num text-accent">Menus ~30 FPS; intro 1–2 s/frame</td><td class="text-fg-2">E2</td></tr>
+              <tr><td class="text-fg">XCL</td><td class="text-fg-2">S3</td><td class="num text-accent">~30 FPS (language screen only)</td><td class="text-fg-2">E3</td></tr>
+              <tr><td class="text-fg">TuxBox</td><td class="text-fg-2">S2</td><td class="num">Story intro logged, no FPS figure</td><td class="text-fg-2">E3</td></tr>
+              <tr><td class="text-fg">vodka</td><td class="text-fg-2">None awarded</td><td class="num">Unmeasured</td><td class="text-fg-2">E4</td></tr>
+              <tr><td class="text-fg">LarpCity</td><td class="text-fg-2">None awarded</td><td class="num">Unmeasured</td><td class="text-fg-2">E4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-fg-3 mt-2 leading-relaxed">
+          Figures are the developers' or the original tracker's reported numbers — single runs on single machines,
+          never averages across setups, and menu figures are never gameplay figures.
+        </p>
+      </section>
+
+      <section aria-labelledby="stage-not-completion">
+        <h2 id="stage-not-completion" class="text-[20px] font-semibold text-fg mb-3">How to read progress: a stage is not completion</h2>
+        <div class="card p-5">
+          <p class="text-[13px] text-fg-2 leading-relaxed">
+            S0–S5 mark verified capabilities — what a build has publicly been shown to do — not a percentage of a
+            finished product. E1–E5 mark how much you should trust each claim: E1 independently confirmed, E2
+            developer-reported, E3 community-reported, E4 unverified, E5 disputed. A stage can move backwards when a
+            repository goes offline or a claim is disputed, and every stage above S1 currently rests on E2–E3
+            evidence. We never publish completion percentages of our own; reported percentages are labelled as such.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="dated-sources">
+        <h2 id="dated-sources" class="text-[20px] font-semibold text-fg mb-3">Dated sources and last-checked dates</h2>
+        <div class="card p-5">
+          <ul class="text-[13px] text-fg-2 leading-relaxed list-disc pl-5 space-y-2">
+            <li>Structured verification across every tracked project: per-project stages, evidence grades and dated sources, last data change 2026-11-26 (E1–E3 per project).</li>
+            <li>December 1, 2026 — reported removal of the main VIctory repository: E3, last checked 2026-12-18.</li>
+            <li>December 16, 2026 — reported GitHub DMCA notice covering the LarpCity repository network: E3, last checked 2026-12-18.</li>
+            <li>December 2026 — reported vodka (93.8%) and LarpCity (90.4%) figures: E4, last checked 2026-12-18.</li>
+            <li>Official PC status: no PC version announced; last checked <span class="font-mono tnum">{fmtDateLong(lastChecked)}</span>. Newest reviewed community update: <span class="font-mono tnum">{fmtDateLong(newestUpdate)}</span>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="port-faq">
+        <h2 id="port-faq" class="text-[20px] font-semibold text-fg mb-3">Frequently asked questions</h2>
+        <div class="card divide-y divide-border-soft">
+          <details class="group">
+            <summary class="px-4 sm:px-5 py-4 cursor-pointer text-[14px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+              What is the current GTA 6 PC port progress?
+              <span class="text-fg-3 group-open:rotate-45 transition-transform text-lg leading-none shrink-0">+</span>
+            </summary>
+            <p class="px-4 sm:px-5 pb-4 text-[13px] text-fg-2 leading-relaxed">
+              The furthest verified results are S4 — in-game movement at roughly 1–17 FPS with visual defects — held
+              by several VIctory-based builds and the private CGBJ build. No project has reached S5, and Rockstar has
+              announced no PC version.
+            </p>
+          </details>
+          <details class="group">
+            <summary class="px-4 sm:px-5 py-4 cursor-pointer text-[14px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+              Are the vodka 93.8% and LarpCity 90.4% figures real?
+              <span class="text-fg-3 group-open:rotate-45 transition-transform text-lg leading-none shrink-0">+</span>
+            </summary>
+            <p class="px-4 sm:px-5 pb-4 text-[13px] text-fg-2 leading-relaxed">
+              They are externally reported estimates graded E4 (unverified): no dated, sourced run supports either
+              figure, so neither build holds a stage here. LarpCity was additionally reported covered by a GitHub
+              DMCA notice on December 16, 2026 (E3).
+            </p>
+          </details>
+          <details class="group">
+            <summary class="px-4 sm:px-5 py-4 cursor-pointer text-[14px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+              Does S4 mean the port is playable?
+              <span class="text-fg-3 group-open:rotate-45 transition-transform text-lg leading-none shrink-0">+</span>
+            </summary>
+            <p class="px-4 sm:px-5 pb-4 text-[13px] text-fg-2 leading-relaxed">
+              No. S4 means in-game movement was publicly shown, at 1–17 FPS with defects. Stages are verified
+              capabilities, not completion — nothing here is a finished, playable GTA VI on PC.
+            </p>
+          </details>
+          <details class="group">
+            <summary class="px-4 sm:px-5 py-4 cursor-pointer text-[14px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+              Where can I download any of these builds?
+              <span class="text-fg-3 group-open:rotate-45 transition-transform text-lg leading-none shrink-0">+</span>
+            </summary>
+            <p class="px-4 sm:px-5 pb-4 text-[13px] text-fg-2 leading-relaxed">
+              Nowhere on this site: we host no files and link only to public repositories and dated sources. Every
+              "GTA VI for PC" download offered elsewhere is fake, and some steal accounts.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section aria-labelledby="port-links">
+        <h2 id="port-links" class="text-[20px] font-semibold text-fg mb-3">→ Project directory and timeline</h2>
+        <div class="card p-5 border-[#384b60]">
+          <p class="text-[13px] text-fg-2 leading-relaxed">
+            Every build above links to its full evidence record in the project directory, and every dated milestone
+            sits on the timeline.
+          </p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="/projects/" class="btn-primary no-underline hover:no-underline">Project directory →</a>
+            <a href="/timeline/" class="btn-secondary no-underline hover:no-underline">Full port timeline</a>
+            <a href="/updates/" class="btn-secondary no-underline hover:no-underline">Updates log</a>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- Expanded status sections -->
@@ -180,21 +383,22 @@ const jsonLd = {
         </div>
       </section>
 
-      <section>
-        <h2 class="text-[20px] font-semibold text-fg mb-3">Open the full tracker</h2>
-        <div class="card p-5 border-[#384b60]">
-          <p class="text-[13px] text-fg-2 leading-relaxed">
-            This page summarizes; the full tracker holds the complete record. Use it to verify the
-            official PC status and every community port claim by time and source — each project's
-            stage history, evidence grade, verification notes and dated sources.
-          </p>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <a href="/" class="btn-primary no-underline hover:no-underline">Open the tracker table →</a>
-            <a href="/timeline/" class="btn-secondary no-underline hover:no-underline">Dated timeline</a>
-            <a href="/updates/" class="btn-secondary no-underline hover:no-underline">Updates log</a>
-          </div>
-        </div>
-      </section>
+
     </div>
   </div>
+
+  <script>
+    const input = document.getElementById("port-filter") as HTMLInputElement;
+    const empty = document.getElementById("port-filter-empty");
+    input?.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll<HTMLElement>("[data-port-build]").forEach((el) => {
+        const hit = !q || (el.dataset.portBuild ?? "").includes(q);
+        el.style.display = hit ? "" : "none";
+        if (hit) shown++;
+      });
+      empty?.classList.toggle("hidden", shown > 0);
+    });
+  </script>
 </Base>
