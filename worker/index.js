@@ -135,9 +135,10 @@ async function handleSettings(request, env) {
     } catch {
       // Optional: an older database without the clarity row still serves the tags.
     }
-    // Adsterra settings (Social Bar script URL, 728x90 banner key) are stored
-    // the same way (migrations/0003_ads_settings.sql); optional so an older
-    // database without that row still serves analytics tags.
+    // Adsterra settings (Social Bar script URL, 728x90 banner key, Smartlink,
+    // 320x50 banner and Native Banner) are stored the same way
+    // (migrations/0003_ads_settings.sql, migrations/0007_adsterra_native_banner.sql);
+    // optional so an older database without that row still serves analytics tags.
     let adSettings = null;
     try {
       const adRow = await env.DB.prepare(
