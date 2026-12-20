@@ -23,8 +23,24 @@
       "html": "<p>阶段判定：S4 — 游戏内移动，证据等级 E3（社区报告），项目状态为活跃；最近核验日期 2026-11-26（来源：<a href=\"https://portwatchvi.com/project-history#record-avatarmanz\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI — VIctory-7900XTX 记录</a>）。</p><p>帧数：在 AMD Radeon RX 7900 XTX 上，户外步行约 11–17 FPS，繁忙街道追逐场景降至 6–10 FPS 并偶有长帧——均为 README 报告数字（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">仓库 README</a>）。一段标题为“Actually playable”的公开 Reddit 片段记录了该构建的运行（来源：<a href=\"https://www.reddit.com/r/FitGirlRepack/comments/1y5k8xu/actually_playable/\" target=\"_blank\" rel=\"nofollow noopener\">r/FitGirlRepack 视频帖</a>）。注意：视频公开可见，但尚无第三方在独立硬件上复现，因此证据等级为 E3 而非 E1（来源：<a href=\"https://portwatch-vi.xyz/\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI 原始追踪器</a>）。</p><p>已知遗留问题：户外树木、植被和远处建筑闪烁，室内画面偏暗（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">仓库 README</a>）。</p>"
     },
     {
+      "heading": "与其他分支对比（同一显卡下 vs VIctory、Belobug）",
+      "html": "<p>搜索 <strong>victory-7900xtx 对比 victory</strong> 的读者通常想知道：同样以 VIctory 为基础，AvatarManz 的分支到底强在哪里。先说明一点：三者并不在同一块显卡上直接对决——公开记录里，avatarmanz victory-7900xtx 的全部数据来自 RX 7900 XTX，上游 VIctory 来自 RX 6700 XT，Belobug 的 VIctory-Belobug-AMD 来自 RX 9070 XT，因此任何对比都只是近似参照，而非受控测试（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">avatarmanz/victory-7900xtx README</a>；<a href=\"https://portwatchvi.com/project-history#record-avatarmanz\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI 记录</a>）。</p><p>大致画像：上游 VIctory 在 RX 6700 XT 上停留在菜单 30 FPS、世界内约 1 FPS，且 README 仍声明不可游玩；VIctory-7900XTX 在更强的 RX 7900 XTX 上做到了户外步行 11–17 FPS 的游戏内移动，是三者中目前唯一被记录为“Actually playable”的公开构建；Belobug 的分支以视觉走得更远著称（接近主机观感的开放世界、光线追踪声明），但帧率约 8 FPS 且硬件门槛更高（约 22 GB 内存、超过 16 GB 显存）。三者同为 S4 阶段、E3 证据等级，都尚未获得独立复现（来源：<a href=\"https://portwatch-vi.xyz/\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI 原始追踪器</a>）。</p>"
+    },
+    {
+      "heading": "分场景 FPS 明细表（步行/街道/追逐/室内）",
+      "html": "<p>想知道 <strong>victory-7900xtx fps</strong> 具体是什么水平，可以按场景拆开看。所有数字均为 README 报告值，来自在 <strong>victory on an rx 7900 xtx</strong> 上的公开运行记录，不是我们实测的平均值：</p><table><thead><tr><th>场景</th><th>报告 FPS</th><th>备注</th></tr></thead><tbody><tr><td>户外步行</td><td>11–17</td><td>该构建的最佳场景，Reddit 片段“Actually playable”记录的主要画面（来源：<a href=\"https://www.reddit.com/r/FitGirlRepack/comments/1y5k8xu/actually_playable/\" target=\"_blank\" rel=\"nofollow noopener\">r/FitGirlRepack 视频帖</a>）</td></tr><tr><td>繁忙街道</td><td>6–10</td><td>随人群与车辆密度下降</td></tr><tr><td>追逐场景</td><td>6–10</td><td>偶有长帧，帧间隔不稳（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">仓库 README</a>）</td></tr><tr><td>室内</td><td>无单独报告值</td><td>README 未给出独立数字，仅描述室内画面偏暗；我们不推测具体帧数</td></tr></tbody></table><p>这些场景数值在追踪器中按方法论保持分开记录，不同场景的帧数从不合并（来源：<a href=\"https://portwatch-vi.xyz/\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI 原始追踪器</a>）。</p>"
+    },
+    {
+      "heading": "已知问题与复现情况",
+      "html": "<p>已知问题：户外树木、植被和远处建筑闪烁；室内画面偏暗；追逐场景偶有长帧。这些均来自仓库 README 的自述（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">仓库 README</a>）。</p><p>复现情况：目前没有第三方在独立硬件上重新运行过该构建，证据等级因此为 E3（社区报告）而非 E1。公开可核验的证据是一段 Reddit 视频，加上 README 中的帧数自述；视频公开可见并不等于已复现（来源：<a href=\"https://portwatch-vi.xyz/\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI 原始追踪器</a>）。若日后有独立测试者公布自己的运行结果，本页与追踪器会同步更新。</p>"
+    },
+    {
+      "heading": "常见问题：能玩吗、值得试吗、需要什么配置",
+      "html": "<p><strong>能玩吗？</strong>按公开记录，它做到了游戏内移动（S4）：在 RX 7900 XTX 上步行 11–17 FPS、追逐 6–10 FPS，开发者称之为“Actually playable”。但这是远低于可流畅游玩标准的帧率，且只有单机单卡的报告，尚无独立复现——不能等同于“GTA VI 出了 PC 版”。本站不托管、不链接任何游戏文件（来源：<a href=\"https://portwatch-vi.xyz/\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI</a>）。</p><p><strong>值得试吗？</strong>如果你持有 RX 7900 XTX 并愿意自行构建、接受闪烁与长帧，它目前是 VIctory 系分支中报告帧数最高的一个；其他显卡上没有任何公开数据，我们不推测表现。构建与运行步骤以仓库 README 为准（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">avatarmanz/VIctory-7900XTX README</a>）。</p><p><strong>需要什么配置？</strong>公开测试环境是 Windows 平台 + AMD Radeon RX 7900 XTX，技术路线为兼容层 + VIctory fork。README 未列出完整的 CPU、内存与显存要求，因此我们只记录已证实的那部分；想要准确配置清单，请以仓库 README 最新说明为准。</p>"
+    },
+    {
       "heading": "在追踪器里看它的最新状态",
-      "html": "<p>本页数字会随核验更新而过时。想看 avatarmanz/victory-7900xtx（VIctory-7900XTX）在站内追踪器中的最新进度与帧数记录，请前往 <a href=\"/zh/port-progress\">GTA VI PC 移植进度追踪器</a>，那里按阶段与证据等级实时汇总所有公开构建的状态。</p>"
+      "html": "<p>本页数字会随核验更新而过时。请使用本站的项目核验面板查看该构建的 S4 阶段、E3 证据等级、分场景帧数与追踪器最新状态：前往 <a href=\"/zh/port-progress\">GTA VI PC 移植进度追踪器</a>，面板按阶段与证据等级实时汇总所有公开构建，包括 avatarmanz/victory-7900xtx（VIctory-7900XTX）的最新进度与帧数记录。</p>"
     }
   ]
 }
