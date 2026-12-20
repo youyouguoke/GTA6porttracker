@@ -23,6 +23,22 @@
       "html": "<p>阶段判定：S4 — 游戏内移动，证据等级 E3（社区报告），项目状态为活跃；最近核验日期 2026-11-26（来源：<a href=\"https://portwatchvi.com/project-history#record-avatarmanz\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI — VIctory-7900XTX 记录</a>）。</p><p>帧数：在 AMD Radeon RX 7900 XTX 上，户外步行约 11–17 FPS，繁忙街道追逐场景降至 6–10 FPS 并偶有长帧——均为 README 报告数字（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">仓库 README</a>）。一段标题为“Actually playable”的公开 Reddit 片段记录了该构建的运行（来源：<a href=\"https://www.reddit.com/r/FitGirlRepack/comments/1y5k8xu/actually_playable/\" target=\"_blank\" rel=\"nofollow noopener\">r/FitGirlRepack 视频帖</a>）。注意：视频公开可见，但尚无第三方在独立硬件上复现，因此证据等级为 E3 而非 E1（来源：<a href=\"https://portwatch-vi.xyz/\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI 原始追踪器</a>）。</p><p>已知遗留问题：户外树木、植被和远处建筑闪烁，室内画面偏暗（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">仓库 README</a>）。</p>"
     },
     {
+      "heading": "victory-7900xtx 对比 victory 与 Belobug",
+      "html": "<p>在 AMD Radeon RX 7900 XTX 这一张显卡上，avatarmanz victory-7900xtx 分支是目前公开数据最完整的速度调优版本：户外步行约 11–17 FPS，繁忙街道追逐 6–10 FPS（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">仓库 README</a>）。作为参照，上游 VIctory 由开发者 Marvis 用 Rust 编写，测试硬件是 AMD RX 6700 XT：菜单约 30 FPS，世界内约 1 FPS，且 README 仍声明不可游玩（来源：<a href=\"https://github.com/Marvisak/VIctory\" target=\"_blank\" rel=\"nofollow noopener\">Marvisak/VIctory</a>）——它甚至不在 RX 7900 XTX 上测试过，因此 victory-7900xtx 对比 victory 时帧数并不能直接换算，只能说明技术路线与调优程度不同。另一个分支 Belobug VIctory-Belobug-AMD 面向 RX 9070 XT，录屏中报告约 8 FPS 的开放世界与任务游玩，画面观感最强但测试卡不是 RX 7900 XTX（来源：<a href=\"https://github.com/Belobug/VIctory-Belobug-AMD\" target=\"_blank\" rel=\"nofollow noopener\">Belobug/VIctory-Belobug-AMD</a>）。本站追踪器为每个分支保留独立的阶段与证据等级记录，不合并跨分支的帧数。</p>"
+    },
+    {
+      "heading": "分场景 FPS 明细表",
+      "html": "<p>以下 victory-7900xtx fps 数字均来自 avatarmanz/VIctory-7900XTX 的 README 报告（AMD Radeon RX 7900 XTX，单机测试，证据等级 E3）：</p><table class=\"ttable\"><thead><tr><th>场景</th><th>报告 FPS</th><th>备注</th></tr></thead><tbody><tr><td>户外步行</td><td>11–17</td><td>README 报告的最佳区间</td></tr><tr><td>繁忙街道</td><td>约 10 以下</td><td>人群与车辆增加绘制压力</td></tr><tr><td>街道追逐</td><td>6–10</td><td>偶有长帧</td></tr><tr><td>室内</td><td>暂无公开数字</td><td>README 仅提到室内画面偏暗，未给出帧数</td></tr></tbody></table><p>注意：这些都是 README 报告值，不是本站实测，也没有第三方在独立硬件上复现过（来源：<a href=\"https://portwatchvi.com/project-history#record-avatarmanz\" target=\"_blank\" rel=\"nofollow noopener\">PortWatch VI — VIctory-7900XTX 记录</a>）。室内场景目前没有任何公开 FPS 记录，我们不推测数字。</p>"
+    },
+    {
+      "heading": "已知问题与复现情况",
+      "html": "<p>已知问题（来源：<a href=\"https://github.com/avatarmanz/VIctory-7900XTX\" target=\"_blank\" rel=\"nofollow noopener\">仓库 README</a>）：户外树木、植被和远处建筑闪烁；室内画面偏暗；街道追逐场景 6–10 FPS 并偶有长帧。</p><p>复现情况：目前一段标题为“Actually playable”的公开 Reddit 片段是唯一可看的运行记录（来源：<a href=\"https://www.reddit.com/r/FitGirlRepack/comments/1y5k8xu/actually_playable/\" target=\"_blank\" rel=\"nofollow noopener\">r/FitGirlRepack 视频帖</a>）。没有任何第三方在独立硬件上重新运行过该构建，因此证据等级为 E3（社区报告）而非 E1（独立复现）。当有新的复现或问题修复被公开记录时，本站会更新对应条目。</p>"
+    },
+    {
+      "heading": "常见问题",
+      "html": "<p><strong>现在能玩吗？</strong>可以进入游戏并操作移动（阶段 S4），但构建并不稳定：追逐场景只有 6–10 FPS，画面闪烁与室内偏暗问题仍在。它不是零售版体验，更像一份可以运行的技术演示。</p><p><strong>值得试吗？</strong>如果你手上正好有一张 RX 7900 XTX 并且愿意自己编译、忍受低帧率，它是目前针对这张卡公开数据最全的分支；否则建议先看追踪器里的录屏证据再决定。</p><p><strong>需要什么配置？</strong>所有公开测试都在 AMD Radeon RX 7900 XTX 上完成，Windows 平台，兼容层 + VIctory fork 技术路线。没有其他显卡的测试记录，我们不推测其他硬件上的表现；具体构建步骤以 avatarmanz/VIctory-7900XTX 的 README 为准。</p>"
+    },
+    {
       "heading": "在追踪器里看它的最新状态",
       "html": "<p>本页数字会随核验更新而过时。想看 avatarmanz/victory-7900xtx（VIctory-7900XTX）在站内追踪器中的最新进度与帧数记录，请前往 <a href=\"/zh/port-progress\">GTA VI PC 移植进度追踪器</a>，那里按阶段与证据等级实时汇总所有公开构建的状态。</p>"
     }
