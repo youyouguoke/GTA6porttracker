@@ -1,5 +1,6 @@
 ---
 import Analytics from "../components/Analytics.astro";
+import NativeBanner from "../components/NativeBanner.astro";
 import HreflangLinks from "../components/HreflangLinks.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { LOCALES, stripLocalePrefix, type Locale } from "../i18n/routes";
@@ -79,5 +80,8 @@ const enPath = enPathname.endsWith("/") ? enPathname : `${enPathname}/`;
 
     {/* Adsterra Social Bar; data-cfasync="false" keeps Cloudflare Rocket Loader from deferring it. */}
     <script is:inline data-cfasync="false" src="https://bauval.org/14/34a3b78d28dd4bc8a4876f2389b0f9eb"></script>
+
+    {/* Adsterra Native Banner; gated by the site's nativeBanner setting. */}
+    <NativeBanner />
   </body>
 </html>

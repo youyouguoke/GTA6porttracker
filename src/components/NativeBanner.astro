@@ -1,0 +1,37 @@
+---
+// Adsterra Native Banner. Renders the vendor-required container div in the
+// page body and injects the async loader from bauval.org only when the
+// site's "nativeBanner" setting (Worker /api/_site/config, D1-backed) is
+// enabled. Same runtime-config pattern as Analytics.astro.
+const KEY = "0fb8a6a7d44c9772b4e82a72ec2fc214";
+---
+
+<div
+  id={`container-${KEY}`}
+  class="ad-native-banner"
+  style="max-width:100%; overflow-x:hidden; display:block;"
+>
+  <script is:inline define:vars={{ KEY }}>
+    (function () {
+      var container = document.getElementById("container-" + KEY);
+      if (!container) return;
+      fetch("/api/_site/config", { credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (settings) {
+          if (!settings || settings.nativeBanner !== true) {
+            // Setting disabled: remove the empty container so no slot renders.
+            container.remove();
+            return;
+          }
+          var s = document.createElement("script");
+          s.async = true;
+          s.setAttribute("data-cfasync", "false");
+          s.src = "https://bauval.org/" + KEY + "/invoke.js";
+          container.appendChild(s);
+        })
+        .catch(function () {
+          /* never let the ad loader break the page */
+        });
+    })();
+  </script>
+</div>
