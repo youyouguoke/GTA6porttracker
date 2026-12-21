@@ -1,0 +1,169 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { STAGES, EVIDENCE } from "../lib/data";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "GTA 6 Port Tracker — Guide",
+  url: "https://gta6porttracker.app/gta-6-port-tracker/",
+  description:
+    "What a GTA 6 port tracker is, how the S0–S5 stages and E1–E5 evidence grades work, and how to read the vodka 93.8% and LarpCity 90.4% progress figures without being misled.",
+};
+---
+
+<Base
+  title="GTA 6 Port Tracker — What It Tracks and How to Read It"
+  description="A guide to the GTA 6 port tracker: the S0–S5 stage model, E1–E5 evidence grades, the tracked projects (vodka, LarpCity, VIctory forks, CGBJ, Belobug, DexNom, XCL) and what progress percentages really mean."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "GTA 6 Port Tracker Guide" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      GTA 6 Port Tracker: a guide
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      This page explains what a GTA 6 port tracker is, which projects it tracks, how the stage and
+      evidence systems work, and — most importantly — how to read a progress percentage without
+      being misled by it.
+    </p>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">What a GTA 6 port tracker is</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed mb-3">
+        A port tracker is an independent record of the community projects trying to run GTA VI on PC
+        after the game's November 19, 2026 launch on PlayStation 5 and Xbox Series X|S — a launch
+        that shipped with <a href="/pc-release-date/" class="text-info hover:text-accent">no PC version announced</a>.
+        Because GTA VI runs on console hardware, the community projects are compatibility layers,
+        forks and recompilation attempts that try to execute the Xbox executable on Windows (and, in
+        one case, Linux via Proton).
+      </p>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        A good tracker does three things: it assigns every project a <strong class="text-fg">stage</strong>
+        describing what has publicly been shown to work, an <strong class="text-fg">evidence grade</strong>
+        describing how much you should trust that claim, and a <strong class="text-fg">dated source</strong>
+        for every change. It never publishes its own completion percentages, never hosts or links game
+        files, and labels every unverified claim as unverified.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">The stage model: S0–S5</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed mb-4">
+        Stages measure verified capability, not completion. A project never advances without evidence,
+        and it can move backwards when a repository goes offline or a claim is disputed. The same
+        definitions power the <a href="/port-progress/" class="text-info hover:text-accent">port progress tracker</a>.
+      </p>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[520px]">
+          <thead><tr><th>Stage</th><th>Name</th><th>What it means</th></tr></thead>
+          <tbody>
+            {Object.entries(STAGES).map(([code, s]) => (
+              <tr>
+                <td><span class="chip chip-s">{code}</span></td>
+                <td class="text-fg">{s.name}</td>
+                <td class="text-fg-2 text-[13px]">{s.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-fg-3 mt-3">
+        As of the latest evidence audit, no tracked project has reached S5. The furthest verified
+        results are S4 — in-game movement at roughly 1–17 FPS with visual defects.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Evidence grades: E1–E5</h2>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[520px]">
+          <thead><tr><th>Grade</th><th>Name</th><th>Definition</th></tr></thead>
+          <tbody>
+            {Object.entries(EVIDENCE).map(([code, e]) => (
+              <tr>
+                <td><span class={`chip chip-${code.toLowerCase()}`}>{code}</span></td>
+                <td class="text-fg">{e.name}</td>
+                <td class="text-fg-2 text-[13px]">{e.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-fg-3 mt-3">
+        E1 requires independent third-party reproduction — reviewing a public video does not qualify.
+        That is why Belobug and ztrx were downgraded from E1 to E3 in the 2026-11-26 evidence audit.
+        Every stage above S1 currently rests on E2–E3 evidence.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">The tracked projects, compared</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed mb-4">
+        Here is how the projects the tracker follows actually stand. Full details and sources live in
+        the <a href="/projects/" class="text-info hover:text-accent">project directory</a>.
+      </p>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[680px]">
+          <thead>
+            <tr><th>Project</th><th>Approach</th><th>Stage</th><th>Evidence</th><th>Reported result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="text-fg">VIctory (Marvis)</td><td class="text-fg-2">Rust compatibility layer, upstream</td><td>S4</td><td>E2</td><td class="text-fg-2">Menus ~30 FPS; first-mission intro at 1–2 s/frame (RX 6700 XT)</td></tr>
+            <tr><td class="text-fg">Belobug VIctory-Belobug-AMD</td><td class="text-fg-2">AMD-tuned VIctory fork</td><td>S4</td><td>E3</td><td class="text-fg-2">Near-console open world at ~8 FPS on RX 9070 XT</td></tr>
+            <tr><td class="text-fg">VIctory-7900XTX (AvatarManz)</td><td class="text-fg-2">Speed-tuned VIctory fork</td><td>S4</td><td>E3</td><td class="text-fg-2">11–17 FPS on foot on RX 7900 XTX; 6–10 in chases</td></tr>
+            <tr><td class="text-fg">victory-fork (hyphennn)</td><td class="text-fg-2">VIctory fork with own rendering fixes</td><td>S4</td><td>E2</td><td class="text-fg-2">Corrected ~7–8 FPS in the opening rooms on RTX 4070</td></tr>
+            <tr><td class="text-fg">ztrx (ZETTROX)</td><td class="text-fg-2">NVIDIA-focused VIctory/victory-fork build</td><td>S4</td><td>E3</td><td class="text-fg-2">First verified in-mission kill; 1–3 FPS in-world (RTX 3050)</td></tr>
+            <tr><td class="text-fg">DexNom/VIctory</td><td class="text-fg-2">VIctory fork</td><td>S4</td><td>E3</td><td class="text-fg-2">In-world movement at ~3 FPS</td></tr>
+            <tr><td class="text-fg">CGBJ</td><td class="text-fg-2">Private VIctory/XCL-based build</td><td>S4</td><td>E2</td><td class="text-fg-2">Character movement and NPC interaction reported at ~20 FPS; not reproducible</td></tr>
+            <tr><td class="text-fg">XCL</td><td class="text-fg-2">Wine-style compatibility layer</td><td>S3</td><td>E3</td><td class="text-fg-2">Language screen at ~30 FPS; world load crashes 3–14 minutes in</td></tr>
+            <tr><td class="text-fg">TuxBox</td><td class="text-fg-2">Linux/Proton</td><td>S2</td><td>E3</td><td class="text-fg-2">Story intro logged at 9m41s on RTX 4070 Ti SUPER, then crash</td></tr>
+            <tr><td class="text-fg">vodka</td><td class="text-fg-2">Reported community build</td><td>None awarded</td><td>E4</td><td class="text-fg-2">93.8% figure circulates; no dated, sourced run to review</td></tr>
+            <tr><td class="text-fg">LarpCity</td><td class="text-fg-2">Reported community build (taken down)</td><td>None awarded</td><td>E4 / E3</td><td class="text-fg-2">90.4% figure circulates; DMCA notice on its repo network reported Dec 16, 2026</td></tr>
+            <tr><td class="text-fg">Leonida</td><td class="text-fg-2">Static recompilation</td><td>S1 (historical)</td><td>E2</td><td class="text-fg-2">Offline after Take-Two DMCA covering 3,007 forks; executable ran with black frames</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-fg-3 mt-2 leading-relaxed">
+        The vodka 93.8% and LarpCity 90.4% figures are externally reported estimates graded E4
+        (unverified): no dated, sourced run supports either figure, so neither holds a stage. As with
+        Leonida, we do not link to remaining copies or mirrors of taken-down repositories.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">How to read progress percentages</h2>
+      <ul class="space-y-2.5 text-[14px] text-fg-2 leading-relaxed list-disc list-inside">
+        <li>A percentage cannot be honestly measured for a compatibility project — there is no agreed "100%". Treat 93.8% and 90.4% as marketing-style estimates, not measurements.</li>
+        <li>Ask what backs the number: a dated, public, reviewable run with hardware identified is evidence; a screenshot or a screenshot of a screenshot is not.</li>
+        <li>Check the evidence grade first, the stage second. An E4 claim at "90%" is worth less than an E2 claim at S4.</li>
+        <li>Remember menu FPS is not gameplay FPS, and one run on one machine is not reproduction.</li>
+        <li>Watch for backwards movement: takedowns and disputed claims are recorded too, and a project can lose its stage.</li>
+        <li>Never download anything from these projects via third parties — every "GTA VI for PC" download offered outside the official repositories is fake, and some steal accounts.</li>
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Where to check current status</h2>
+      <div class="card p-5 border-[#384b60]">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          The <a href="/" class="text-info hover:text-accent">main tracker</a> holds the live overview;
+          the <a href="/port-progress/" class="text-info hover:text-accent">port progress page</a> grades
+          every build by stage, evidence and last-checked date; the
+          <a href="/projects/" class="text-info hover:text-accent">project directory</a> carries each
+          project's full evidence record; and the
+          <a href="/timeline/" class="text-info hover:text-accent">dated timeline</a> lists every
+          milestone, takedown and re-grade in order.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a href="/" class="btn-primary no-underline hover:no-underline">Open the tracker →</a>
+          <a href="/port-progress/" class="btn-secondary no-underline hover:no-underline">Port progress</a>
+          <a href="/projects/" class="btn-secondary no-underline hover:no-underline">Projects</a>
+          <a href="/timeline/" class="btn-secondary no-underline hover:no-underline">Timeline</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
