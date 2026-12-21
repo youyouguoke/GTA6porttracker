@@ -55,5 +55,16 @@
     "reproduction": "Not independently reproduced.",
     "note": "The developer later corrected earlier FPS comparisons; current records reflect the corrected notes."
   },
+  "content": [
+    {
+      "heading": "Related private build",
+      "paragraphs": [
+        "Alongside this public fork, the tracker also records a separate private build based on VIctory, with its own stage, evidence grade and verification record."
+      ],
+      "links": [
+        { "href": "/projects/cgbj/", "label": "cgbj（基于 victory 的私有构建）" }
+      ]
+    }
+  ],
   "last_data_change": "2026-11-26"
 }
