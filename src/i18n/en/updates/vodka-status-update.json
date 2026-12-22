@@ -1,0 +1,21 @@
+{
+  "slug": "vodka-status-update",
+  "title": "vodka delisted: repository and channels offline (December 2026)",
+  "description": "The vodka project was rechecked on December 10, 2026: its repository and community channels are unreachable and the record is retired as delisted.",
+  "sections": [
+    {
+      "heading": "Delisted state",
+      "paragraphs": [
+        "When rechecked on December 10, 2026, the vodka project's public repository, Discord and mirrored channels were all unreachable. The tracker record was retired and the project moves to delisted.",
+        "No maintainer statement accompanied the disappearance, and no archived build exists that we could test, so no final stage or performance figure is claimed."
+      ]
+    },
+    {
+      "heading": "Evidence grade and verification",
+      "paragraphs": [
+        "The delisted state is graded E2 (Tracker-Reported): the offline status is recorded in the PortWatch VI tracker, verified by the editorial team on December 10, 2026.",
+        "We do not link to remaining copies. Any future reappearance under the same name would be tracked as a new dated record."
+      ]
+    }
+  ]
+}

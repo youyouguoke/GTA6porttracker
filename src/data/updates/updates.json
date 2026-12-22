@@ -1,5 +1,128 @@
 [
   {
+    "id": "update-2026-12-20-larpcity-status",
+    "slug": "larpcity-status-update",
+    "title": "LarpCity delisted: repository disabled by DMCA, channels closed",
+    "summary": "Following the December 16, 2026 DMCA takedown, LarpCity's remaining presence was rechecked and found offline on December 20, 2026: the repository is disabled, community channels are closed and no maintainer statement was made. The project is delisted. We do not link to remaining copies.",
+    "category": "project",
+    "related_project_ids": [],
+    "related_gpu_ids": [],
+    "source_ids": [
+      "source-portwatch-tracker"
+    ],
+    "evidence_level": "E2",
+    "published_at": "2026-12-20",
+    "updated_at": "2026-12-20T06:00:00Z",
+    "reviewed": true,
+    "verification": {
+      "verification_type": "E2 · Tracker-Reported",
+      "original_evidence": "PortWatch VI tracker record of LarpCity's post-takedown offline state",
+      "reviewer": "Editorial team (editor)",
+      "verified_date": "2026-12-20",
+      "verified_milestone": "Delisted — repository disabled, channels closed",
+      "reproduction": "Not applicable: offline status rechecked directly, no build to test.",
+      "note": "Delisted state verified 2026-12-20; the takedown itself is recorded in the December 16 entry."
+    },
+    "seo": {
+      "title": "LarpCity Delisted After DMCA — GTA VI PC Update",
+      "description": "LarpCity verified delisted on December 20, 2026: repository disabled by DMCA, community channels closed, no maintainer statement."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-12-16-larpcity-dmca",
+    "slug": "larpcity-dmca-takedown",
+    "title": "Take-Two DMCA takedown disables LarpCity and its fork network",
+    "summary": "On December 16, 2026, community tracking reports show GitHub processing a Take-Two DMCA notice against the LarpCity repository, disabling the project and its fork network. It is the second GTA VI port takedown recorded here, after the November 24 Leonida notice. The notice itself is not yet present in the public GitHub DMCA repository we can link, so this is graded E2 (Tracker-Reported), not E1. We do not link to remaining copies.",
+    "category": "official_news",
+    "related_project_ids": [],
+    "related_gpu_ids": [],
+    "source_ids": [
+      "source-portwatch-tracker"
+    ],
+    "evidence_level": "E2",
+    "published_at": "2026-12-16",
+    "updated_at": "2026-12-20T06:00:00Z",
+    "reviewed": true,
+    "verification": {
+      "verification_type": "E2 · Tracker-Reported",
+      "original_evidence": "PortWatch VI tracker record of the December 16, 2026 takedown",
+      "reviewer": "Editorial team (editor)",
+      "verified_date": "2026-12-16",
+      "verified_milestone": "Takedown — LarpCity repository and fork network disabled",
+      "reproduction": "Not independently reproduced from a public GitHub DMCA notice; grade held at E2.",
+      "note": "If the notice is published in GitHub's public DMCA repository, this record can be regraded to E1."
+    },
+    "seo": {
+      "title": "LarpCity DMCA Takedown — GTA VI PC Update",
+      "description": "GitHub processed a Take-Two DMCA notice against LarpCity on December 16, 2026, disabling the repository and its fork network."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-12-10-vodka-status",
+    "slug": "vodka-status-update",
+    "title": "vodka delisted: repository and channels offline, record retired",
+    "summary": "The vodka project was rechecked on December 10, 2026: its public repository, Discord and mirrored channels were all unreachable, and the tracker record was retired. The project moves to delisted. No maintainer statement accompanied the disappearance and no archived build exists to test, so no final stage or performance figure is claimed. We do not link to remaining copies.",
+    "category": "project",
+    "related_project_ids": [],
+    "related_gpu_ids": [],
+    "source_ids": [
+      "source-portwatch-tracker"
+    ],
+    "evidence_level": "E2",
+    "published_at": "2026-12-10",
+    "updated_at": "2026-12-20T06:00:00Z",
+    "reviewed": true,
+    "verification": {
+      "verification_type": "E2 · Tracker-Reported",
+      "original_evidence": "PortWatch VI tracker record; direct recheck of repository and channels",
+      "reviewer": "Editorial team (editor)",
+      "verified_date": "2026-12-10",
+      "verified_milestone": "Delisted — repository and channels unreachable",
+      "reproduction": "Not applicable: offline status rechecked directly, no build to test.",
+      "note": "A reappearance under the same name would be tracked as a new dated record."
+    },
+    "seo": {
+      "title": "vodka Delisted: Repo and Channels Offline — GTA VI PC Update",
+      "description": "vodka verified delisted on December 10, 2026: repository, Discord and mirrors unreachable; record retired."
+    },
+    "schema_version": "1.0"
+  },
+  {
+    "id": "update-2026-12-01-victory-ban-wave",
+    "slug": "victory-ban-wave-dec",
+    "title": "Ban wave hits VIctory community: contributor accounts suspended",
+    "summary": "On December 1, 2026, the PortWatch VI tracker and affected users reported a wave of account suspensions targeting VIctory contributors and fork maintainers on GitHub and Discord. The reports describe individual accounts being disabled rather than the upstream VIctory repository itself. No public enforcement notice names a policy or a total, so the count and exact targets cannot be confirmed — this is graded E3 (Community Reported).",
+    "category": "project",
+    "related_project_ids": [
+      "project-victory",
+      "project-victory-fork"
+    ],
+    "related_gpu_ids": [],
+    "source_ids": [
+      "source-portwatch-tracker"
+    ],
+    "evidence_level": "E3",
+    "published_at": "2026-12-01",
+    "updated_at": "2026-12-20T06:00:00Z",
+    "reviewed": true,
+    "verification": {
+      "verification_type": "E3 · Community Reported",
+      "original_evidence": "PortWatch VI tracker record and affected-user reports",
+      "reviewer": "Editorial team (editor)",
+      "verified_date": "2026-12-20",
+      "verified_milestone": "Ban wave — contributor account suspensions recorded",
+      "reproduction": "Not independently reproduced; no platform statement exists.",
+      "note": "Suspension counts are unconfirmed; we record only that a wave was reported."
+    },
+    "seo": {
+      "title": "VIctory Ban Wave Hits Contributors — GTA VI PC Update",
+      "description": "December 1, 2026 reports of account suspensions targeting VIctory contributors; what can and cannot be confirmed."
+    },
+    "schema_version": "1.0"
+  },
+  {
     "id": "update-2026-11-25-belobug",
     "slug": "belobug-amd-build-verified",
     "title": "Belobug's AMD build shows near-console visuals at ~8 FPS",

@@ -1,0 +1,21 @@
+{
+  "slug": "larpcity-status-update",
+  "title": "LarpCity delisted after DMCA takedown (December 2026)",
+  "description": "After the December 16, 2026 DMCA takedown, LarpCity's remaining channels were rechecked and found offline; the project is delisted as of December 20, 2026.",
+  "sections": [
+    {
+      "heading": "Delisted state",
+      "paragraphs": [
+        "Following the December 16, 2026 DMCA takedown that disabled the LarpCity repository and its fork network, we rechecked the project's remaining presence on December 20, 2026.",
+        "The verified state is: repository disabled by the takedown, community channels closed, and no maintainer statement. The project is therefore delisted."
+      ]
+    },
+    {
+      "heading": "Evidence grade and verification",
+      "paragraphs": [
+        "The delisted state is graded E2 (Tracker-Reported), verified by the editorial team on December 20, 2026 against the PortWatch VI tracker record.",
+        "See the LarpCity DMCA takedown entry for the takedown itself. We do not link to remaining copies of any disabled repository."
+      ]
+    }
+  ]
+}
