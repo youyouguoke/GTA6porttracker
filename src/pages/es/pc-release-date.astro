@@ -73,6 +73,106 @@ const jsonLd = {
       </div>
     </div>
 
+    <section aria-labelledby="historical-gaps" class="mt-10">
+      <h2 id="historical-gaps" class="text-[22px] font-semibold text-fg mb-4">Lo que dice la historia: cuánto tardaron en llegar a PC las entregas anteriores</h2>
+      <div class="space-y-4 text-[15px] text-fg-2 leading-relaxed">
+        <p>
+          Rockstar nunca ha estrenado una entrega numerada de Grand Theft Auto en PC el mismo día que en consola.
+          Antes de especular con GTA VI, conviene mirar los intervalos reales consola → PC de los títulos previos,
+          porque son el único punto de comparación con fechas comprobables:
+        </p>
+      </div>
+      <div class="card divide-y divide-border-soft mt-4">
+        {[
+          ["GTA IV", "Consolas: 29 de abril de 2008", "PC: 2 de diciembre de 2008", "≈ 7 meses"],
+          ["GTA V", "PS3 / Xbox 360: 17 de septiembre de 2013", "PC: 14 de abril de 2015", "19 meses"],
+          ["Red Dead Redemption 2", "PS4 / Xbox One: 26 de octubre de 2018", "PC: 5 de noviembre de 2019", "13 meses"],
+        ].map(([title, consoleDate, pcDate, gap]) => (
+          <div class="px-4 sm:px-5 py-3.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <p class="text-[14px] text-fg font-medium">{title}</p>
+            <p class="text-[13px] text-fg-2 font-mono tnum">{consoleDate} → {pcDate}</p>
+            <span class="text-xs text-warn shrink-0">{gap}</span>
+          </div>
+        ))}
+      </div>
+      <p class="mt-4 text-[15px] text-fg-2 leading-relaxed">
+        Dos lecturas honestas de esta tabla. Primera: los intervalos varían mucho — de siete meses a casi dos años —
+        así que «X meses después» no es una predicción, es solo el rango histórico observado. Segunda: el ritmo pasado
+        no es una promesa. Take-Two lo ha repetido explícitamente: atender primero a la audiencia de consola es la
+        prioridad, y cualquier fecha para PC llegará, si llega, por los canales oficiales que listamos más abajo.
+      </p>
+    </section>
+
+    <section aria-labelledby="rumor-roundup" class="mt-10">
+      <h2 id="rumor-roundup" class="text-[22px] font-semibold text-fg mb-4">El rumor del Q1 2027, fuente por fuente</h2>
+      <div class="space-y-4 text-[15px] text-fg-2 leading-relaxed">
+        <p>
+          Desde el lanzamiento en consola del 19 de noviembre de 2026 circulan varias fechas y ventanas para PC.
+          Ninguna procede de Rockstar ni de Take-Two. Aquí están una por una, con su origen y su estado:
+        </p>
+      </div>
+      <div class="card divide-y divide-border-soft mt-4">
+        <div class="px-4 sm:px-5 py-4">
+          <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+            <p class="text-[14px] text-fg">Lanzamiento en PC previsto para el <span class="font-medium">Q1 2027</span> (enero–marzo de 2027)</p>
+            <span class="text-xs font-mono text-warn shrink-0">Sin confirmar</span>
+          </div>
+          <p class="text-xs text-fg-3 mt-1">Fuente: GamesBeat, octubre de 2026 — cita a cuatro fuentes anónimas de la industria. Ni Rockstar ni Take-Two lo han confirmado; lo tratamos como rumor.</p>
+        </div>
+        <div class="px-4 sm:px-5 py-4">
+          <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+            <p class="text-[14px] text-fg">GTA VI Online llegaría a PC a <span class="font-medium">finales de 2027</span>, separado del juego base</p>
+            <span class="text-xs font-mono text-warn shrink-0">Sin confirmar</span>
+          </div>
+          <p class="text-xs text-fg-3 mt-1">Fuente: reportaje de Bloomberg sobre los planes multijugador. Es una atribución periodística, no un anuncio oficial.</p>
+        </div>
+        <div class="px-4 sm:px-5 py-4">
+          <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+            <p class="text-[14px] text-fg">«Ya existe una build interna de PC en Rockstar» — capturas y mensajes que circulan en redes y Discord</p>
+            <span class="text-xs font-mono text-warn shrink-0">Sin confirmar</span>
+          </div>
+          <p class="text-xs text-fg-3 mt-1">Fuente: publicaciones anónimas en comunidades. Sin evidencia verificable ni fecha; por una build interna no se puede deducir ninguna fecha de lanzamiento.</p>
+        </div>
+      </div>
+      <p class="mt-4 text-[15px] text-fg-2 leading-relaxed">
+        La diferencia entre «rumor» y «anuncio» es simple: un anuncio aparece en el Newswire de Rockstar o en un
+        documento de Take-Two con fecha. Hasta que eso ocurra, cualquier fecha que veas — incluida la del Q1 2027 —
+        debe leerse como especulación, por bien que encaje con el patrón histórico de la tabla anterior.
+      </p>
+    </section>
+
+    <section aria-labelledby="verification-checklist" class="mt-10">
+      <h2 id="verification-checklist" class="text-[22px] font-semibold text-fg mb-4">Lista de verificación: cómo confirmar una fecha por los canales oficiales</h2>
+      <div class="space-y-4 text-[15px] text-fg-2 leading-relaxed">
+        <p>
+          Si quieres comprobarlo por ti mismo, estos son los exactos canales donde aparecería primero un anuncio
+          de PC. Cada punto lleva la fecha de nuestra última verificación, actualizada a diciembre:
+        </p>
+      </div>
+      <ul class="card divide-y divide-border-soft mt-4 list-none">
+        <li class="px-4 sm:px-5 py-3.5 flex items-start justify-between gap-4">
+          <p class="text-[14px] text-fg">El Newswire y la página oficial de GTA VI en rockstargames.com — el único lugar donde Rockstar anuncia plataformas</p>
+          <span class="text-xs text-fg-3 shrink-0 text-right font-mono tnum">Verificado: diciembre de 2026</span>
+        </li>
+        <li class="px-4 sm:px-5 py-3.5 flex items-start justify-between gap-4">
+          <p class="text-[14px] text-fg">Las presentaciones de resultados de Take-Two ante la SEC — el documento del Q2 FY2027 (9 de noviembre de 2026) solo lista PS5 y Xbox Series X|S</p>
+          <span class="text-xs text-fg-3 shrink-0 text-right font-mono tnum">Verificado: diciembre de 2026</span>
+        </li>
+        <li class="px-4 sm:px-5 py-3.5 flex items-start justify-between gap-4">
+          <p class="text-[14px] text-fg">Las fichas de GTA VI en Steam, Epic Games Store y Rockstar Games Launcher — un anuncio casi siempre va acompañado de página de tienda</p>
+          <span class="text-xs text-fg-3 shrink-0 text-right font-mono tnum">Verificado: diciembre de 2026</span>
+        </li>
+        <li class="px-4 sm:px-5 py-3.5 flex items-start justify-between gap-4">
+          <p class="text-[14px] text-fg">Las transcripciones de las conferencias de resultados de Take-Two — donde Zelnick delegó las preguntas de PC en Rockstar</p>
+          <span class="text-xs text-fg-3 shrink-0 text-right font-mono tnum">Verificado: diciembre de 2026</span>
+        </li>
+      </ul>
+      <p class="text-xs text-fg-3 mt-3">
+        Esta página se vuelve a verificar con los canales oficiales en cada actualización de datos. Última comprobación
+        <span class="font-mono tnum"> {fmtDateLong(releaseStatus.last_checked_at, "es-ES")}</span>.
+      </p>
+    </section>
+
     <section class="mt-10">
       <h2 class="text-[22px] font-semibold text-fg mb-4">Lo que Rockstar ha anunciado oficialmente</h2>
       <div class="space-y-4 text-[15px] text-fg-2 leading-relaxed">
@@ -137,10 +237,27 @@ const jsonLd = {
           );
         })}
       </div>
-      <p class="text-xs text-fg-3 mt-3">
-        Esta página se vuelve a verificar con los canales oficiales en cada actualización de datos. Última comprobación
-        <span class="font-mono tnum"> {fmtDateLong(releaseStatus.last_checked_at, "es-ES")}</span>.
-      </p>
+    </section>
+
+    <section aria-labelledby="what-you-can-do" class="mt-10">
+      <h2 id="what-you-can-do" class="text-[22px] font-semibold text-fg mb-4">Lo que puedes hacer ahora: seguir el progreso del port</h2>
+      <div class="space-y-4 text-[15px] text-fg-2 leading-relaxed">
+        <p>
+          Hasta que exista un anuncio oficial, no hay fecha que esperar — pero sí hay datos verificables que puedes
+          consultar hoy. Los esfuerzos comunitarios para hacer funcionar GTA VI en PC avanzan semana a semana, y
+          cada avance se puede documentar con evidencia fechada: informes públicos, vídeos y registros que cualquiera
+          puede abrir y comprobar. Eso convierte la pregunta «¿cuándo llega a PC?» en algo más útil mientras tanto:
+          «¿qué se puede ejecutar ya en PC, y con qué nivel de evidencia?».
+        </p>
+        <p>
+          En nuestra página de <a href={localizedPath("/port-progress/", "es")} class="text-info hover:text-accent">progreso del port</a>
+          encontrarás el panel de verificación de etapas: cada proyecto comunitario está clasificado por la etapa
+          real que ha alcanzado — desde builds que no arrancan hasta movimiento en el juego con defectos visuales —
+          y cada etapa está respaldada por un informe público y fechado, nunca por porcentajes inventados. Si una
+          fecha oficial de PC se anuncia algún día, aparecerá primero en los canales de esta lista de verificación;
+          mientras eso no ocurra, el progreso verificable del port es la otra mitad de la respuesta.
+        </p>
+      </div>
     </section>
   </div>
 </Base>
