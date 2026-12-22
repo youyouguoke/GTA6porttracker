@@ -1,0 +1,27 @@
+{
+  "slug": "larpcity-dmca-takedown",
+  "title": "LarpCity DMCA takedown (December 16, 2026)",
+  "description": "GitHub processed a Take-Two DMCA notice against the LarpCity GTA VI port project on December 16, 2026, disabling the repository and its fork network.",
+  "sections": [
+    {
+      "heading": "What happened",
+      "paragraphs": [
+        "On December 16, 2026, community tracking reports show GitHub processing a Take-Two DMCA notice against the LarpCity repository, disabling the project and its fork network.",
+        "This is the second takedown of a GTA VI port project recorded on this site, after the November 24, 2026 notice that disabled Leonida and 3,007 of its forks."
+      ]
+    },
+    {
+      "heading": "Evidence grade",
+      "paragraphs": [
+        "This entry is graded E2 (Tracker-Reported): the takedown is documented in the PortWatch VI tracker record, but the notice itself is not yet present in the public GitHub DMCA repository we can link, so the higher E1 grade is not awarded.",
+        "We do not link to remaining copies of the disabled repository."
+      ]
+    },
+    {
+      "heading": "Verification",
+      "paragraphs": [
+        "Verified by the editorial team against the tracker record on December 16, 2026. See the LarpCity status entry for the project's delisted state after the takedown."
+      ]
+    }
+  ]
+}
