@@ -1,0 +1,27 @@
+{
+  "slug": "victory-ban-wave-dec",
+  "title": "VIctory ban wave: contributor accounts suspended (December 2026)",
+  "description": "What the December 1, 2026 ban wave targeting VIctory contributors means, what can and cannot be confirmed, and the evidence grade behind the report.",
+  "sections": [
+    {
+      "heading": "What happened",
+      "paragraphs": [
+        "On December 1, 2026, the PortWatch VI tracker and affected users reported a wave of account suspensions hitting VIctory contributors and fork maintainers on GitHub and Discord.",
+        "The reports describe individual accounts being disabled rather than the upstream VIctory repository itself, which remained reachable at the time of verification."
+      ]
+    },
+    {
+      "heading": "What we can and cannot confirm",
+      "paragraphs": [
+        "No public enforcement notice names a policy, a platform statement or a total number of disabled accounts, so the count and exact targets cannot be confirmed.",
+        "This entry is graded E3 (Community Reported): the evidence comes from affected users and the tracker record, not from an official platform document."
+      ]
+    },
+    {
+      "heading": "Verification",
+      "paragraphs": [
+        "Verified by the editorial team against the tracker record on December 20, 2026. No independent reproduction or platform confirmation exists."
+      ]
+    }
+  ]
+}
