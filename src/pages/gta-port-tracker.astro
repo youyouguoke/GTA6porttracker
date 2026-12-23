@@ -1,0 +1,197 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "GTA Port Tracker — gta 6 pc port tracker Status & December 2026 Progress",
+    url: "https://gta6porttracker.app/gta-port-tracker/",
+    description:
+      "The gta port tracker: is there a GTA 6 PC port, unofficial project progress with dated evidence (vodka 93.8% delisted, LarpCity DMCA Dec 16, VIctory S4), and the live homepage tracker.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Is there an official GTA 6 PC version?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "No. Rockstar has not announced a PC version of GTA VI. The November 19, 2026 launch covers PlayStation 5 and Xbox Series X|S only; the Q1 2027 PC report remains an unconfirmed rumor.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What is the vodka 93.8% figure?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "It is an externally reported estimate graded E4 (unverified): no dated, sourced run supports it, so the build holds no stage. The vodka project was delisted on December 10, 2026 after its repository and channels went offline.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What happened to LarpCity?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "On December 16, 2026, community tracking reports show GitHub processing a Take-Two DMCA notice against the LarpCity repository, disabling it and its fork network (graded E2). A December 20 recheck found the project fully offline, so LarpCity is delisted.",
+        },
+      },
+    ],
+  },
+];
+---
+
+<Base
+  title="GTA Port Tracker: gta 6 pc port tracker Status & Progress (December 2026)"
+  description="Your gta port tracker for gta 6 pc port tracker status: no official PC version, unofficial project progress with dated evidence — vodka 93.8% delisted, LarpCity DMCA, VIctory S4 — and a live homepage tracker."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "GTA Port Tracker" }]} />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      GTA Port Tracker: Your gta 6 pc port tracker for Status &amp; Progress
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">
+      This page is the site's gta port tracker guide for people searching the gta 6 pc port
+      tracker status: whether GTA 6 has an official PC version, what each unofficial port project
+      has actually verified (with dates and evidence grades), and where to watch live status.
+      Every claim is dated and graded — no guessed completion percentages.
+    </p>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Is there a GTA 6 PC version?</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed">
+        <strong class="text-fg">No.</strong> Rockstar Games has not announced a PC version of GTA VI.
+        The November 19, 2026 launch covers PlayStation 5 and Xbox Series X|S only, and Take-Two's
+        SEC earnings release lists just those two platforms. A report citing unnamed sources claims
+        a Q1 2027 PC window — that is an unconfirmed rumor, not a date. Everything called a
+        "GTA VI PC port" today is a community project, not an official release.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Unofficial GTA 6 PC port progress</h2>
+      <p class="text-[14px] text-fg-2 leading-relaxed mb-4">
+        Stages (S0–S5) mark verified capability, not completion; evidence grades (E1–E5) mark how
+        much to trust each claim. The widely quoted vodka 93.8% and LarpCity 90.4% figures are
+        externally reported estimates graded E4 — no dated, sourced run supports either.
+      </p>
+      <div class="card overflow-x-auto">
+        <table class="ttable min-w-[680px]">
+          <thead>
+            <tr><th>Project</th><th>Stage</th><th>Evidence</th><th>Latest dated status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/projects/victory/" class="text-info hover:text-accent">VIctory</a></td><td class="text-fg-2">S4</td><td class="text-fg-2">E2</td><td class="text-fg-2">Nov 24, 2026 — menus ~30 FPS; first-mission intro at 1–2 s/frame (RX 6700 XT); ban wave hit contributors Dec 1 (E3)</td></tr>
+            <tr><td><a href="/projects/victory-7900xtx/" class="text-info hover:text-accent">VIctory-7900XTX</a></td><td class="text-fg-2">S4</td><td class="text-fg-2">E3</td><td class="text-fg-2">Nov 25, 2026 — 11–17 FPS on foot on RX 7900 XTX; 6–10 in street chases</td></tr>
+            <tr><td class="text-fg">vodka</td><td class="text-fg-2">None</td><td class="text-fg-2">E4 (93.8%) / E2 (delisting)</td><td class="text-fg-2">Dec 10, 2026 — delisted: repository, Discord and mirrors unreachable; no archived build to test</td></tr>
+            <tr><td class="text-fg">LarpCity</td><td class="text-fg-2">None</td><td class="text-fg-2">E4 (90.4%) / E2 (takedown)</td><td class="text-fg-2">Dec 16, 2026 — Take-Two DMCA disabled repo and forks; delisted Dec 20 after recheck</td></tr>
+            <tr><td><a href="/projects/xcl/" class="text-info hover:text-accent">XCL</a></td><td class="text-fg-2">S3</td><td class="text-fg-2">E3</td><td class="text-fg-2">Nov 24, 2026 — language screen ~30 FPS (RTX 3060); world load crashes 3–14 minutes in</td></tr>
+            <tr><td><a href="/projects/cgbj/" class="text-info hover:text-accent">CGBJ</a></td><td class="text-fg-2">S4</td><td class="text-fg-2">E2</td><td class="text-fg-2">Nov 24, 2026 — character movement and NPC interaction reported at ~20 FPS; private build, not reproducible</td></tr>
+            <tr><td><a href="/projects/belobug/" class="text-info hover:text-accent">Belobug (AMD)</a></td><td class="text-fg-2">S4</td><td class="text-fg-2">E3</td><td class="text-fg-2">Nov 25, 2026 — near-console open world at ~8 FPS on RX 9070 XT</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-fg-3 mt-2 leading-relaxed">
+        Also tracked at S4 or below: DexNom/VIctory (~3 FPS), VItoriaBr (~4 FPS), victory-fork
+        (~7–8 FPS on RTX 4070), ztrx (1–3 FPS in-world on RTX 3050), TuxBox (Linux/Proton, story
+        intro then crash). We do not link to remaining copies of taken-down repositories.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">December 2026 tracker log</h2>
+      <div class="card divide-y divide-border-soft">
+        <div class="p-4 sm:p-5">
+          <p class="text-xs text-fg-3 font-mono tnum mb-1">December 20, 2026 · E2 Tracker-Reported</p>
+          <h3 class="text-[15px] font-semibold text-fg">LarpCity delisted</h3>
+          <p class="text-[13px] text-fg-2 mt-1.5 leading-relaxed">Post-takedown recheck found the repository disabled and community channels closed; no maintainer statement. The project is delisted.</p>
+        </div>
+        <div class="p-4 sm:p-5">
+          <p class="text-xs text-fg-3 font-mono tnum mb-1">December 16, 2026 · E2 Tracker-Reported</p>
+          <h3 class="text-[15px] font-semibold text-fg">Take-Two DMCA disables LarpCity</h3>
+          <p class="text-[13px] text-fg-2 mt-1.5 leading-relaxed">Community tracking reports show GitHub processing a Take-Two DMCA notice against the LarpCity repository and its fork network — the second GTA VI port takedown recorded here, after Leonida on November 24.</p>
+        </div>
+        <div class="p-4 sm:p-5">
+          <p class="text-xs text-fg-3 font-mono tnum mb-1">December 10, 2026 · E2 Tracker-Reported</p>
+          <h3 class="text-[15px] font-semibold text-fg">vodka delisted</h3>
+          <p class="text-[13px] text-fg-2 mt-1.5 leading-relaxed">Repository, Discord and mirrored channels all unreachable on recheck; the tracker record was retired. No archived build exists, so no final stage or performance figure is claimed despite the reported 93.8%.</p>
+        </div>
+        <div class="p-4 sm:p-5">
+          <p class="text-xs text-fg-3 font-mono tnum mb-1">December 1, 2026 · E3 Community-Reported</p>
+          <h3 class="text-[15px] font-semibold text-fg">Ban wave hits the VIctory community</h3>
+          <p class="text-[13px] text-fg-2 mt-1.5 leading-relaxed">Account suspensions targeted VIctory contributors and fork maintainers on GitHub and Discord. Individual accounts were disabled, not the upstream repository; counts are unconfirmed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Watch live port status</h2>
+      <div class="card p-5 border-[#384b60]">
+        <p class="text-[14px] text-fg-2 leading-relaxed">
+          The <a href="/" class="text-info hover:text-accent">GTA 6 PC port tracker on the homepage</a> is
+          the live overview: every project's stage, evidence grade, GPU records and latest dated
+          status in one table.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a href="/" class="btn-primary no-underline hover:no-underline">Open the live tracker →</a>
+          <a href="/projects/" class="btn-secondary no-underline hover:no-underline">All projects</a>
+          <a href="/gta-6-port-tracker/" class="btn-secondary no-underline hover:no-underline">Full guide</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-[22px] font-semibold text-fg mb-3">Frequently asked questions</h2>
+      <div class="card divide-y divide-border-soft">
+        <details class="group">
+          <summary class="px-4 sm:px-5 py-4 cursor-pointer text-[14px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+            Is there an official GTA 6 PC version?
+            <span class="text-fg-3 group-open:rotate-45 transition-transform text-lg leading-none shrink-0">+</span>
+          </summary>
+          <p class="px-4 sm:px-5 pb-4 text-[13px] text-fg-2 leading-relaxed">
+            No. Rockstar has not announced a PC version of GTA VI; the November 19, 2026 launch
+            covers PS5 and Xbox Series X|S only. The Q1 2027 PC report is an unconfirmed rumor.
+          </p>
+        </details>
+        <details class="group">
+          <summary class="px-4 sm:px-5 py-4 cursor-pointer text-[14px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+            What is the vodka 93.8% figure?
+            <span class="text-fg-3 group-open:rotate-45 transition-transform text-lg leading-none shrink-0">+</span>
+          </summary>
+          <p class="px-4 sm:px-5 pb-4 text-[13px] text-fg-2 leading-relaxed">
+            An externally reported estimate graded E4 (unverified): no dated, sourced run supports
+            it. The vodka project was delisted on December 10, 2026 after its repository and
+            channels went offline, and no archived build exists to test.
+          </p>
+        </details>
+        <details class="group">
+          <summary class="px-4 sm:px-5 py-4 cursor-pointer text-[14px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+            What happened to LarpCity?
+            <span class="text-fg-3 group-open:rotate-45 transition-transform text-lg leading-none shrink-0">+</span>
+          </summary>
+          <p class="px-4 sm:px-5 pb-4 text-[13px] text-fg-2 leading-relaxed">
+            On December 16, 2026, GitHub processed a Take-Two DMCA notice disabling the LarpCity
+            repository and its fork network (E2). A December 20 recheck found everything offline,
+            so LarpCity is delisted. This site links no remaining copies.
+          </p>
+        </details>
+        <details class="group">
+          <summary class="px-4 sm:px-5 py-4 cursor-pointer text-[14px] font-medium text-fg hover:text-accent list-none flex items-center justify-between gap-3">
+            Is any GTA 6 PC port playable?
+            <span class="text-fg-3 group-open:rotate-45 transition-transform text-lg leading-none shrink-0">+</span>
+          </summary>
+          <p class="px-4 sm:px-5 pb-4 text-[13px] text-fg-2 leading-relaxed">
+            No. The furthest verified results are S4 — in-game movement at roughly 1–17 FPS with
+            visual defects. No project has reached S5, and no download claiming to be
+            "GTA VI for PC" outside official channels is legitimate; some steal accounts.
+          </p>
+        </details>
+      </div>
+    </section>
+  </div>
+</Base>
