@@ -207,6 +207,14 @@ const CSP = [
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // /gta-port-tracker was merged into /gta-6-port-tracker (strat-2026-12-25-f276bc54);
+    // exact match including the trailing-slash variant, everything else unaffected.
+    if (url.pathname === "/gta-port-tracker" || url.pathname === "/gta-port-tracker/") {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: "https://gta6porttracker.app/gta-6-port-tracker/" },
+      });
+    }
     if (url.pathname === "/api/_site/events") {
       return handleEvents(request, env);
     }

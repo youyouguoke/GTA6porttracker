@@ -10,7 +10,6 @@ const site = "https://gta6porttracker.app";
 const staticPages = [
   "/",
   "/gta-6-port-tracker/",
-  "/gta-port-tracker/",
   "/gpu/",
   "/fps/",
   "/updates/",
