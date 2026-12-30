@@ -3,9 +3,9 @@
   "id": "project-vitoriabr",
   "slug": "vitoriabr",
   "name": "VItoriaBr",
-  "short_description": "uiliannn's Portuguese-language VIctory fork reaching in-world play at about 4 FPS.",
-  "description": "VItoriaBr is uiliannn's VIctory fork, notable as a Portuguese-language entry in the GTA VI PC port scene. The original tracker records it reaching menus, the world and basic playable movement at about 4 FPS, with early story progress. Public documentation is limited; its state should be treated as community-reported until independently reproduced.",
-  "status": "active",
+  "short_description": "Portuguese-language VIctory fork by uiliannn. The repository went offline on 2026-12-01 (HTTP 404) and is not in active development.",
+  "description": "VItoriaBr is uiliannn's Portuguese-language VIctory fork for GTA VI on PC. The repository uiliannn/VItoriaBr went offline on 2026-12-01 and has returned HTTP 404 since that date. It is not in active development. The author opened VitoriaBr2.0. Before the repository went offline, community reports cited menu performance of about 30 FPS and open world up to about 6 FPS on an RTX 5060 Ti 16GB. This site has not independently reproduced those results. The offline date and the pre-offline figures were checked on 2026-12-29/30 against https://doesleonidaboot.com/project/vitoriabr and https://tech.ufdmedia.com/trackers/gta-vi-pc-port/, which corroborate each other. Stage S4 remains the last reported historical capability, not a currently runnable build.",
+  "status": "discontinued",
   "current_stage": "S4",
   "evidence_level": "E3",
   "latest_version": null,
@@ -21,7 +21,7 @@
   "github": {
     "stars": 203,
     "forks": null,
-    "note": "Stars as recorded by the original tracker on 2026-11-26"
+    "note": "Stars as recorded by the original tracker on 2026-11-26. Not a live count: uiliannn/VItoriaBr has returned HTTP 404 since 2026-12-01."
   },
   "stage_history": [
     {
@@ -31,29 +31,36 @@
       "source_ids": [
         "source-portwatch-tracker"
       ],
-      "notes": "Menus, world and basic playable movement at ~4 FPS per the original tracker."
+      "notes": "Earlier community report from the original tracker on 2026-11-25: menus, the world and basic playable movement at about 4 FPS. This is not the current status. The repository went offline on 2026-12-01; the last pre-offline figures are in the later history entry."
+    },
+    {
+      "stage": "S4",
+      "date": "2026-12-01",
+      "evidence_level": "E3",
+      "source_ids": [],
+      "notes": "Repository uiliannn/VItoriaBr went offline on 2026-12-01 (HTTP 404) and is not in active development. Pre-offline community reports, not reproduced by this site: menu about 30 FPS and open world up to about 6 FPS on an RTX 5060 Ti 16GB. The author opened VitoriaBr2.0. Checked on 2026-12-29/30 against https://doesleonidaboot.com/project/vitoriabr and https://tech.ufdmedia.com/trackers/gta-vi-pc-port/."
     }
   ],
   "source_ids": [
     "source-portwatch-tracker"
   ],
   "created_at": "2026-11-26T06:00:00Z",
-  "updated_at": "2026-11-26T06:00:00Z",
-  "verified_at": "2026-11-26T06:00:00Z",
+  "updated_at": "2026-12-30T00:00:00Z",
+  "verified_at": "2026-12-30T00:00:00Z",
   "reviewed_by": "editor",
   "featured": false,
   "seo": {
-    "title": "VItoriaBr — GTA VI VIctory Fork at ~4 FPS",
-    "description": "uiliannn's VItoriaBr fork: in-world play reported at ~4 FPS. Stage, evidence and sources."
+    "title": "VItoriaBr — Repository Went Offline on 2026-12-01",
+    "description": "uiliannn/VItoriaBr went offline on 2026-12-01 (HTTP 404) and is not in active development. Pre-offline reports: menu about 30 FPS, open world up to about 6 FPS on an RTX 5060 Ti 16GB. Not independently reproduced by this site."
   },
   "verification": {
     "verification_type": "E3 · Community-Reported",
-    "original_evidence": "Public fork + reported in-world play (~4 FPS)",
+    "original_evidence": "Repository HTTP 404 since 2026-12-01. Pre-offline community reports: menu about 30 FPS and open world up to about 6 FPS on an RTX 5060 Ti 16GB. Checked 2026-12-29/30 against https://doesleonidaboot.com/project/vitoriabr and https://tech.ufdmedia.com/trackers/gta-vi-pc-port/.",
     "reviewer": "Editorial team (editor)",
-    "verified_date": "2026-11-26",
-    "verified_milestone": "S4 — In-Game Movement",
-    "reproduction": "Not independently reproduced.",
-    "note": "Portuguese-language VIctory fork."
+    "verified_date": "2026-12-30",
+    "verified_milestone": "S4 — historical in-game movement; repository offline since 2026-12-01",
+    "reproduction": "Not independently reproduced by this site.",
+    "note": "Portuguese-language VIctory fork. The repository went offline on 2026-12-01 and this record is not active development. The author opened VitoriaBr2.0. S4 is the last reported capability, not a currently runnable build. Frame-rate figures are community-reported only."
   },
-  "last_data_change": "2026-11-26"
+  "last_data_change": "2026-12-30"
 }
