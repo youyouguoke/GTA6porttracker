@@ -1,8 +1,8 @@
 {
-  "short_description": "uiliannns portugiesischsprachiger VIctory-Fork, der In-World-Spiel mit etwa 4 FPS erreicht.",
-  "description": "VItoriaBr ist uiliannns VIctory-Fork, bemerkenswert als portugiesischsprachiger Beitrag in der PC-Port-Szene von GTA VI. Der ursprüngliche Tracker verzeichnet, dass er Menüs, die Welt und grundlegende spielbare Bewegung mit etwa 4 FPS erreicht, mit frühem Story-Fortschritt. Die öffentliche Dokumentation ist begrenzt; der Stand gilt als von der Community gemeldet, bis er unabhängig reproduziert wurde.",
+  "short_description": "Portugiesischsprachiger VIctory-Fork von uiliannn. Das Repository ist am 2026-12-01 offline gegangen (HTTP 404) und wird nicht mehr aktiv entwickelt.",
+  "description": "VItoriaBr ist uiliannns portugiesischsprachiger VIctory-Fork für GTA VI auf dem PC. Das Repository uiliannn/VItoriaBr ist am 2026-12-01 offline gegangen und liefert seitdem HTTP 404. Es befindet sich nicht mehr in aktiver Entwicklung. Der Autor hat VitoriaBr2.0 eröffnet. Vor dem Offline-Gang meldeten Community-Berichte Menüs mit etwa 30 FPS und eine offene Welt mit bis zu etwa 6 FPS auf einer RTX 5060 Ti 16GB. Diese Website hat das nicht unabhängig reproduziert. Offline-Datum und die Werte vor dem Offline-Gang wurden am 2026-12-29/30 gegen https://doesleonidaboot.com/project/vitoriabr und https://tech.ufdmedia.com/trackers/gta-vi-pc-port/ geprüft; beide Quellen stimmen überein.",
   "seo": {
-    "title": "VItoriaBr — VIctory-Fork für GTA VI bei ~4 FPS",
-    "description": "uiliannns VItoriaBr-Fork: In-World-Spiel mit ~4 FPS gemeldet. Stage, Belege und Quellen."
+    "title": "VItoriaBr — Repository am 2026-12-01 offline gegangen",
+    "description": "uiliannn/VItoriaBr ist am 2026-12-01 offline gegangen (HTTP 404). Davor gemeldet: Menü etwa 30 FPS, offene Welt bis etwa 6 FPS auf einer RTX 5060 Ti 16GB. Nicht unabhängig reproduziert."
   }
 }

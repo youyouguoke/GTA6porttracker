@@ -1,8 +1,8 @@
 {
-  "short_description": "uiliannn 的葡萄牙语 VIctory 分支 VitoriaBR，社区报告已能以约 4 FPS 进入游戏世界游玩。",
-  "description": "VitoriaBR 最新进度。VitoriaBR 是由 uiliannn 维护的 VIctory 兼容层分支，也是 GTA VI PC 移植圈中少见的葡萄牙语项目。目前它处于 S4 阶段（游戏内移动），证据等级为 E3（社区报告）：原始 PortWatch VI 追踪者于 2026-11-25 记录它到达了菜单、世界和基础可操作的移动，帧率约 4 FPS，剧情有初步进展（来源：PortWatch VI 追踪者，https://portwatch-vi.xyz/ ）。公开文档有限，且尚未被独立复现，在证据改善之前，所有能力都应视为社区报告。\n\nGitHub 仓库与发布记录。如果你在找 vitoriabr github，上游仓库为 github.com/uiliannn/VItoriaBr（https://github.com/uiliannn/VItoriaBr ）。仓库的 Star 数由原始追踪者于 2026-11-26 记录为 203。本站不托管、不镜像、不链接任何构建、下载或泄露文件，今后也不会——我们只链接来源页面供你自行核查。\n\n已核对的运行表现。我们唯一持有的带日期记录来自 2026-11-25 的 PortWatch VI 追踪者（来源：https://portwatch-vi.xyz/ ）：游戏内移动约 4 FPS，报告者未公布 GPU、分辨率或画质设置。我们不猜测填补空白；一旦测试者公布硬件细节，我们会补充结构化的基准数据行。\n\n与 VIctory 系其他分支的区别。上游 VIctory（Marvis 的 Rust 兼容层）在 RX 6700 XT 上的 11 月 24 日开发者报告为菜单约 30 FPS、世界内约 1 FPS，且仅在单台机器上测试过（来源：PortWatch VI 追踪者，https://portwatch-vi.xyz/ ）。VitoriaBR 的差异主要在于语言与社区定位：它是葡萄牙语入口，报告的游戏内表现（约 4 FPS，E3）同样来自社区而非独立复现。两个数字的场景与测试条件不同，不应直接比较。\n\n如何在本站追踪更新。VitoriaBR 的阶段、证据等级、来源与时间线都在站内的项目追踪表（/projects/）中；本页的「项目历史」与「最近核验」栏目会随每次经人工审核的数据变更更新。\n\n常见问题。有 VitoriaBR 下载吗？本站不提供——我们只记录状态与来源。4 FPS 这个数字经过验证了吗？没有，属于社区报告（E3），未被独立复现。运行来路不明的 GTA VI PC 构建安全吗？ESET 已记录伪装成 GTA VI 安装包与早期构建的恶意软件（来源：https://www.welivesecurity.com/ ），请务必小心。",
+  "short_description": "uiliannn 的葡萄牙语 VIctory 分支。仓库 uiliannn/VItoriaBr 已于 2026-12-01 下线（返回 404），不再处于活跃开发。",
+  "description": "VItoriaBr 仓库已于 2026-12-01 下线。VItoriaBr 是 uiliannn 维护的葡萄牙语 VIctory 兼容层分支。GitHub 仓库 uiliannn/VItoriaBr（https://github.com/uiliannn/VItoriaBr）自 2026-12-01 起返回 HTTP 404，已不在活跃开发中。作者另开了 VitoriaBr2.0。本站不把该项目标成正在活跃开发，也不声称独立复现了任何帧率。下线前已报告的进度：菜单约 30 FPS，开场世界最高约 6 FPS（RTX 5060 Ti 16GB）。这些数字来自社区追踪页，不是本站实测。核对日 2026-12-29/30，两份来源互相印证：https://doesleonidaboot.com/project/vitoriabr 与 https://tech.ufdmedia.com/trackers/gta-vi-pc-port/ 。本站不托管、不镜像、不提供任何构建或下载。仓库 Star 数 203 是原始追踪者在 2026-11-26 记录的快照，不是实时数字。阶段 S4 只表示下线前已报告的历史能力，不代表现在还能运行。",
   "seo": {
-    "title": "VitoriaBR（vitoriabr github）— GTA VI VIctory 分支，约 4 FPS",
-    "description": "uiliannn 的 vitoriabr github 分支 VitoriaBr：社区报告以约 4 FPS 进入世界游玩。阶段 S4、证据 E3、来源与时间线。"
+    "title": "VItoriaBr — 仓库已于 2026-12-01 下线",
+    "description": "uiliannn/VItoriaBr 自 2026-12-01 起返回 404，已下线。下线前：菜单约 30 FPS，开场世界最高约 6 FPS（RTX 5060 Ti 16GB）。本站未独立复现。"
   }
 }
