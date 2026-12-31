@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import copy from "../data/compare/cgbj-victory.json";
+
+interface CompareLink {
+  href: string;
+  label: string;
+}
+
+interface CompareSection {
+  heading: string;
+  paragraphs: string[];
+  links?: CompareLink[];
+}
+
+interface CompareCopy {
+  query: string;
+  h1: string;
+  seo: { title: string; description: string };
+  direct_answer: string;
+  links: CompareLink[];
+  content: CompareSection[];
+}
+
+const page = copy as CompareCopy;
+---
+
+<Base title={page.seo.title} description={page.seo.description}>
+  <div class="max-w-[820px] mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb
+      items={[
+        { href: "/", label: "Home" },
+        { href: "/projects/", label: "All projects" },
+        { label: page.query },
+      ]}
+    />
+
+    <h1 class="text-[28px] sm:text-[36px] font-semibold leading-[1.2] tracking-tight text-fg">
+      {page.h1}
+    </h1>
+    <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">{page.direct_answer}</p>
+
+    <div class="mt-4 flex flex-wrap gap-2">
+      {page.links.map((link) => (
+        <a href={link.href} class="btn-secondary no-underline hover:no-underline">
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    {page.content.map((section) => (
+      <section class="mt-8">
+        <h2 class="text-[22px] font-semibold text-fg mb-3">{section.heading}</h2>
+        {section.paragraphs.map((paragraph) => (
+          <p class="text-[14px] text-fg-2 leading-relaxed mb-3">{paragraph}</p>
+        ))}
+        {section.links && section.links.length > 0 && (
+          <ul class="mt-1 space-y-1.5">
+            {section.links.map((link) => (
+              <li>
+                <a href={link.href} class="text-[14px] text-info hover:text-accent">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+  </div>
+</Base>
