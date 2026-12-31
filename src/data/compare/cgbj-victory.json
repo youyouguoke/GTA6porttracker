@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "id": "compare-cgbj-victory",
+  "slug": "cgbj-victory",
+  "locale": "en",
+  "role": "compare",
+  "query": "cgbj victory based",
+  "pair": ["cgbj", "victory"],
+  "same_project": false,
+  "fork_or_code_relationship": "unknown",
+  "title": "cgbj victory based: CGBJ and VIctory Are Not the Same Project",
+  "description": "cgbj victory based: CGBJ and VIctory are not the same project. Records support a private VIctory/XCL-based build (E2, S4, empty repo); a fork or code diff is unknown.",
+  "h1": "cgbj victory based: CGBJ and VIctory Are Not the Same Project",
+  "seo": {
+    "title": "cgbj victory based: CGBJ and VIctory Are Not the Same Project",
+    "description": "cgbj victory based: CGBJ and VIctory are not the same project. Records support a private VIctory/XCL-based build (E2, S4, empty repo); a fork or code diff is unknown."
+  },
+  "direct_answer": "CGBJ and VIctory are not the same project. Site records support CGBJ based on VIctory and XCL work: a private build combining that work, technology tag VIctory/XCL based, empty repository, evidence E2, stage S4, private test not reproducible. VIctory is Marvis's Rust compatibility layer with a public repository and its own record. The fork/code relationship is unknown.",
+  "cited_record": {
+    "id": "update-2026-11-24-cgbj",
+    "slug": "cgbj-private-movement",
+    "title": "CGBJ's private build reaches character movement — not reproducible",
+    "published_at": "2026-11-24"
+  },
+  "links": [
+    {
+      "href": "/projects/",
+      "label": "All projects"
+    },
+    {
+      "href": "/projects/cgbj/",
+      "label": "CGBJ project record"
+    },
+    {
+      "href": "/projects/victory/",
+      "label": "VIctory project record"
+    }
+  ],
+  "content": [
+    {
+      "heading": "Direct answer",
+      "paragraphs": [
+        "No. CGBJ and VIctory are not the same project. For the query cgbj victory based, site records support CGBJ based on VIctory and XCL work: a private build combining that work, not one shared project. They do not show a fork or a code diff. Where a record is silent, the answer here is unknown."
+      ]
+    },
+    {
+      "heading": "What the CGBJ record supports",
+      "paragraphs": [
+        "The CGBJ record (project-cgbj) says CGBJ is a private build combining work from VIctory and XCL. Its technology tags include VIctory/XCL based and Private code. The repository field is empty: no repository URL is recorded. The current stage is S4 and the evidence level is E2 (Developer-Reported, private build). The verification panel says reproduction is not available because the build is private and was not released. The stage history has one entry, dated 2026-11-24, for a private test that the record says is not independently reproducible."
+      ]
+    },
+    {
+      "heading": "VIctory is a separate record",
+      "paragraphs": [
+        "VIctory is Marvis's Rust compatibility layer that runs the Xbox Series build of GTA VI natively on Windows. That description is from VIctory's own record (project-victory), not from the CGBJ record. The VIctory record includes a public repository, https://github.com/Marvisak/VIctory. CGBJ does not have that repository, and the two records are not the same entry."
+      ]
+    },
+    {
+      "heading": "Fork and code relationship",
+      "paragraphs": [
+        "The fork/code relationship is unknown. Site records support CGBJ based on VIctory and XCL work only in the words they use: a private build combining that work, with the technology tag VIctory/XCL based. They do not include a CGBJ repository, a commit comparison, or a code diff. This page does not infer a branch, a fork, or which parts of the private build come from VIctory or from XCL. Those points are unknown."
+      ]
+    },
+    {
+      "heading": "One on-site record, then back to the project pages",
+      "paragraphs": [
+        "The on-site update titled CGBJ's private build reaches character movement — not reproducible (update-2026-11-24-cgbj, published 2026-11-24) is the dated record of that private test. It says the original tracker reported a private session of CGBJ's VIctory/XCL-based build, including reported character movement, and that the private code cannot be independently tested. After that record, return to the project pages: /projects/ for the project hub, /projects/cgbj/ for the CGBJ record, and /projects/victory/ for the VIctory record."
+      ],
+      "links": [
+        {
+          "href": "/projects/",
+          "label": "All projects"
+        },
+        {
+          "href": "/projects/cgbj/",
+          "label": "CGBJ project record"
+        },
+        {
+          "href": "/projects/victory/",
+          "label": "VIctory project record"
+        }
+      ]
+    }
+  ]
+}
